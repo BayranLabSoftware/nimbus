@@ -1,0 +1,293 @@
+{
+  "rule": "1357 (c)",
+  "rows": 25,
+  "logUnits": {
+    "t": "s",
+    "R": "cm"
+  },
+  "selfFlags": [
+    {
+      "row": 4,
+      "which": "log₁₀ R against R"
+    },
+    {
+      "row": 13,
+      "which": "log₁₀ t against t"
+    },
+    {
+      "row": 20,
+      "which": "log₁₀ t against t"
+    }
+  ],
+  "agree": 97,
+  "cells": 125,
+  "ocrFlags": [
+    {
+      "row": 1,
+      "column": "log₁₀ t",
+      "kind": "disagrees"
+    },
+    {
+      "row": 2,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 3,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 4,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 5,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 6,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 7,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 8,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 9,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 10,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 11,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 12,
+      "column": "t (msec.)",
+      "kind": "disagrees"
+    },
+    {
+      "row": 12,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 13,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 14,
+      "column": "t (msec.)",
+      "kind": "garbled"
+    },
+    {
+      "row": 14,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 15,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 16,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 17,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 18,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 19,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 20,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 21,
+      "column": "t (msec.)",
+      "kind": "garbled"
+    },
+    {
+      "row": 21,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 22,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 23,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 24,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    },
+    {
+      "row": 25,
+      "column": "log₁₀ t",
+      "kind": "garbled"
+    }
+  ],
+  "reread": [
+    {
+      "row": 1,
+      "column": "t (msec.)",
+      "same": true
+    },
+    {
+      "row": 1,
+      "column": "R (m.)",
+      "same": true
+    },
+    {
+      "row": 1,
+      "column": "log₁₀ t",
+      "same": true
+    },
+    {
+      "row": 1,
+      "column": "log₁₀ R",
+      "same": true
+    },
+    {
+      "row": 1,
+      "column": "5/2 log₁₀ R",
+      "same": true
+    },
+    {
+      "row": 4,
+      "column": "t (msec.)",
+      "same": true
+    },
+    {
+      "row": 4,
+      "column": "R (m.)",
+      "same": true
+    },
+    {
+      "row": 4,
+      "column": "log₁₀ t",
+      "same": true
+    },
+    {
+      "row": 4,
+      "column": "log₁₀ R",
+      "same": true
+    },
+    {
+      "row": 4,
+      "column": "5/2 log₁₀ R",
+      "same": true
+    },
+    {
+      "row": 12,
+      "column": "t (msec.)",
+      "same": true
+    },
+    {
+      "row": 12,
+      "column": "R (m.)",
+      "same": true
+    },
+    {
+      "row": 12,
+      "column": "log₁₀ t",
+      "same": true
+    },
+    {
+      "row": 12,
+      "column": "log₁₀ R",
+      "same": true
+    },
+    {
+      "row": 12,
+      "column": "5/2 log₁₀ R",
+      "same": true
+    },
+    {
+      "row": 13,
+      "column": "t (msec.)",
+      "same": true
+    },
+    {
+      "row": 13,
+      "column": "R (m.)",
+      "same": true
+    },
+    {
+      "row": 13,
+      "column": "log₁₀ t",
+      "same": true
+    },
+    {
+      "row": 13,
+      "column": "log₁₀ R",
+      "same": true
+    },
+    {
+      "row": 13,
+      "column": "5/2 log₁₀ R",
+      "same": true
+    },
+    {
+      "row": 20,
+      "column": "t (msec.)",
+      "same": true
+    },
+    {
+      "row": 20,
+      "column": "R (m.)",
+      "same": true
+    },
+    {
+      "row": 20,
+      "column": "log₁₀ t",
+      "same": true
+    },
+    {
+      "row": 20,
+      "column": "log₁₀ R",
+      "same": true
+    },
+    {
+      "row": 20,
+      "column": "5/2 log₁₀ R",
+      "same": true
+    }
+  ]
+}

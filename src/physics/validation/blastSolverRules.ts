@@ -3585,3 +3585,35 @@ export const RULE_1358_WRITTEN = '2026-09-28' as const;
  *     the ground test.
  */
 export const RULE_1359_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1360. TAYLOR's TABLE TRANSCRIBED; HOW ITS FLAWS AND THE CONSISTENT
+ * SEARCH ARE JUDGED (28 September 2026, 10:07; rule 1357 (c)).
+ *
+ * (a) THE TRANSCRIPTION: Table 1 of Taylor 1950 II (p. 176), 25 rows × t, R,
+ *     log₁₀ t, log₁₀ R, 5/2 log₁₀ R, read from the page's image by one
+ *     amanuensis who reported no value to the Director; checked by
+ *     `scripts/verify-taylor-transcription.ts` with no value printed: the
+ *     logarithms are of t in seconds and R in CENTIMETRES (every row's log₁₀
+ *     R is its R in metres' + 2.000); (1) three rows fail their own
+ *     logarithms beyond the printed rounding — 13 and 20 (log₁₀ t against t,
+ *     by 0.004 and 0.024) and 4 (log₁₀ R against R, by 1.02 × its bound);
+ *     (2) against the PDF's OCR, cell by cell, 106 of 125 agree, the rest the
+ *     OCR's own glyph errors except two (row 1's log₁₀ t, a token with no
+ *     separator; row 12's t); (3) those five rows read again, blind, by a
+ *     second amanuensis: all 25 cells the same as the first reading. The
+ *     transcription is the page; the three rows' flaws are the page's.
+ * (b) THE FLAWED ROWS: a row whose value and printed logarithm disagree
+ *     beyond the rounding is judged with both readings — t as printed and t
+ *     = 10^(log₁₀ t) (so R) — and is within only if within with both. The
+ *     primary columns are t and R (Taylor p. 176: the times «taken directly
+ *     from the photographs»); the logarithms are his arithmetic, but which
+ *     of the two a misprint struck is not known.
+ * (c) THE CONSISTENT SEARCH of rule 1357 (c), on a grid fixed now: yields
+ *     22.8, 23.8, 24.8, 25.8, 26.8 kt; the density × 0.95, 1, 1.05 at the
+ *     site's pressure; the source r_s, 1.25 r_s, 1.5 r_s — 45 sets, each on
+ *     the three grids. The grid's steps move R by at most about 1 %, half
+ *     the tolerance; a set between the grid's points is not searched, so
+ *     the search can only miss CONSISTENT, never grant it wrongly.
+ */
+export const RULE_1360_WRITTEN = '2026-09-28' as const;
