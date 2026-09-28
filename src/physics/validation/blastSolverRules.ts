@@ -4160,3 +4160,32 @@ export const RULE_1377_WRITTEN = '2026-09-28' as const;
  *     its cost. C1 is judged first (rule 1377 (e)).
  */
 export const RULE_1378_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1379. TRINITY JUDGED: FAILS, AND WHAT THE FAILURE's SHAPE SAYS (28
+ * September 2026, 15:12; `verifyTrinity2D.json`; C1 judged first: rule 1375
+ * (c)'s runs give C1 and C2 CONSISTENT with the same f_b windows as rule
+ * 1353's, the spreads moved in the fourth figure).
+ *
+ * (a) THE VERDICT (rules 1357 (c), 1360, 1378 (c)), the two-dimensional run
+ *     with the ground, 24.8 kt, the site's air, r_s = 11.49 m, converged on
+ *     r_s/8, /16, /32: 16 rows judged (3 r_s ≤ R ≤ 130 m), none within 2 %
+ *     once its band is added: off +0.7 … +3.3 % at 0.94–1.93 ms (bands 0.7–
+ *     0.9 m), +5.3 … +6.8 % at 3.3–4.6 ms, +7.8 % at 15 ms and +9.6 % at 25
+ *     ms — the model's shock ahead, the lead growing with time. The central
+ *     set FAILS; the two-dimensional CONSISTENT search not made (rule 1378
+ *     (c)); the yield's interval (±8 % in E, ±1.6 % in R) and the air's
+ *     (±1 % in R) cannot close a lead of 5–10 % that grows with time. The
+ *     reservations of rule 1377 (c) stand beside it.
+ * (b) WHAT IT SAYS: a lead that grows with time is what an energy sink the
+ *     model lacks produces; R ∝ E^(1/5) reads +9.6 % at 25 ms as some 1.58
+ *     times the energy driving the shock — as if 35–40 % of the yield had
+ *     left it, the thermal share nuclear bursts are known to radiate. Rule
+ *     1357 (b) left radiation out on purpose; its effect is what the
+ *     comparison shows. With C1's f_b (0.88–0.98 needed for 1 kt, rule
+ *     1353), two independent validations point at the same missing physics.
+ * (c) NEXT (Andrea to confirm): radiation — its emission and escape from the
+ *     hot air — in the one-dimensional solver first, judged on Trinity by
+ *     this rule's criterion unchanged, then C1 with f_b from the physics.
+ */
+export const RULE_1379_WRITTEN = '2026-09-28' as const;
