@@ -4227,3 +4227,31 @@ export const RULE_1379_WRITTEN = '2026-09-28' as const;
  *     verdict without Andrea's decision.
  */
 export const RULE_1380_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1381. THE FOURTH GRID: THE FREE-AIR MODEL CONVERGES, THE GROUND RUN
+ * DOES NOT (28 September 2026, 16:02; rule 1380 (d)).
+ *
+ * (a) ONE DIMENSION, r_s/8 … /64, R at 3.3 ms 60.45, 60.18, 59.88, 59.65 m;
+ *     at 20 ms 122.10, 121.96, 121.88, 121.86 m — converging. Judged from the
+ *     three finest (reported, rule 1380 (d)): off −1.76 … +0.98 % at 0.94–
+ *     4.61 ms, +1.89 % at 15 ms, +2.60 % at 25 ms (130 m, the judged range's
+ *     edge where the luminous edge begins to leave the shock); bands 0.5–
+ *     0.65 m; 8 of 16 rows within 2 % with their band — FAILS as rule 1357
+ *     (c) reads it; no quantity fitted.
+ * (b) TWO DIMENSIONS WITH THE GROUND, the same four grids: R at 20 ms 126.52,
+ *     126.02, 128.13, 130.63 m — the lead over one dimension +3.6, +3.3,
+ *     +5.1, +7.2 %, growing as the grid is refined (r_s/64: within 8.09 %
+ *     of free air, 46 429 steps, 24 min). NOT CONVERGED: the ground's
+ *     interaction with the hot core is not resolved by these grids, so no
+ *     two-dimensional verdict — rule 1379's included — measures the model;
+ *     rule 1379's FAILS stands as the fixed procedure's outcome, recorded
+ *     as unconverged. Open: why (the reflected shock in a core of ~10⁶ K
+ *     and ~10⁻² ρ₀; the ground's mirror ghosts; the limiter there).
+ * (c) WHAT TRINITY SHOWS, then: the hydrodynamics and the real air to
+ *     1 000 000 K reproduce Mack's radii within 2.6 % over 0.4–25 ms in free
+ *     air with nothing fitted; the formal verdicts fail — on the band of a
+ *     slowly converging one-dimensional run, and on a two-dimensional ground
+ *     run that does not converge.
+ */
+export const RULE_1381_WRITTEN = '2026-09-28' as const;

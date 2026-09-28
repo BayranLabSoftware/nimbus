@@ -11,7 +11,7 @@
  * CONSISTENT if one set of the grid below brings every judged row within;
  * FAILS otherwise.
  *
- *   pnpm exec tsx scripts/verify-trinity.ts <rs m> [2d [search]]
+ *   pnpm exec tsx scripts/verify-trinity.ts <rs m> [2d] [search] [fine]
  *
  * With '2d' (rules 1357 (b), 1359 (b): the ground test failed) the model is
  * the two-dimensional run with the ground, read on its axis; it writes
@@ -26,7 +26,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const rs = Number(process.argv[2]);
 if (!(rs > 0)) throw new Error('trinity: r_s (m) is needed');
-const DIVISORS = [8, 16, 32];
+// Rule 1380 (d): with 'fine' the three finest of four grids, reported beside
+// rule 1379's verdict.
+const FINE = process.argv.includes('fine');
+const DIVISORS = FINE ? [16, 32, 64] : [8, 16, 32];
 const TOLERANCE = 0.02;
 // Rule 1360 (c): the CONSISTENT search's grid.
 const KT = [22.8, 23.8, 24.8, 25.8, 26.8];
@@ -120,7 +123,7 @@ function converge(v: number[]): { value: number; band: number; order: number | n
 // Rules 1357 (b), 1359 (b): the ground test failed, so the two-dimensional
 // run with the ground is the one judged — its axis column's feet (rule 1359
 // (a)) as the probes; the central set's runs are the ground test's own.
-const TWO_D = process.argv[3] === '2d';
+const TWO_D = process.argv.includes('2d');
 const HEIGHT = 30.5;
 const fileOf2d = (dx: number, s: Set): string =>
   s.kt === 24.8 && s.rho === 1 && s.source === 1
@@ -241,8 +244,8 @@ if (!main.all) {
   );
   // In two dimensions the search is 45 sets × 3 grids of GPU runs: made only
   // when asked ('search').
-  if (TWO_D && process.argv[4] !== 'search')
-    console.log('CONSISTENT search in two dimensions not made (pass «search»)');
+  if ((TWO_D || FINE) && !process.argv.includes('search'))
+    console.log('CONSISTENT search not made (pass «search»)');
   else {
     if (TWO_D) await make2d(sets);
     else await make(sets);
