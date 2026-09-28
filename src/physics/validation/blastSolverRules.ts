@@ -3794,3 +3794,149 @@ export const RULE_1364_WRITTEN = '2026-09-28' as const;
  * (c) Then rule 1361 (f)'s checks, the verdict run, on the merged readings.
  */
 export const RULE_1365_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1366. A MISSING CELL TAKEN FROM HIS OTHER TWO TABLES (28 September
+ * 2026, 11:10; before the verdict run, which was started on rule 1365's merge
+ * and stopped unread to be run on this one).
+ *
+ * (a) WHY: with rule 1365's merge 51 points of the grid keep 𝒢 ≤ 0, all at Y
+ *     ≈ −4.0 … −3.75 and 290 000–300 000 K; there his E/RT dips at 300 000
+ *     K between 200 000 and 400 000 K (column −4: 54.08, 43.54, 63.88) and
+ *     the cell of column −4.5 at 300 000 K is unread, so its column,
+ *     skipping it (rule 1363 (c)), passes above the dip and the spline
+ *     across the columns bulges — an artefact of the missing cell, not his
+ *     air.
+ * (b) THE MEND: his three tables are one another's redundancy — Table 109 is
+ *     PV/E = (PV/RT)/(E/RT). A null cell of Table 105 whose Tables 102 and
+ *     109 are both read (merged) at the same T and column is E/RT = (PV/RT)/
+ *     (γ − 1); a null cell of Table 102 with 105 and 109 read is PV/RT =
+ *     (γ − 1)·(E/RT) — each to four figures' rounding of his own numbers
+ *     (about 0.1 %), and listed. A cell whose two other tables are not both
+ *     read stays skipped. Misprints (rule 1365 (b)) stay skipped: there his
+ *     tables disagree and the checks decided against the cell.
+ * (c) Then rule 1361 (f)'s checks, the verdict run.
+ */
+export const RULE_1366_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1367. A DERIVED CELL CHECKED AS A READ ONE (28 September 2026, 11:11;
+ * rule 1366 (b) omitted it).
+ *
+ * (a) FOUND: with rule 1366's 36 derived cells the dip's bulge at Y ≈ −4 is
+ *     gone, but 1 345 points of the grid now have 𝒢 ≤ 0 at Y ≈ −1.3 … 1,
+ *     Z 3.23–3.80. A derived cell carries his Table 109, which check (1)
+ *     could not hold against anything where the cell was missing — a
+ *     misreading of Table 109 there passes into the derived value unchecked.
+ * (b) THE MEND: a derived cell must pass check (2), smoothness, with its
+ *     neighbours as a read cell must (rule 1356 (b)); failing it, it is
+ *     skipped, and listed.
+ */
+export const RULE_1367_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1368. THE MERGE AMENDED: THE THREE TABLES DECIDE BEFORE SMOOTHNESS
+ * (28 September 2026, 11:14; before the third reading of rule 1367's ten
+ * rejected cells comes back — its 30 cells were sent at 11:13).
+ *
+ * (a) FOUND: at 300 000–500 000 K and log density ≤ −4 check (2) flags his
+ *     air's own structure (the next shell's ionization setting in at a
+ *     temperature that moves with density), not misreadings. Of the 18 cells
+ *     it flagged at ≥ 300 000 K the two blind readers agree on 7; on the 10
+ *     they read differently the second reader fails check (1), against the
+ *     other two tables, in all 10 — six of them one value, 37.5, across the
+ *     columns −6.5 … −4 of the 500 000 K row, and 49.73 read at two different
+ *     cells: misaligned on the rotated page — and the first reader passes it
+ *     in 8 (of the other two, one has Table 109 unread, one fails). Rule
+ *     1365's merge, asking (1) and (2) together, nulled the first reader's
+ *     good cells there.
+ * (b) THE MERGE NOW: between readings, check (1) decides wherever it can be
+ *     computed (the cell's other two tables read): the reading that passes
+ *     it is taken; both or neither, null. Only where (1) cannot be computed
+ *     does (2) decide, as before. The misprint of rule 1365 (b) unchanged
+ *     (read the same twice, failing both).
+ * (c) THE THIRD READING (rule 1321's way for disputes): where it reads a
+ *     cell, the value two of the three readers agree on is taken; with no two
+ *     agreeing, (b)'s result stands.
+ * (d) A DERIVED CELL (rule 1366) is kept if it passes (2) — rule 1367 — or
+ *     if its Table 109 input is read the same by two readers; else skipped.
+ * (e) Then rule 1361 (f)'s checks, the verdict run.
+ */
+export const RULE_1368_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1369. A DERIVED VALUE ONLY FROM DOUBLY-READ INPUTS (28 September 2026,
+ * 11:16; replaces rule 1366 (b)'s acceptance and rules 1367 (b), 1368 (d);
+ * still before the third reading comes back).
+ *
+ * (a) FOUND with rule 1368's merge: the derived PV/RT at 50 000 K, column
+ *     −0.5, is 2.756 between neighbours 4.3–5.4 — its Table 109 input (0.1071,
+ *     flagged by check (1) at the start) misread; at 32 000 K, column 1,
+ *     likewise. Smoothness cannot tell such a value from his air's genuine
+ *     structure at 300 000–500 000 K (rule 1368 (a)): a gate on it fails one
+ *     way or the other.
+ * (b) THE PRINCIPLE: a number used is either read the same by two blind
+ *     readers, or read once and consistent with his other two tables within
+ *     their rounding (check (1)), or — where (1) cannot be computed —
+ *     read once and smooth (check (2)). A value derived from two other
+ *     tables (rule 1366) is used only if both its inputs were read the same
+ *     by two readers; otherwise the cell is skipped. A reading of the missing
+ *     cell itself by the third reader is merged by rule 1368 (b)–(c).
+ * (c) Then rule 1361 (f)'s checks, the verdict run.
+ */
+export const RULE_1369_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1370. THE MERGE AS A RECONCILIATION OF THE THREE TABLES — ONE
+ * ALGORITHM IN PLACE OF RULES 1365 (b), 1368 (b)–(d) AND 1369 (b)'s ACCEPTANCE
+ * (28 September 2026, 11:17; the third reading not yet back).
+ *
+ * (a) FOUND: at 50 000 K, column −0.5, both readers read Table 109 as 0.1071
+ *     where its neighbours lie near 0.187, E/RT 25.73 twice, PV/RT 4.813 (H)
+ *     and 4.013 (H2, an 8 read as 0): check (1) as arbiter rejected the
+ *     right PV/RT because the wrong number was Table 109's. Any of the three
+ *     tables can carry the error; the arbiter must find which.
+ * (b) THE ALGORITHM, per cell and per (T, column):
+ *     1. Readings: H's; H2's and H3's where they read. Two readers agreeing
+ *        give the cell's value («agreed»); one reading, a «single»; readings
+ *        that differ, «disputed» with its candidates.
+ *     2. A disputed cell whose other two tables have values: the candidate
+ *        passing check (1) is taken, if exactly one does.
+ *     3. Every (T, column) with all three tables valued and failing (1): one
+ *        of its three cells is wrong — the one least in line with its own
+ *        table's neighbours (the largest ratio of its second difference of
+ *        the logarithm, along T and along density, to five times the local
+ *        median), whether agreed, single or disputed; that cell is set
+ *        aside, and the other two kept.
+ *     4. A disputed cell left (step 2 could not decide): the candidate that
+ *        passes check (2) is taken, if exactly one does; else set aside.
+ *     5. A cell of 102 or 105 left empty whose other two tables are valued
+ *        and consistent-by-construction is derived from them only if both
+ *        inputs are agreed (rule 1369 (b)).
+ *     Every set-aside and derived cell listed.
+ * (c) Then rule 1361 (f)'s checks, the verdict run.
+ */
+export const RULE_1370_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1371. THE THIRD READING IN; RULE 1370's STEP 2 FOR SEVERAL DISPUTED
+ * CELLS AT ONE POINT (28 September 2026, 11:48).
+ *
+ * (a) THE THIRD READING, blind, of 30 cells: all read, 25 «certa», 5
+ *     «dubbia». With it rule 1370 settles 54 cells agreed, 2 337 single, 10
+ *     by the checks, 30 set aside, 6 derived; 44 points of the grid keep 𝒢 ≤
+ *     0, all about 300 000 K, Y ≈ −4.1 … −3.85.
+ * (b) THE POINT: at 300 000 K, column −4.5, PV/RT 12.54 is agreed (H, H3);
+ *     E/RT has H2's 49.73 and H3's 45.66 («certa»); Table 109 has H's 0.2746
+ *     and H3's 0.2288 («dubbia», the 200 000 K row's value — a row
+ *     misaligned). Step 2 of rule 1370 asks the other two tables valued, so
+ *     with two cells disputed it cannot act, and step 4's smoothness cannot
+ *     tell the dip.
+ * (c) THE STEP EXTENDED: where two or three cells of one (T, column) are
+ *     disputed (or one disputed and one single), the combination of their
+ *     candidates that passes check (1) is taken, if exactly one does; here
+ *     45.66 with 0.2746 (12.54/45.66 = 0.27464). Everything else of rule
+ *     1370 stands.
+ * (d) Then rule 1361 (f)'s checks, the verdict run.
+ */
+export const RULE_1371_WRITTEN = '2026-09-28' as const;
