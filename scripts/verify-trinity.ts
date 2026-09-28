@@ -11,7 +11,11 @@
  * CONSISTENT if one set of the grid below brings every judged row within;
  * FAILS otherwise.
  *
- *   pnpm exec tsx scripts/verify-trinity.ts <rs m>
+ *   pnpm exec tsx scripts/verify-trinity.ts <rs m> [2d [search]]
+ *
+ * With '2d' (rules 1357 (b), 1359 (b): the ground test failed) the model is
+ * the two-dimensional run with the ground, read on its axis; it writes
+ * verifyTrinity2D.json.
  *
  * Missing runs are made (two at a time); writes
  * src/physics/validation/verifyTrinity.json.
@@ -113,15 +117,73 @@ function converge(v: number[]): { value: number; band: number; order: number | n
   };
 }
 
+// Rules 1357 (b), 1359 (b): the ground test failed, so the two-dimensional
+// run with the ground is the one judged — its axis column's feet (rule 1359
+// (a)) as the probes; the central set's runs are the ground test's own.
+const TWO_D = process.argv[3] === '2d';
+const HEIGHT = 30.5;
+const fileOf2d = (dx: number, s: Set): string =>
+  s.kt === 24.8 && s.rho === 1 && s.source === 1
+    ? `scripts/tmp/blast2d-trinity/ground-${String(dx)}.json`
+    : `scripts/tmp/blast2d-trinity/ground-${String(dx)}-${String(s.source * rs)}-${String(s.kt)}-${String(s.rho)}.json`;
+async function make2d(sets: Set[]): Promise<void> {
+  const { withGpuPage } = await import('./blast2d-gpu.js');
+  const T76 = 288.15 - 6.5 * 1.5;
+  const pSite = 101_325 * (T76 / 288.15) ** 5.255_877;
+  for (const s of sets)
+    for (const k of DIVISORS) {
+      const dx = rs / k;
+      const file = fileOf2d(dx, s);
+      if (existsSync(file)) continue;
+      const c = {
+        atmosphere: { kind: 'uniform', rho0: (s.rho * pSite) / (287.052_87 * T76), p0: pSite },
+        energy: s.kt * 4.184e12,
+        height: HEIGHT,
+        radius: s.source * rs,
+        dx,
+        rMax: 160 / 1.15,
+        zMax: HEIGHT + 170,
+        limiter: 'has',
+        eos: 'air',
+      };
+      const out = await withGpuPage(async (page) =>
+        page.evaluate(async ([cc, st]) => window.blast2dGpu?.axisFeet(cc as never, st), [
+          c,
+          150,
+        ] as const)
+      );
+      writeFileSync(file, `${JSON.stringify(out)}\n`);
+      console.log(`2D ${file} made`);
+    }
+}
+function load(
+  dx: number,
+  s: Set
+): {
+  probes: { r: number; foot: number }[];
+  beyondShareMax: number;
+  fallbacks: number;
+} {
+  if (!TWO_D)
+    return JSON.parse(readFileSync(fileOf(dx, s), 'utf8')) as {
+      probes: { r: number; foot: number }[];
+      beyondShareMax: number;
+      fallbacks: number;
+    };
+  const two = JSON.parse(readFileSync(fileOf2d(dx, s), 'utf8')) as {
+    distance: number[];
+    foot: number[];
+    limitedFaces?: number;
+  };
+  return {
+    probes: two.distance.map((r, n) => ({ r, foot: two.foot[n] ?? NaN })),
+    beyondShareMax: 0,
+    fallbacks: two.limitedFaces ?? 0,
+  };
+}
+
 function judge(s: Set) {
-  const runs = DIVISORS.map(
-    (k) =>
-      JSON.parse(readFileSync(fileOf(rs / k, s), 'utf8')) as {
-        probes: { r: number; foot: number }[];
-        beyondShareMax: number;
-        fallbacks: number;
-      }
-  );
+  const runs = DIVISORS.map((k) => load(rs / k, s));
   // R(t): the feet inverted, linear between probes.
   const radiusAt = (probes: { r: number; foot: number }[], t: number): number => {
     for (let m = 0; m + 1 < probes.length; m++) {
@@ -163,7 +225,8 @@ function judge(s: Set) {
 }
 
 const central = { kt: 24.8, rho: 1, source: 1 };
-await make([central]);
+if (TWO_D) await make2d([central]);
+else await make([central]);
 const main = judge(central);
 const pct = (x: number): string => `${x >= 0 ? '+' : ''}${(x * 100).toFixed(2)} %`;
 for (const x of main.rows)
@@ -176,14 +239,23 @@ if (!main.all) {
   const sets = KT.flatMap((kt) =>
     RHO.flatMap((rho) => SOURCE.map((source) => ({ kt, rho, source })))
   );
-  await make(sets);
-  for (const s of sets) if (judge(s).all) consistent.push(s);
+  // In two dimensions the search is 45 sets × 3 grids of GPU runs: made only
+  // when asked ('search').
+  if (TWO_D && process.argv[4] !== 'search')
+    console.log('CONSISTENT search in two dimensions not made (pass «search»)');
+  else {
+    if (TWO_D) await make2d(sets);
+    else await make(sets);
+    for (const s of sets) if (judge(s).all) consistent.push(s);
+  }
   if (consistent.length > 0) verdict = 'CONSISTENT';
 }
 console.log(
   `Trinity ${verdict} (r_s ${rs.toFixed(2)} m; judged ${String(main.rows.filter((x) => x.judged).length)} rows; the energy beyond the edge at most ${(main.beyondShareMax * 100).toFixed(3)} % of W)${consistent.length > 0 ? `; sets within: ${consistent.map((s) => `${String(s.kt)} kt ρ×${String(s.rho)} ${String(s.source)} r_s`).join(', ')}` : ''}`
 );
 writeFileSync(
-  'src/physics/validation/verifyTrinity.json',
+  TWO_D
+    ? 'src/physics/validation/verifyTrinity2D.json'
+    : 'src/physics/validation/verifyTrinity.json',
   `${JSON.stringify({ rule: '1357 (c)', rs, divisors: DIVISORS, verdict, central: main, consistent }, null, 2)}\n`
 );

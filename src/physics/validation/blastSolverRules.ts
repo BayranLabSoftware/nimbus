@@ -4129,3 +4129,34 @@ export const RULE_1376_WRITTEN = '2026-09-28' as const;
  *     Trinity is.
  */
 export const RULE_1377_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1378. TRINITY's GROUND TEST FAILS; WHAT THE CONTROL SAYS; WHAT IS
+ * JUDGED (28 September 2026, 14:11; rule 1359; `verifyTrinityGround.json`).
+ *
+ * (a) THE TEST (rule 1359 (b)): straight up from the burst, 30.5 m above the
+ *     ground, against the free-air one-dimensional run on the same cell — off
+ *     within 3.63 % (r_s/8), 3.42 % (r_s/16), 5.71 % (r_s/32) over 3 r_s …
+ *     130 m, the two-dimensional shock ahead everywhere, the lead growing
+ *     with distance (r_s/16: +0.7 % at 34 m, +3.3 % at 125 m) — FAILS.
+ * (b) A CONTROL, diagnostic (not fixed before; `scripts/tmp/trinity-diag.ts`):
+ *     the same burst 250 m up, where the ground's reflection cannot reach the
+ *     read cells: within 1.62 % (r_s/8), 1.12 % (r_s/16), 1.75 % (r_s/32),
+ *     falling with distance to 0.3–0.5 % beyond 100 m; at 50–80 m the finest
+ *     grid does not improve on r_s/16 (1.4–1.75 % against 1.0–1.1 %). So the
+ *     ground adds some 2–4 % beyond 90 m — the reflected shock catching the
+ *     direct one through the hot interior, which rule 1357 (b) foresaw — and
+ *     the two-dimensional run itself carries 1–1.75 % against one dimension
+ *     at 50–80 m, not converged on the finest grid there (open; the GPU's
+ *     face Newtons above 10⁻⁶ number 10⁸–10⁹ on these runs — rule 1377 (a)'s
+ *     open item, a CPU-against-GPU run of this case at r_s/8 in progress).
+ * (c) WHAT IS JUDGED, by rule 1357 (b): the two-dimensional run with the
+ *     ground, read on its axis (rule 1359 (a)), converged over r_s/8, r_s/16,
+ *     r_s/32 by rule 1256 (c) with rule 1318 (d)'s band, against Taylor's
+ *     table by rule 1357 (c) and 1360 (b). The free-air one-dimensional
+ *     judgement is reported beside it, not counted. The CONSISTENT search in
+ *     two dimensions is 45 sets × 3 grids of GPU runs (about 5 hours): made
+ *     only if the central set does not pass, and only once Andrea agrees to
+ *     its cost. C1 is judged first (rule 1377 (e)).
+ */
+export const RULE_1378_WRITTEN = '2026-09-28' as const;
