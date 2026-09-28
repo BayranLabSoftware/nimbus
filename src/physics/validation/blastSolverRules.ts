@@ -3703,3 +3703,38 @@ export const RULE_1361_WRITTEN = '2026-09-28' as const;
  *     V8 (VI) and (VII) crossing this band.
  */
 export const RULE_1362_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1363. THE FIRST RUN OF RULE 1361 (f)'s CHECKS FAILS; ALONG T THE
+ * SPLINE BECOMES SHAPE-PRESERVING (28 September 2026, 10:24;
+ * `scripts/verify-air-eos-joined.ts`, run on his first reading alone, the
+ * second reading not yet merged).
+ *
+ * (a) THE RUN: (0) PASSES — 220 091 nodes below his 10 000 K line the same to
+ *     the bit as the old table's; (1) Hilsenrath–Klein 1.77 %, median 0.47
+ *     % — PASSES; (2)–(4) FAIL by orders of magnitude above about Z = 4.5
+ *     (γ̃ − 1 down to −3·10⁹, c² < 0).
+ * (b) WHY: his rows at 90 000 K and most of 100 000 K are unread (cut off the
+ *     scan), so at most columns his data jump from 80 000 to 150 000 K,
+ *     across the knee where the L shell's ionization ends and a plateau
+ *     begins (E/RT at 150 000 and 200 000 K nearly the same at every column
+ *     from −5.5 to −3: the plateau, not a flaw). The not-a-knot spline of
+ *     rule 1361 (a), and its four-point fill, overshoot in that gap: his Z
+ *     falls as T rises between about 100 000 and 170 000 K at Y ≈ −4.8 — a
+ *     negative heat capacity, a physical impossibility — and the Newton
+ *     finds two temperatures for one Z.
+ * (c) THE MEND: along ln T the shape-preserving cubic Hermite interpolant
+ *     (Fritsch–Carlson slopes, the weighted harmonic mean; the ends by the
+ *     three-point formula held to the data's shape, as Moler's pchip) of a =
+ *     ln(PV/RT) and of ζ = ln(E/RT) + ln T, the log of the energy, which his
+ *     data raise with T at every column (checked; the code stops if not) —
+ *     so Z = ζ/ln 10 + const rises with T wherever the data do, and a null
+ *     cell is not filled but skipped (the interpolant passes through the
+ *     column's read rows). Across the columns the not-a-knot spline stays.
+ *     The Newton kept inside his data, [ln 10⁴, ln 10⁶], by bisection when a
+ *     step would leave the bracket.
+ * (d) The checks of rule 1361 (f) unchanged, run again in full once the
+ *     second reading is merged; the gap 80 000–150 000 K is declared as the
+ *     equation of state's least-supported range.
+ */
+export const RULE_1363_WRITTEN = '2026-09-28' as const;
