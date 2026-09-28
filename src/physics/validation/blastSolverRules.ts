@@ -3668,3 +3668,38 @@ export const RULE_1360_WRITTEN = '2026-09-28' as const;
  *     below the join, else run again and C1 judged again.
  */
 export const RULE_1361_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1362. RULE 1361's JOIN MENDED BEFORE ANY CHECK RAN: A BAND IN HIS
+ * TEMPERATURE, NOT IN Z (28 September 2026, 10:18; `airGilmore.ts` written,
+ * its spline reproducing his 788 read cells within 1.6·10⁻¹⁵, 11 µs an
+ * evaluation, 70 null cells filled by the cubic of rule 1361 (a) before the
+ * second reading's merge).
+ *
+ * (a) THE DEFECT: below Y ≈ −5.8 his Z at 12 000 K lies within 0.05 of his
+ *     Z at 10 000 K (at the lowest densities, dissociation done and
+ *     ionization not begun, e grows slowly with T: at Y = −7, Z = 3.254 at
+ *     10 000 K and 3.270 at 12 000 K), so rule 1361 (c)'s band, ±0.05 in Z
+ *     about Z₁₂, would weight his air below his first row — his spline
+ *     extrapolated down to about 7 000 K. Found writing the code; no check
+ *     had run.
+ * (b) THE JOIN NOW: w = s²(3 − 2s), s = (Z − Z_L(Y))/(Z_U(Y) − Z_L(Y))
+ *     clipped to [0, 1], Z_L and Z_U his Z at 10 000 and 14 000 K (so his
+ *     air is weighted only within his data), their Y-derivatives his own;
+ *     above his densest column continued with their slopes let down over
+ *     0.05 (rule 1361 (b)'s device), below his thinnest held. Below Z_L the
+ *     function is the blended fit exactly; above Z_U his air.
+ * (c) MEASURED FOR THE CHOICE (bands 10 500–13 500, 10 500–14 000, 10 000–
+ *     14 000, 10 500–14 500 and 10 500–15 000 K tried on his spline, at Y
+ *     every 0.01): the band's top below the fit's Z_h everywhere by 0.011 at
+ *     least (at Y = −3.41; 14 500 K and 15 000 K would cross Z_h, −0.011 and
+ *     −0.033); in the band his γ̃ and the fit's agree within 0.71 % (worst at
+ *     Y = −2.0); the join's own term in c², w_Z(γ̃_G − γ̃_F) against the
+ *     rest, at most 5.8 % at Y ≈ −7, 0.9 % for Y ≥ −5 — the least of the
+ *     three bands that stay below Z_h. The code stops if the band's top
+ *     crosses Z_h at any Y of the table.
+ * (d) Everything else of rule 1361 stands: the table's nodes below Z_L −
+ *     0.01 the same to the bit as before; the checks of rule 1361 (f), with
+ *     V8 (VI) and (VII) crossing this band.
+ */
+export const RULE_1362_WRITTEN = '2026-09-28' as const;
