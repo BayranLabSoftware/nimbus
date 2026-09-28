@@ -3555,3 +3555,33 @@ export const RULE_1357_WRITTEN = '2026-09-28' as const;
  *     arrivals were not compared in two dimensions — not claimed.
  */
 export const RULE_1358_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1359. TRINITY's GROUND TEST AND GRIDS, HOW THEY ARE READ (28
+ * September 2026, 09:53; rule 1357 (b)).
+ *
+ * (a) THE READING, the same in both solvers: the shock's arrival at a point
+ *     is its foot, the first time p − p̄ reached 5 % of the point's final
+ *     peak (rule 1349 (b): the ladder of overpressures 2 % apart, linear in
+ *     time within a step, in ln Δp between rungs). In two dimensions, every
+ *     cell of the axis column above the burst, at √((Δx/2)² + (z − h)²)
+ *     from the burst's centre (`axisFeet` of the GPU's browser entry, the
+ *     axis column read back after every step, no kernel touched — the
+ *     function was written minutes before this rule and only run once, on
+ *     a small ideal-gas case far from any verdict, to see that it runs); in
+ *     one dimension, probes one cell apart from 2 r_s to 150 m. Both run
+ *     until the point at 150 m has fallen below a third of its peak.
+ * (b) THE COMPARISON: at every axis cell with 3 r_s ≤ d ≤ 130 m, its foot
+ *     time t₂ and the one-dimensional run's radius at t₂, R₁(t₂) (its feet
+ *     inverted, linear between probes): off = d / R₁(t₂) − 1. The same site
+ *     air, source, yield (24.8 kt) and cell in both; the burst 30.5 m above
+ *     the rigid ground, the domain 160 m wide and 170 m above the burst.
+ *     PASSES if |off| ≤ 1 % at every such cell on each of the three grids —
+ *     as C1's two-dimensional check (rule 1333 (c)); else, by rule 1357 (b),
+ *     the two-dimensional run with the ground is the one judged, and the
+ *     cells where it fails reported.
+ * (c) THE GRIDS: cells of r_s/8, r_s/16 and r_s/32, as C1's 5, 2.5 and 1.25
+ *     m for its 40 m source — for the one-dimensional model's R(t) and for
+ *     the ground test.
+ */
+export const RULE_1359_WRITTEN = '2026-09-28' as const;
