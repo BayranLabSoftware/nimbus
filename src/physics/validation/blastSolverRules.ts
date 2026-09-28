@@ -3940,3 +3940,37 @@ export const RULE_1370_WRITTEN = '2026-09-28' as const;
  * (d) Then rule 1361 (f)'s checks, the verdict run.
  */
 export const RULE_1371_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1372. THE VERDICT RUN OF RULE 1361 (f) ON THE RECONCILED DATA: TWO
+ * CHECKS FAIL AS FIXED; THE INTERPOLANT ALONG T MADE C² (28 September 2026,
+ * 12:10; `verifyAirEosJoined.json`, `verifyBlastV6Joined.json`,
+ * `verifyBlastV8Joined.json`, `verifyBlastGpuAirHot.json`).
+ *
+ * (a) PASS: (0) 220 091 nodes the same to the bit; (1) Hilsenrath–Klein
+ *     1.77 %, median 0.44 %; (2) γ̃ − 1 ≥ 0.074, ∂p/∂e and c² positive at all
+ *     3 272 500 points, 𝒢 ≥ 0.171 up to his 1 000 000 K line, and ≥ 0.634
+ *     beyond; (3) the derivatives within 9.6·10⁻⁶; V6 case (d): orders 1.07,
+ *     0.93, 1.11, the shock 0.18 cells off, the plateau 0.011 % (cases (a),
+ *     (b) fail on order as in rule 1348, (c) passes); V8 (VI): orders 0.78,
+ *     1.77, 4.00; G1 hot: the GPU the CPU's to 0.000 % in the same 19 034
+ *     steps — but 112 657 face Newtons on the GPU left a residual above 10⁻⁶
+ *     (T2 3, T4 28 before): to be understood (open).
+ * (b) FAIL: (4) the table against the joined function — γ̃ − 1 within
+ *     7.8·10⁻⁴ (2·10⁻⁴ allowed), c² within 1.2 % (0.5 %), at Y = −2.67, Z =
+ *     3.305: his 20 000 K row; V8 (VII), 30 atm to Z 3.2: orders 1.44, 1.28,
+ *     1.70 against at least 2.
+ * (c) WHY: rule 1363's interpolant along ln T is C¹ only — its second
+ *     derivative jumps at each of his rows, most at 20 000 K where his rows'
+ *     spacing goes from 500 to 2 000 K; the table's 0.01 nodes (4) and the
+ *     scheme's contact (V8 VII) feel the jumps.
+ * (d) THE MEND: along ln T the quintic Hermite interpolant through each
+ *     column's values, with rule 1363's shape-preserving slopes (rule 1364's
+ *     secant ends) and, at each row, the mean of the two one-sided second
+ *     derivatives of the cubic interpolant (at the ends, its one side's):
+ *     values, slopes and second derivatives shared by both sides, so C². ζ
+ *     must still rise with T between every pair of rows (checked on a fine
+ *     grid; the code stops if not). The checks of rule 1361 (f) run again in
+ *     full.
+ */
+export const RULE_1372_WRITTEN = '2026-09-28' as const;
