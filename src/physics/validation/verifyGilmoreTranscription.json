@@ -1,0 +1,1211 @@
+{
+  "rule": "1356 (b)",
+  "rows": 49,
+  "columns": [-7, -6.5, -6, -5.5, -5, -4.5, -4, -3.5, -3, -2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1],
+  "worstGamma": 755.8692418263199,
+  "worstHk": 0.005234187337498364,
+  "belowEdge": 249,
+  "worstFit": 0.016911072216975853,
+  "flags": [
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 11000,
+      "column": 0,
+      "page": 273,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 40000,
+      "column": -5,
+      "page": 271,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 48000,
+      "column": 1,
+      "page": 273,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 50000,
+      "column": 1,
+      "page": 273,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -7,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -6.5,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -6,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -5.5,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -5,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -4.5,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -4,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -3.5,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -3,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -2.5,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -2,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -1.5,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -1,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": -0.5,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": 0,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": 0.5,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 90000,
+      "column": 1,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 100000,
+      "column": -5.5,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 100000,
+      "column": -5,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 100000,
+      "column": -4.5,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 100000,
+      "column": -4,
+      "page": 272,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 100000,
+      "column": -3.5,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 100000,
+      "column": -3,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 100000,
+      "column": -2.5,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "102",
+      "T": 100000,
+      "column": -2,
+      "page": 274,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 10500,
+      "column": 1,
+      "page": 285,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 13000,
+      "column": -2,
+      "page": 285,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 16000,
+      "column": -3.5,
+      "page": 285,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 17500,
+      "column": 0.5,
+      "page": 285,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 18500,
+      "column": -2,
+      "page": 285,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 20000,
+      "column": -3.5,
+      "page": 285,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 38000,
+      "column": -5.5,
+      "page": 283,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 42000,
+      "column": 0,
+      "page": 285,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 44000,
+      "column": -2.5,
+      "page": 285,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -7,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -6.5,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -6,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -5.5,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -5,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -4.5,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -4,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -3.5,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -3,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -2.5,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -2,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -1.5,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -1,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": -0.5,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": 0,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": 0.5,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 90000,
+      "column": 1,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -7,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -6.5,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -6,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -5.5,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -5,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -4.5,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -4,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -3.5,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -3,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -2.5,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 100000,
+      "column": -2,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 150000,
+      "column": -6.5,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 300000,
+      "column": -4.5,
+      "page": 284,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 300000,
+      "column": 1,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "105",
+      "T": 500000,
+      "column": 0,
+      "page": 286,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 10000,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 10500,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 11000,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 11500,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 12000,
+      "column": -7,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 12000,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 12000,
+      "column": -3.5,
+      "page": 301,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 12500,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 13000,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 13500,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 14500,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 15000,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 15500,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 16000,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 17500,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 22000,
+      "column": -7,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 42000,
+      "column": -4,
+      "page": 299,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 60000,
+      "column": -3.5,
+      "page": 301,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 90000,
+      "column": -7,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 90000,
+      "column": -6.5,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 90000,
+      "column": -6,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 90000,
+      "column": -5.5,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 90000,
+      "column": -5,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 90000,
+      "column": -4.5,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 90000,
+      "column": -4,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 100000,
+      "column": -7,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 100000,
+      "column": -6.5,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 100000,
+      "column": -6,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 200000,
+      "column": -3.5,
+      "page": 302,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 300000,
+      "column": -5.5,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 400000,
+      "column": -4.5,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 500000,
+      "column": -6.5,
+      "page": 300,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 600000,
+      "column": -3,
+      "page": 302,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 800000,
+      "column": -0.5,
+      "page": 302,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "illegible",
+      "table": "109",
+      "T": 1000000,
+      "column": -0.5,
+      "page": 302,
+      "detail": "null in the transcription"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 10000,
+      "column": -0.5,
+      "page": 301,
+      "detail": "γ − 1 0.1484 against Z/Ê = 0.14815, bound 1.47e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 12000,
+      "column": 0,
+      "page": 301,
+      "detail": "γ − 1 0.1632 against Z/Ê = 0.16015, bound 1.56e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 12500,
+      "column": -2,
+      "page": 301,
+      "detail": "γ − 1 0.1373 against Z/Ê = 0.13752, bound 1.21e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 13500,
+      "column": -2,
+      "page": 301,
+      "detail": "γ − 1 0.1339 against Z/Ê = 0.12714, bound 1.08e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 13500,
+      "column": 0,
+      "page": 301,
+      "detail": "γ − 1 0.1653 against Z/Ê = 0.16504, bound 1.58e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 14500,
+      "column": 1,
+      "page": 301,
+      "detail": "γ − 1 0.1778 against Z/Ê = 0.18107, bound 1.82e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 15000,
+      "column": -1,
+      "page": 301,
+      "detail": "γ − 1 0.1519 against Z/Ê = 0.15156, bound 1.32e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 15500,
+      "column": 0,
+      "page": 301,
+      "detail": "γ − 1 0.1685 against Z/Ê = 0.17694, bound 1.65e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 22000,
+      "column": -5,
+      "page": 299,
+      "detail": "γ − 1 0.1128 against Z/Ê = 0.11198, bound 7.34e-5"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 32000,
+      "column": 1,
+      "page": 301,
+      "detail": "γ − 1 0.193 against Z/Ê = 0.18307, bound 1.47e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 44000,
+      "column": 1,
+      "page": 301,
+      "detail": "γ − 1 0.20030000000000003 against Z/Ê = 0.19896, bound 1.47e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 50000,
+      "column": -0.5,
+      "page": 301,
+      "detail": "γ − 1 0.1071 against Z/Ê = 0.18706, bound 1.06e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 100000,
+      "column": 0.5,
+      "page": 302,
+      "detail": "γ − 1 0.2121 against Z/Ê = 0.29680, bound 1.49e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 150000,
+      "column": -3.5,
+      "page": 302,
+      "detail": "γ − 1 0.16790000000000002 against Z/Ê = 0.18788, bound 1.41e-4"
+    },
+    {
+      "check": "gamma",
+      "table": "109",
+      "T": 500000,
+      "column": -4.5,
+      "page": 300,
+      "detail": "γ − 1 0.17900000000000002 against Z/Ê = 0.18313, bound 1.18e-4"
+    },
+    {
+      "check": "smoothness",
+      "table": "102",
+      "T": 14000,
+      "column": -7,
+      "page": 271,
+      "detail": "second difference along T 4.65e+0, local median 8.98e-1"
+    },
+    {
+      "check": "smoothness",
+      "table": "102",
+      "T": 44000,
+      "column": 1,
+      "page": 273,
+      "detail": "second difference along T 6.84e+0, local median 7.44e-1"
+    },
+    {
+      "check": "smoothness",
+      "table": "102",
+      "T": 300000,
+      "column": -6.5,
+      "page": 272,
+      "detail": "second difference along ρ 7.53e-3, local median 1.33e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "102",
+      "T": 300000,
+      "column": -6,
+      "page": 272,
+      "detail": "second difference along ρ 1.03e-2, local median 1.35e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "102",
+      "T": 300000,
+      "column": -5,
+      "page": 272,
+      "detail": "second difference along ρ 1.27e-2, local median 1.92e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "102",
+      "T": 400000,
+      "column": -6.5,
+      "page": 272,
+      "detail": "second difference along ρ 6.41e-3, local median 8.07e-4"
+    },
+    {
+      "check": "smoothness",
+      "table": "102",
+      "T": 400000,
+      "column": -6,
+      "page": 272,
+      "detail": "second difference along ρ 1.19e-2, local median 8.10e-4"
+    },
+    {
+      "check": "smoothness",
+      "table": "102",
+      "T": 400000,
+      "column": -5.5,
+      "page": 272,
+      "detail": "second difference along ρ 1.08e-2, local median 1.33e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "102",
+      "T": 500000,
+      "column": -4,
+      "page": 272,
+      "detail": "second difference along ρ 1.28e-2, local median 1.97e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 14000,
+      "column": -7,
+      "page": 283,
+      "detail": "second difference along T 1.20e+1, local median 2.13e+0"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 14000,
+      "column": -2,
+      "page": 285,
+      "detail": "second difference along T 4.10e+1, local median 4.08e+0"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 15000,
+      "column": 0,
+      "page": 285,
+      "detail": "second difference along T 4.22e+1, local median 2.78e+0"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 15500,
+      "column": 0,
+      "page": 285,
+      "detail": "second difference along T 9.69e+1, local median 2.13e+0"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 16000,
+      "column": 0,
+      "page": 285,
+      "detail": "second difference along T 4.73e+1, local median 2.04e+0"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 14000,
+      "column": 1,
+      "page": 285,
+      "detail": "second difference along T 1.69e+1, local median 2.72e+0"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 14500,
+      "column": 1,
+      "page": 285,
+      "detail": "second difference along T 2.85e+1, local median 2.72e+0"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 15000,
+      "column": 1,
+      "page": 285,
+      "detail": "second difference along T 1.72e+1, local median 2.78e+0"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 100000,
+      "column": 0,
+      "page": 286,
+      "detail": "second difference along ρ 3.38e-1, local median 1.16e-2"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 100000,
+      "column": 0.5,
+      "page": 286,
+      "detail": "second difference along ρ 6.69e-1, local median 1.16e-2"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 300000,
+      "column": -6,
+      "page": 284,
+      "detail": "second difference along ρ 5.75e-2, local median 6.99e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 400000,
+      "column": -6.5,
+      "page": 284,
+      "detail": "second difference along ρ 2.04e-2, local median 3.11e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 400000,
+      "column": -6,
+      "page": 284,
+      "detail": "second difference along ρ 4.60e-2, local median 3.11e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 400000,
+      "column": -5.5,
+      "page": 284,
+      "detail": "second difference along ρ 4.29e-2, local median 3.11e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 500000,
+      "column": -6.5,
+      "page": 284,
+      "detail": "second difference along ρ 8.29e-3, local median 1.03e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 500000,
+      "column": -6,
+      "page": 284,
+      "detail": "second difference along ρ 1.24e-2, local median 1.03e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 500000,
+      "column": -5.5,
+      "page": 284,
+      "detail": "second difference along ρ 6.99e-3, local median 1.12e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 500000,
+      "column": -5,
+      "page": 284,
+      "detail": "second difference along ρ 2.60e-2, local median 3.11e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 500000,
+      "column": -4.5,
+      "page": 284,
+      "detail": "second difference along ρ 2.42e-2, local median 3.23e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 500000,
+      "column": -4,
+      "page": 284,
+      "detail": "second difference along ρ 6.99e-2, local median 5.92e-3"
+    },
+    {
+      "check": "smoothness",
+      "table": "105",
+      "T": 500000,
+      "column": -3.5,
+      "page": 286,
+      "detail": "second difference along ρ 3.46e-2, local median 6.79e-3"
+    }
+  ]
+}

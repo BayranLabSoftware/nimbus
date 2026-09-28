@@ -20,7 +20,7 @@
  * and the first positive phase's impulse.
  */
 
-import { AIR_COLD_E, AIR_RHO0, airEffectiveEdge, airTabled, rp1181 } from '../blast2d/airEos.js';
+import { AIR_COLD_E, AIR_RHO0, airDataTop, airTabled, rp1181 } from '../blast2d/airEos.js';
 
 const G = 3;
 
@@ -194,8 +194,9 @@ export class BlastSolver1D {
 
   /**
    * Rule 1334 (e): the energy above the air at rest held by cells beyond the
-   * equation of state's effective edge Z_h (rules 1336–1339), J — C1 and C2
-   * are undetermined where it ever exceeds 1 % of the source.
+   * equation of state's data, J — C1 and C2 are undetermined where it ever
+   * exceeds 1 % of the source. Since rules 1361–1362 the data's top is
+   * Gilmore's 1 000 000 K line (`airDataTop`); before, the fit's Z_h.
    */
   beyondEdgeEnergy(): number {
     if (this.eos === 'ideal') return 0;
@@ -206,7 +207,7 @@ export class BlastSolver1D {
       const e = ((this.en[i] ?? 0) - (0.5 * m * m) / r) / r;
       if (!(e > AIR_COLD_E)) continue;
       const y = Math.log10(r / AIR_RHO0);
-      if (Math.log10(e / rp1181.RT0) > airEffectiveEdge(y).z)
+      if (Math.log10(e / rp1181.RT0) > airDataTop(y))
         sum += ((this.en[i] ?? 0) - this.p0 / (this.gamma - 1)) * (this.vol[i] ?? 0);
     }
     return sum;

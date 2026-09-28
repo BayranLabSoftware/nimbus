@@ -1,0 +1,25 @@
+{
+  "rule": "1361 (f)",
+  "case": {
+    "atmosphere": {
+      "kind": "uniform",
+      "rho0": 1.225,
+      "p0": 101325
+    },
+    "energy": 4184000000000,
+    "height": 0,
+    "radius": 10,
+    "dx": 2.5,
+    "rMax": 300,
+    "zMax": 300,
+    "soundFloor": 1.1,
+    "limiter": "has",
+    "eos": "air"
+  },
+  "g1": {
+    "reaches": 0,
+    "peaks": 0.0000014643785810619647,
+    "passes": true
+  },
+  "newtonResiduals": 112657
+}

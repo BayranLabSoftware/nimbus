@@ -56,6 +56,25 @@ const t4: BlastCase = {
   eos: 'air',
 };
 
+// Rule 1361 (f): with 'hot', G1 on a source above the join to Gilmore's air
+// — 1 kt in a 10 m sphere at the ground (Z ≈ 4.0), 2.5 m cells, 300 m.
+if (process.argv[2] === 'hot') {
+  const hot: BlastCase = { ...t2, radius: 10, dx: 2.5, rMax: 300, zMax: 300 };
+  const gpuHot = (await withGpuPage(async (page) =>
+    page.evaluate(async (cc) => window.blast2dGpu?.runCaseGpu(cc as never), hot)
+  )) as unknown as BlastRun & { newtonResiduals?: number };
+  const cpuHot = runCase(hot);
+  const g1Hot = compare(cpuHot, gpuHot);
+  console.log(
+    `G1 hot: reaches within ${(g1Hot.reaches * 100).toFixed(3)} %, peaks within ${(g1Hot.peaks * 100).toFixed(3)} % — ${g1Hot.passes ? 'PASSES' : 'FAILS'}; steps CPU ${String(cpuHot.steps)}, GPU ${String(gpuHot.steps)}; Newton residuals ${String(gpuHot.newtonResiduals)}`
+  );
+  writeFileSync(
+    'src/physics/validation/verifyBlastGpuAirHot.json',
+    `${JSON.stringify({ rule: '1361 (f)', case: hot, g1: g1Hot, newtonResiduals: gpuHot.newtonResiduals }, null, 2)}\n`
+  );
+  process.exit(0);
+}
+
 const result = await withGpuPage(async (page) => {
   const rest = async (atmosphere: unknown): Promise<number> => {
     const c = { ...t2, atmosphere, energy: 1 };

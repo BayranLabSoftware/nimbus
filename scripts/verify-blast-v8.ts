@@ -10,8 +10,11 @@
  * between the two finest grids.
  *
  *   pnpm exec tsx scripts/verify-blast-v8.ts [I,II,III,IV,V]
+ *   pnpm exec tsx scripts/verify-blast-v8.ts VI,VII
  *
- * Writes src/physics/validation/verifyBlastV8.json.
+ * Writes src/physics/validation/verifyBlastV8.json; with VI,VII — rule 1361
+ * (f): 1 atm to Z 3.4 and 30 atm to Z 3.2, across the join to Gilmore's air —
+ * verifyBlastV8Joined.json.
  */
 
 import { writeFileSync } from 'node:fs';
@@ -36,8 +39,12 @@ const WAVES: Wave[] = [
   { name: 'III', pAtm: 1e-4, zTop: 3.2, ring: false },
   { name: 'IV', pAtm: 1e-5, zTop: 1.2, ring: false },
   { name: 'V', pAtm: 1, zTop: 3.0, ring: true },
+  // Rule 1361 (f): across the join to Gilmore's air (rule 1362's band).
+  { name: 'VI', pAtm: 1, zTop: 3.4, ring: false },
+  { name: 'VII', pAtm: 30, zTop: 3.2, ring: false },
 ];
 const wanted = (process.argv[2] ?? 'I,II,III,IV,V').split(',');
+const joinedOnly = wanted.join(',') === 'VI,VII';
 
 /** Z at (r, z) for a wave. */
 function zAt(w: Wave, r: number, z: number): number {
@@ -117,8 +124,13 @@ console.log(
           .join(', ')})`
   }`
 );
-if (wanted.length === WAVES.length)
+if (wanted.join(',') === 'I,II,III,IV,V')
   writeFileSync(
     'src/physics/validation/verifyBlastV8.json',
     `${JSON.stringify({ rule: '1334 (c) V8, 1346', uMs: U, tEnd: T_END, waves: results, passes: allPass }, null, 2)}\n`
+  );
+if (joinedOnly)
+  writeFileSync(
+    'src/physics/validation/verifyBlastV8Joined.json',
+    `${JSON.stringify({ rule: '1361 (f), 1362', uMs: U, tEnd: T_END, waves: results, passes: allPass }, null, 2)}\n`
   );

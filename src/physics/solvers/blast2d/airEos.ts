@@ -24,6 +24,7 @@
  */
 
 import table from './airEosRp1181.json';
+import { GILMORE_Y_MAX, gilmoreBand, gilmoreDataTop, gilmoreGamma } from './airGilmore.js';
 
 interface Column {
   readonly zMin: number | null;
@@ -485,8 +486,61 @@ export function airBlended(
   };
 }
 
+/**
+ * Rules 1361 and 1362: the blended fit joined to Gilmore's air (`airGilmore.ts`)
+ * — below his Z at 10 000 K the blended fit exactly, above his Z at 14 000 K
+ * his air, between them w = s²(3 − 2s) with s the place in that band; the
+ * derivatives with w's own. `guess` is a starting ln T for his Newton.
+ */
+export function airGammaJoined(y: number, z: number, guess?: number): Blended & { x: number } {
+  const band = bandAt(Math.min(3, Math.max(-7, y)));
+  if (z <= band.zl) return { ...airGammaBlended(y, z), x: NaN };
+  const g = gilmoreGamma(Math.min(3, Math.max(-7, y)), z, guess);
+  const clamped = y < -7 || y > 3;
+  if (z >= band.zu) return { f: g.f, fY: clamped ? 0 : g.fY, fZ: g.fZ, x: g.x };
+  const fit = airGammaBlended(y, z);
+  const d = band.zu - band.zl;
+  const s = (z - band.zl) / d;
+  const w = s * s * (3 - 2 * s);
+  const dw = 6 * s * (1 - s);
+  const sY = -(band.zlY + s * (band.zuY - band.zlY)) / d;
+  const diff = g.f - fit.f;
+  return {
+    f: fit.f + w * diff,
+    fY: clamped ? 0 : fit.fY + w * (g.fY - fit.fY) + dw * sY * diff,
+    fZ: fit.fZ + w * (g.fZ - fit.fZ) + (dw / d) * diff,
+    x: g.x,
+  };
+}
+
+/** The band at the last few Y asked (the table asks three per row). */
+const bandCache = new Map<number, ReturnType<typeof gilmoreBand>>();
+function bandAt(y: number): ReturnType<typeof gilmoreBand> {
+  const hit = bandCache.get(y);
+  if (hit !== undefined) return hit;
+  if (bandCache.size >= 8) bandCache.clear();
+  const band = gilmoreBand(y);
+  bandCache.set(y, band);
+  return band;
+}
+
+/** Rule 1362 (c): the band's top below the fit's Z_h at every Y of the
+ *  table, or the equation of state refuses to build. */
+function checkBand(y: number): void {
+  const band = gilmoreBand(y);
+  if (!(band.zu <= airEffectiveEdge(y).z))
+    throw new Error(`airEos: rule 1362 (c) -- the join's band crosses Z_h at Y = ${String(y)}`);
+}
+
+/** The top of the joined equation of state's data at Y (rule 1361 (e)): his
+ *  1 000 000 K line within his densities, the band's foot above them. */
+export function airDataTop(y: number): number {
+  return y <= GILMORE_Y_MAX ? gilmoreDataTop(y) : gilmoreBand(y).zl;
+}
+
 /*
- * Rule 1334 (d): the blended function tabulated once in (Y, Z) and read by
+ * Rule 1334 (d): the blended function — since rules 1361–1362 joined to
+ * Gilmore's air — tabulated once in (Y, Z) and read by
  * bicubic Hermite interpolation — values, γ̃_Y, γ̃_Z and γ̃_YZ at the nodes
  * (γ̃_YZ by central differences of γ̃_Z in Y), every TABLE_STEP in Y from −7
  * to 3 and in Z from AIR_COLD_Z to TABLE_Z_TOP (held beyond, where the
@@ -495,7 +549,7 @@ export function airBlended(
  * consistent equation of state.
  */
 const TABLE_STEP = 0.01;
-const TABLE_Z_TOP = 4.5;
+const TABLE_Z_TOP = 5.45;
 const TABLE_NY = Math.round(10 / TABLE_STEP) + 1;
 const TABLE_NZ = Math.round((TABLE_Z_TOP - AIR_COLD_Z) / TABLE_STEP) + 1;
 /** The table's geometry and the reference state, for the GPU's shader. */
@@ -520,11 +574,15 @@ function airTable(): Float64Array {
   const h = 1e-6;
   for (let m = 0; m < TABLE_NY; m++) {
     const y = -7 + m * TABLE_STEP;
+    checkBand(y);
+    // His Newton starts from the node below's temperature.
+    let guess = Math.log(1e4);
     for (let n = 0; n < TABLE_NZ; n++) {
       const z = AIR_COLD_Z + n * TABLE_STEP;
-      const v = airGammaBlended(y, z);
-      const up = airGammaBlended(Math.min(3, y + h), z);
-      const down = airGammaBlended(Math.max(-7, y - h), z);
+      const v = airGammaJoined(y, z, guess);
+      if (Number.isFinite(v.x)) guess = v.x;
+      const up = airGammaJoined(Math.min(3, y + h), z, guess);
+      const down = airGammaJoined(Math.max(-7, y - h), z, guess);
       const o = 4 * (m * TABLE_NZ + n);
       t[o] = v.f;
       t[o + 1] = v.fY;
@@ -536,6 +594,12 @@ function airTable(): Float64Array {
   airBlendedCounts.clamped = saved.clamped;
   airTableData = t;
   return t;
+}
+
+/** Rule 1361 (d): the table's nodes as the CPU holds them (for its check;
+ *  not to be written). */
+export function airTableNodes(): Float64Array {
+  return airTable();
 }
 
 /** Rules 1352–1354: the table for the GPU — its nodes (γ̃, γ̃_Y, γ̃_Z, γ̃_YZ)

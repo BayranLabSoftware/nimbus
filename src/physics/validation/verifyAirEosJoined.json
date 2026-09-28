@@ -1,0 +1,312 @@
+{
+  "rule": "1361 (d), (f); 1362",
+  "nodes": {
+    "compared": 220091,
+    "differing": 0,
+    "passes": true
+  },
+  "hk": {
+    "worst": 0.01771451187710882,
+    "median": 0.00444876181294096,
+    "passes": true
+  },
+  "grid": {
+    "points": 3272500,
+    "minima": {
+      "gamma": 0.07380166582729486,
+      "dpde": 0.1073042021101512,
+      "c2": 0.8249975587438243,
+      "fundamental": 0.1708248257657753
+    },
+    "where": {
+      "gamma": "Y -7.50, Z 3.169",
+      "dpde": "Y -7.50, Z 1.471",
+      "c2": "Y -7.50, Z 1.467",
+      "fundamental": "Y -6.72, Z 4.601"
+    },
+    "fundamentalBeyond": 0.6337547316569586,
+    "negativeBeyond": 0,
+    "passes": true
+  },
+  "derivatives": {
+    "table": 2.0992500612131787e-9,
+    "tableWhere": "Y -6.46, Z 3.271",
+    "joined": 0.000009629262086668922,
+    "joinedWhere": "Y -3.98, Z 4.679",
+    "passes": true
+  },
+  "table": {
+    "gamma": 0.0007777858264752524,
+    "c2": 0.012091273848850892,
+    "where": "Y -2.674, Z 3.305",
+    "passes": false
+  },
+  "skipped": [
+    {
+      "table": "pvrt",
+      "T": 22000,
+      "column": -7
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": -7
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": -7
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": -6.5
+    },
+    {
+      "table": "ert",
+      "T": 150000,
+      "column": -6.5
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": -6
+    },
+    {
+      "table": "ert",
+      "T": 38000,
+      "column": -5.5
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -5.5
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": -5.5
+    },
+    {
+      "table": "pvrt",
+      "T": 40000,
+      "column": -5
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -5
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": -5
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -4.5
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": -4.5
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": -4.5
+    },
+    {
+      "table": "pvrt",
+      "T": 500000,
+      "column": -4.5
+    },
+    {
+      "table": "ert",
+      "T": 500000,
+      "column": -4.5
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -4
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": -4
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": -4
+    },
+    {
+      "table": "ert",
+      "T": 16000,
+      "column": -3.5
+    },
+    {
+      "table": "ert",
+      "T": 20000,
+      "column": -3.5
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -3.5
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": -3.5
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": -3.5
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -3
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": -3
+    },
+    {
+      "table": "ert",
+      "T": 44000,
+      "column": -2.5
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -2.5
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": -2.5
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": -2.5
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -2
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": -2
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": -2
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -1.5
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": -1.5
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -1
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": -1
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": -0.5
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": -0.5
+    },
+    {
+      "table": "pvrt",
+      "T": 11000,
+      "column": 0
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": 0
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": 0
+    },
+    {
+      "table": "ert",
+      "T": 17500,
+      "column": 0.5
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": 0.5
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": 0.5
+    },
+    {
+      "table": "ert",
+      "T": 100000,
+      "column": 0.5
+    },
+    {
+      "table": "ert",
+      "T": 10500,
+      "column": 1
+    },
+    {
+      "table": "pvrt",
+      "T": 48000,
+      "column": 1
+    },
+    {
+      "table": "pvrt",
+      "T": 50000,
+      "column": 1
+    },
+    {
+      "table": "pvrt",
+      "T": 90000,
+      "column": 1
+    },
+    {
+      "table": "ert",
+      "T": 90000,
+      "column": 1
+    },
+    {
+      "table": "ert",
+      "T": 300000,
+      "column": 1
+    }
+  ],
+  "passes": false
+}

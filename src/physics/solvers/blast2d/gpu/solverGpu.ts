@@ -725,6 +725,30 @@ export class BlastSolverGpu {
     return out;
   }
 
+  /** Rule 1359 (a): the axis column's cells (i = 0) of rows jFrom … jTo − 1,
+   *  as `state` holds them, vec4 per row. */
+  async axisColumn(jFrom: number, jTo: number): Promise<Float64Array> {
+    const rows = jTo - jFrom;
+    const staging = this.device.createBuffer({
+      size: 32 * rows,
+      usage: BUFFER.MAP_READ | BUFFER.COPY_DST,
+    });
+    const encoder = this.device.createCommandEncoder();
+    for (let n = 0; n < rows; n++) {
+      const at = 16 * ((jFrom + n + G) * this.stride + G);
+      encoder.copyBufferToBuffer(this.u, at, staging, 16 * n, 16);
+      encoder.copyBufferToBuffer(this.uLo, at, staging, 16 * (rows + n), 16);
+    }
+    this.device.queue.submit([encoder.finish()]);
+    await staging.mapAsync(MAP_READ);
+    const both = new Float32Array(staging.getMappedRange().slice(0));
+    staging.unmap();
+    staging.destroy();
+    const out = new Float64Array(4 * rows);
+    for (let k = 0; k < 4 * rows; k++) out[k] = (both[k] ?? 0) + (both[4 * rows + k] ?? 0);
+    return out;
+  }
+
   /** The background pressure of the first row (Pa). */
   get groundPressure(): number {
     return this.pBar0;

@@ -271,10 +271,104 @@ export async function conservationCheck(
   };
 }
 
+/** The overpressure ladder of the one-dimensional solver: from 10 Pa, 2 %
+ *  apart, to 10⁹ Pa. */
+const LADDER_FROM = 10;
+const LADDER_STEP = 1.02;
+const LADDER = Math.ceil(Math.log(1e9 / LADDER_FROM) / Math.log(LADDER_STEP)) + 1;
+
+/**
+ * Rule 1359 (a): the shock's arrival straight up from a burst aloft — every
+ * cell of the axis column above the burst read as the one-dimensional
+ * solver reads a probe (`../../blast1d/solver.ts`): the largest p − p̄ over
+ * the run, the crossing times of the ladder linear in time within a step,
+ * the foot at `share` of the cell's final peak in ln Δp between rungs. The
+ * axis column is read back after every step.
+ * Runs until the cell at `stopRadius` above the burst has fallen below a
+ * third of its peak.
+ */
+export async function axisFeet(
+  c: GpuCase,
+  stopRadius: number,
+  share = 0.05
+): Promise<Record<string, unknown>> {
+  const started = performance.now();
+  const ref = reference(c);
+  const solver = await trusted(new BlastSolverGpu(await gpuDevice(), ref, limiterOf(c)));
+  const jFrom = Math.floor(c.height / c.dx);
+  const cells: number[] = [];
+  for (let j = jFrom; j < ref.nz; j++) if ((j + 0.5) * c.dx > c.height) cells.push(j);
+  const distance = cells.map((j) => Math.hypot(ref.radius(0), (j + 0.5) * c.dx - c.height));
+  const stop = distance.findIndex((d) => d >= stopRadius);
+  if (stop < 0) throw new Error('blast2d gpu: the axis does not reach the stop radius');
+  const peak = new Float64Array(cells.length);
+  const previous = new Float64Array(cells.length);
+  const next = new Int32Array(cells.length);
+  const cross = cells.map(() => new Float64Array(LADDER).fill(NaN));
+  const jLo = cells[0] ?? 0;
+  const jHi = (cells[cells.length - 1] ?? 0) + 1;
+  // The axis cells' p − p̄, through the reference's own pressure.
+  const over = (column: Float64Array, n: number): number => {
+    const j = cells[n] ?? 0;
+    const k = ref.index(0, j);
+    const m = 4 * (j - jLo);
+    ref.rho[k] = ref.backgroundDensity(j) + (column[m] ?? 0);
+    ref.mr[k] = column[m + 1] ?? 0;
+    ref.mz[k] = column[m + 2] ?? 0;
+    ref.en[k] = ref.backgroundPressure(j) / (ref.gamma - 1) + (column[m + 3] ?? 0);
+    return ref.pressure(0, j) - ref.backgroundPressure(j);
+  };
+  while (solver.steps < 1e6) {
+    const dt = await solver.step();
+    const state = await solver.axisColumn(jLo, jHi);
+    for (let n = 0; n < cells.length; n++) {
+      const dp = over(state, n);
+      if (dp > (peak[n] ?? 0)) peak[n] = dp;
+      const before = previous[n] ?? 0;
+      const row = cross[n] ?? new Float64Array(0);
+      while ((next[n] ?? 0) < LADDER) {
+        const level = LADDER_FROM * LADDER_STEP ** (next[n] ?? 0);
+        if (!(dp >= level)) break;
+        row[next[n] ?? 0] =
+          before < level ? solver.time - (dt * (dp - level)) / (dp - before) : solver.time;
+        next[n] = (next[n] ?? 0) + 1;
+      }
+      previous[n] = dp;
+    }
+    const top = peak[stop] ?? 0;
+    if (top > 1e-4 * ref.backgroundPressure(0) && (previous[stop] ?? 0) < top / 3) break;
+  }
+  const foot = cells.map((_, n) => {
+    const level = share * (peak[n] ?? NaN);
+    const k = Math.ceil(Math.log(level / LADDER_FROM) / Math.log(LADDER_STEP));
+    const a = cross[n]?.[Math.max(0, k - 1)] ?? NaN;
+    const b = cross[n]?.[k] ?? NaN;
+    const la = LADDER_FROM * LADDER_STEP ** Math.max(0, k - 1);
+    const lb = LADDER_FROM * LADDER_STEP ** k;
+    return a + ((b - a) * Math.log(level / la)) / Math.log(lb / la);
+  });
+  return {
+    case: c,
+    engine: 'gpu',
+    adapter: adapterName,
+    nr: ref.nr,
+    nz: ref.nz,
+    steps: solver.steps,
+    seconds: (performance.now() - started) / 1000,
+    time: solver.time,
+    limitedFaces: await solver.fallbacks(),
+    ...(solver.air ? { newtonResiduals: await solver.newtonResiduals() } : {}),
+    distance,
+    peak: Array.from(peak),
+    foot,
+  };
+}
+
 declare global {
   interface Window {
     blast2dGpu?: {
       runCaseGpu: typeof runCaseGpu;
+      axisFeet: typeof axisFeet;
       restCheck: typeof restCheck;
       conservationCheck: typeof conservationCheck;
       probeFailure: typeof probeFailure;
@@ -285,6 +379,7 @@ declare global {
 }
 window.blast2dGpu = {
   runCaseGpu,
+  axisFeet,
   restCheck,
   conservationCheck,
   probeFailure,

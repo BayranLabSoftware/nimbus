@@ -20,13 +20,21 @@
  * crossing of the mean of the densities either side) and the plateau's mean
  * pressure — its cells more than three from either end — within 0.5 % of p*.
  *
- *   pnpm exec tsx scripts/verify-blast-v6.ts
+ *   pnpm exec tsx scripts/verify-blast-v6.ts [joined]
  *
- * Writes src/physics/validation/verifyBlastV6.json.
+ * Writes src/physics/validation/verifyBlastV6.json (verifyBlastV6Joined.json
+ * with 'joined': rules 1361 (f), 1362 — the table joined to Gilmore's air,
+ * and case (d)).
  */
 
 import { writeFileSync } from 'node:fs';
-import { AIR_RHO0, airTabled, airTemperature } from '../src/physics/solvers/blast2d/airEos.js';
+import {
+  AIR_COLD_E,
+  AIR_RHO0,
+  AIR_TABLE_GEOMETRY,
+  airTabled,
+  airTemperature,
+} from '../src/physics/solvers/blast2d/airEos.js';
 import { uniformAtmosphere } from '../src/physics/solvers/blast2d/atmosphere.js';
 import { BlastSolver2D } from '../src/physics/solvers/blast2d/solver.js';
 import { exactRiemann, type Eos, type Solution, type State } from './riemann-air-exact.js';
@@ -122,16 +130,36 @@ function exactAverage(ex: Solution, a: number, b: number, t: number): number {
   return sum / (b - a);
 }
 
-const CASES: [string, [number, number], [number, number]][] = [
-  ['a', [50, 8000], [1, 300]],
-  ['b', [1000, 15000], [1, 300]],
-  ['c', [4, 5500], [1, 4500]],
+// Rules 1361 (f), 1362: with 'joined' the table joined to Gilmore's air, and
+// case (d) — ρ = 0.01 ρ₀ both sides, Z = 4.4 against 4.1 — added; a right
+// state above the cold branch runs over a cold background of its pressure
+// (the CPU solver's background only scales ρ and p: the boundaries copy
+// outward), as rule 1352 (a) refuses a hot one.
+const joined = process.argv[2] === 'joined';
+function stateFromRhoZ(y: number, z: number): State {
+  const rho = AIR_RHO0 * 10 ** y;
+  const e = AIR_TABLE_GEOMETRY.rt0 * 10 ** z;
+  return { rho, u: 0, p: air.p(e, rho), e };
+}
+const CASES: [string, () => State, () => State][] = [
+  ['a', () => stateFromPT(50, 8000), () => stateFromPT(1, 300)],
+  ['b', () => stateFromPT(1000, 15000), () => stateFromPT(1, 300)],
+  ['c', () => stateFromPT(4, 5500), () => stateFromPT(1, 4500)],
+  ...(joined
+    ? [
+        ['d', () => stateFromRhoZ(-2, 4.4), () => stateFromRhoZ(-2, 4.1)] as [
+          string,
+          () => State,
+          () => State,
+        ],
+      ]
+    : []),
 ];
 const results = [];
 let allPass = toroPasses;
-for (const [name, [pl, tl], [pr, tr]] of CASES) {
-  const l = stateFromPT(pl, tl);
-  const r = stateFromPT(pr, tr);
+for (const [name, left, right] of CASES) {
+  const l = left();
+  const r = right();
   const ex = exactRiemann(air, l, r, DS);
   const half = exactRiemann(air, l, r, DS / 2);
   let halving = Math.max(
@@ -160,7 +188,12 @@ for (const [name, [pl, tl], [pr, tr]] of CASES) {
   }[] = [];
   for (const nz of CELLS) {
     const dz = LENGTH / nz;
-    const solver = new BlastSolver2D({ nr: NR, nz, dx: dz }, uniformAtmosphere(r.rho, r.p), {
+    const cold = r.e <= AIR_COLD_E;
+    const background =
+      !joined || cold
+        ? uniformAtmosphere(r.rho, r.p)
+        : uniformAtmosphere(r.p / (0.4 * 0.99 * AIR_COLD_E), r.p);
+    const solver = new BlastSolver2D({ nr: NR, nz, dx: dz }, background, {
       limiter: 'has',
       eos: 'air',
     });
@@ -255,6 +288,8 @@ for (const [name, [pl, tl], [pr, tr]] of CASES) {
 }
 console.log(`V6 ${allPass ? 'PASSES' : 'FAILS'}`);
 writeFileSync(
-  'src/physics/validation/verifyBlastV6.json',
+  joined
+    ? 'src/physics/validation/verifyBlastV6Joined.json'
+    : 'src/physics/validation/verifyBlastV6.json',
   `${JSON.stringify({ rule: '1334 (c) V6, 1345', toro: { worst: toroWorst, passes: toroPasses }, cases: results, passes: allPass }, null, 2)}\n`
 );
