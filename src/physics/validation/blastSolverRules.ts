@@ -3992,3 +3992,71 @@ export const RULE_1372_WRITTEN = '2026-09-28' as const;
  * (c) The verdict run of rule 1361 (f) again, in full.
  */
 export const RULE_1373_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1374. THE SECOND VERDICT RUN FAILS THE SAME TWO; THE CAUSE, AND
+ * ISOLATED GAPS FILLED (28 September 2026, 12:33).
+ *
+ * (a) THE RUN (rule 1373's interpolant): (0)–(3) PASS as before (𝒢 ≥ 0.171);
+ *     V6 (d) PASSES; V8 (VI) PASSES; G1 hot PASSES (0.000 %; 112 706 face
+ *     Newtons left above 10⁻⁶ on the GPU, still open); (4) FAILS, c² 1.57 %
+ *     at Y −2.674, Z 3.305; V8 (VII) FAILS, orders 1.40, 1.28, 1.58. Rule
+ *     1372 (c)'s diagnosis was wrong: making the interpolant C² did not help.
+ * (b) THE CAUSE, looked at: at Y −2.674 γ̃_Z rises from 0.41 to 0.53 and
+ *     back to 0.45 within 0.005 of Z about 19 750 K — narrower than the
+ *     table's step. His E/RT at 20 000 K, column −3.5, is set aside (rule
+ *     1370 step 3), so that column's interpolant bridges 19 500 → 22 000 K;
+ *     the not-a-knot spline across the columns, of global support, carries
+ *     the bridge's shape to the columns about it. The failing V8 (VII) runs
+ *     at 30 atm near Y ≈ −1 through 20 000 K, where column 0.5 has its E/RT
+ *     at 17 500 K set aside likewise.
+ * (c) THE MEND: below 50 000 K (his rows dense), a cell of 102 or 105 left
+ *     empty whose column has both neighbouring rows valued is filled, in the
+ *     logarithm, by the mean of two predictions — along ln T, the cubic
+ *     through the two rows each side (the straight line if they are not
+ *     all valued); along the density, the cubic through the two columns
+ *     each side at the same row (the line likewise; none at the table's
+ *     edge columns, then the first alone). Filled cells listed. Above 50 000
+ *     K gaps stay skipped (rule 1363 (c)).
+ * (d) Then rule 1361 (f)'s checks again, in full.
+ */
+export const RULE_1374_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1375. A GENUINE NARROW FEATURE: THE TABLE MADE FINER IN Z; V8 (VII)
+ * DECLARED; SECOND-ORDER SLOPES WHERE HIS ROWS ARE DENSE (28 September 2026,
+ * 12:47; Andrea's choice: the finer table, C1 run and judged again).
+ *
+ * (a) FOUND, looked at in his printed rows (column −2.5): γ̃ − 1 = 0.1334,
+ *     0.1358, 0.1381, 0.1405 at 18 500–20 000 K, 0.1495 and 0.1563 at 22 000
+ *     and 24 000 K — smooth — but dγ̃/dZ between rows 0.31, 0.35, 0.41, 0.43,
+ *     then 0.26: a genuine peak of γ̃_Z where the first ionization sets in,
+ *     some 0.02–0.03 wide in Z, two or three of the table's 0.01 steps. With
+ *     rule 1374's fills and (below) second-order slopes the interpolant's
+ *     overshoot on it falls (γ̃_Z at Y −2.674 from 0.53 to 0.49, the data
+ *     ~0.43–0.47 there), but the table still cannot follow the peak: check
+ *     (4)'s 1.2–1.6 % in c² is the table's resolution of his air.
+ * (b) V8 (VII), 30 atm to Z 3.2, crosses that peak where its wave's Z
+ *     changes by about 0.2 per metre: the peak is some 0.1 m of the wave,
+ *     less than its finest cell (0.25 m); the scheme cannot resolve the
+ *     equation of state's feature, and its order between those grids is not
+ *     asymptotic. Declared, not amended (as rule 1348 (c) for V6 (a), (b)):
+ *     V8 (VII) stays failed; V8 (VI) on the same join, order 4.0, passes.
+ * (c) THE MEND OF THE TABLE: its step in Z from 0.01 to 0.005 (in Y 0.01
+ *     kept: his columns are 0.5 apart and the feature is narrow in Z), top
+ *     5.45; on the CPU and in the GPU's real-air kernels (the ideal gas's
+ *     kernels untouched). Every state's tabulated value changes a little,
+ *     the cold branch aside; so rule 1361 (d)'s bit-identity below the join
+ *     no longer holds for the interpolated values — check (0) becomes: the
+ *     new nodes at the old nodes' places equal the old nodes to the bit (the
+ *     change is the resolution only) — and C1's runs are made again and C1
+ *     judged again by rules 1333, 1349–1351 unchanged.
+ * (d) THE SLOPES ALONG ln T below 50 000 K: the parabola's through each row
+ *     and its two neighbours (second order on his unequal rows — at 20 000 K
+ *     they go from 500 to 2 000 K apart), held by Hyman's filter to [0,
+ *     3·min|δ|] of the data's sign; rule 1363's elsewhere; with rule 1374's
+ *     fills kept.
+ * (e) Then: rule 1361 (f)'s checks in full (check (0) as in (c)); the GPU's
+ *     V7 and G0/G1/G2 in real air again; C1 again; then Trinity.
+ */
+export const RULE_1375_WRITTEN = '2026-09-28' as const;
