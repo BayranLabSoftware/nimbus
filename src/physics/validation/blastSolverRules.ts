@@ -3617,3 +3617,54 @@ export const RULE_1359_WRITTEN = '2026-09-28' as const;
  *     the search can only miss CONSISTENT, never grant it wrongly.
  */
 export const RULE_1360_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1361. REAL AIR ABOVE THE FIT: GILMORE's AIR JOINED, HOW, AND ITS
+ * CHECKS — FIXED BEFORE THE CODE (28 September 2026, 10:11; rule 1356 (c);
+ * the transcription's checks: against Hilsenrath–Klein 0.52 %, against
+ * RP-1181 below its edge 1.69 % on 249 cells; the flagged cells' blind
+ * second reading in progress, its outcome the next rule's).
+ *
+ * (a) GILMORE's FUNCTION. On his grid — the columns Y = c + log₁₀(1.2923/ρ₀)
+ *     (his reference density, p. 54), the rows ln T — the tensor-product
+ *     cubic spline (not-a-knot ends) of ln(PV/RT) and ln(E/RT). A cell left
+ *     null by the readings is filled first, by the cubic through the four
+ *     nearest valid rows of its column in ln T (counted, listed). With R/M
+ *     = 8.3143/0.028964 J/(kg K) (his R per mole, his air's composition, p.
+ *     53): Z = log₁₀(Ê·(R/M)·T/(R_air·T₀)) and γ̃ − 1 = (PV/RT)/(E/RT) (his
+ *     Table 109 printed as PV/E, the same). At a (Y, Z) the row's ln T by
+ *     Newton on Z (Z rises with T on every column: checked); γ̃_Z and γ̃_Y
+ *     by the chain rule from the spline's own derivatives.
+ * (b) BEYOND HIS DATA: above 1 000 000 K and above his densest column, φ =
+ *     ln(γ̃ − 1) continued with its slope let down over 0.05 by J(s) = s −
+ *     s³ + s⁴/2 (rule 1337 (b)'s device), in Z at the top and in Y above;
+ *     below his thinnest column (Y ≈ −7, the table's own bottom) held.
+ * (c) THE JOIN: w = the C¹ smoothstep of (Z − Z₁₂(Y))/0.05 over [−1, 1],
+ *     Z₁₂(Y) his Z at 12 000 K; γ̃ = (1 − w)·blended fit + w·Gilmore, the
+ *     derivatives with w's own. It needs Z₁₂ + 0.05 ≤ Z_h − 0.05 wherever the
+ *     fit is weighted (seen on the columns: the least margin 0.020, at Y ≈
+ *     −4.5); the code stops if not. Below Z₁₂ − 0.05 the function is the
+ *     blended fit exactly.
+ * (d) THE TABLE of rule 1347 built from the joined function, its top in Z
+ *     raised from 4.5 to 5.45 (his 1 000 000 K line reaches 5.36, plus the
+ *     let-down), nodes every 0.01 as before; every node below Z₁₂ − 0.06 the
+ *     same to the bit as the old table's (checked), so every state that
+ *     stays below them runs as before.
+ * (e) TRINITY's r_s (rule 1357 (b), «the table's top at ambient density»):
+ *     the top of his data — the 1 000 000 K line at the site's density —
+ *     not the table's continuation above it.
+ * (f) THE CHECKS, each to pass before any Trinity run counts: rule 1334
+ *     (a)(7)'s over the new range up to his 1 000 000 K line (γ̃ − 1, ∂p/∂e,
+ *     c², 𝒢 positive; the derivatives against central differences; the
+ *     table against the joined function, γ̃ − 1 within 2·10⁻⁴ and c² within
+ *     0.5 %); V6 case (d): at rest, ρ = 0.01 ρ₀ on both sides, Z = 4.4
+ *     against 4.1 (both far above 25 000 K, inside his data, away from the
+ *     join), rule 1345's reading and criteria; V8 waves (VI) 1 atm, Z_top =
+ *     3.4 and (VII) 30 atm, Z_top = 3.2, both crossing the join, rule 1346's
+ *     runs and criterion; G1 on a hot case — 1 kt in a 10 m sphere at the
+ *     ground (Z ≈ 4.0), 2.5 m cells, 300 m, uniform air — CPU against GPU
+ *     within G1's 0.5 % (reaches) and 1 % (peaks); the GPU's ideal gas to the
+ *     bit (its V7); C1's one-dimensional runs unchanged if their states stay
+ *     below the join, else run again and C1 judged again.
+ */
+export const RULE_1361_WRITTEN = '2026-09-28' as const;
