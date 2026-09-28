@@ -4189,3 +4189,41 @@ export const RULE_1378_WRITTEN = '2026-09-28' as const;
  *     this rule's criterion unchanged, then C1 with f_b from the physics.
  */
 export const RULE_1379_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1380. RULE 1379 CORRECTED ON RADIATION; THE ONE-DIMENSIONAL MODEL
+ * WITHIN 1–2.6 % OF TAYLOR; THE GROUND's EFFECT NOT CONVERGED — A FOURTH GRID,
+ * DECLARED AFTER THE FACT (28 September 2026, 15:37).
+ *
+ * (a) RULE 1379 (b)–(c) WITHDRAWN: before 25 ms a 25 kt fireball radiates
+ *     under 1 % of its thermal energy (the second thermal maximum comes at
+ *     some 0.1–0.2 s); radiation cannot make a 5–10 % lead by 25 ms. The
+ *     claim was the Director's, made before the numbers were looked at.
+ * (b) THE FREE-AIR ONE-DIMENSIONAL MODEL (reported beside the verdict, rule
+ *     1378 (c)): off against Taylor −1.2 … +1.5 % at 0.4–1.9 ms, +0.5 …
+ *     +1.3 % at 3.3–4.6 ms, +2.0 and +2.6 % at 15 and 25 ms — no quantity
+ *     fitted; its central set FAILS rule 1357 (c) at 12 of 16 rows on the
+ *     band of its three grids (0.6–0.9 m, orders −0.4 … 1.4: its grids
+ *     change R by 0.3–0.5 % a halving, not yet asymptotic).
+ * (c) DIAGNOSTICS (not fixed before, `scripts/tmp/`): the GPU against the
+ *     CPU on Trinity's case at r_s/8 — ground peaks within 0.000 %; 40
+ *     Newton iterations in place of 8 leave the GPU's face residuals above
+ *     10⁻⁶ at 1.08·10⁹ and the reading unchanged — they are single
+ *     precision's floor (γ̃ − 1 ≈ 0.1–0.25 amplifies f32's rounding to ~10⁻⁶),
+ *     rule 1377 (a)'s open item closed; the control 250 m up in the ideal
+ *     gas: 2D against 1D +0.3 … +1.0 % on r_s/16 and r_s/32, converging; in
+ *     real air +0.5 … +1.7 %. The ground run's R at 3.3 ms: 1D 60.45, 60.18,
+ *     59.88 m on r_s/8, /16, /32; 2D with the ground 61.26, 60.75, 62.52 m —
+ *     the ground's own effect about +1 %, 0 % and +3 % on the three grids:
+ *     not converged, so the judged two-dimensional value is its finest
+ *     grid's jump.
+ * (d) A FOURTH GRID, r_s/64 = 0.1795 m, in one dimension and in two (the
+ *     ground run), decided after rule 1379's numbers were seen, declared as
+ *     such: the verdict of rule 1379 on r_s/8–32 stands as fixed; beside it
+ *     is reported the verdict converged from the three finest (r_s/16, /32,
+ *     /64) by the same rules 1256 (c), 1318 (d), 1357 (c), 1360 (b), for both
+ *     the two-dimensional run with the ground and the free-air model, and
+ *     the ground's effect on four grids. Neither replaces rule 1379's
+ *     verdict without Andrea's decision.
+ */
+export const RULE_1380_WRITTEN = '2026-09-28' as const;
