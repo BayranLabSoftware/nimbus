@@ -18,7 +18,7 @@
  * verifyTrinity2D.json.
  *
  * Missing runs are made (two at a time); writes
- * src/physics/validation/verifyTrinity.json.
+ * src/physics/validation/verifyTrinity.json ('Fine' appended with 'fine').
  */
 
 import { spawn } from 'node:child_process';
@@ -258,7 +258,7 @@ console.log(
 );
 writeFileSync(
   TWO_D
-    ? 'src/physics/validation/verifyTrinity2D.json'
-    : 'src/physics/validation/verifyTrinity.json',
+    ? `src/physics/validation/verifyTrinity2D${FINE ? 'Fine' : ''}.json`
+    : `src/physics/validation/verifyTrinity${FINE ? 'Fine' : ''}.json`,
   `${JSON.stringify({ rule: '1357 (c)', rs, divisors: DIVISORS, verdict, central: main, consistent }, null, 2)}\n`
 );
