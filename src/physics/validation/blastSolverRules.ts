@@ -3738,3 +3738,33 @@ export const RULE_1362_WRITTEN = '2026-09-28' as const;
  *     equation of state's least-supported range.
  */
 export const RULE_1363_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1364. THE SECOND AND THIRD RUNS; TWO MORE EDGES MENDED (28 September
+ * 2026, 10:35; both runs on his first reading, not yet merged — development
+ * runs, not the verdict).
+ *
+ * (a) THE SECOND RUN (rule 1363's interpolant): γ̃ − 1 ≥ 0.074 everywhere,
+ *     but ∂p/∂e and c² negative about Y ≈ 0.5–0.75, Z ≈ 3.85 — cells of the
+ *     re-read list (his E/RT at 100 000 K, column 0.5, reads 20.02 between
+ *     24.6 at 80 000 K and 34.07 at 150 000 K: an 8 read as 0, the kind H
+ *     warned of). THE THIRD RUN, every cell of the re-read list set aside:
+ *     (0), (1), (3) PASS; γ̃ − 1, ∂p/∂e, c² positive at all 3 272 500 points;
+ *     two failures left, both at edges of his data:
+ * (b) BELOW HIS THINNEST COLUMN (Y = −6.99998, 2·10⁻⁵ above the table's
+ *     bottom) rule 1361 (b) held his air: γ̃_Y jumps from −0.085 to 0 there —
+ *     a C⁰ join — and 𝒢 falls to −4.0 between the table's first two rows.
+ *     MEND: below it as above, φ continued with its slope let down over 0.05
+ *     (and the band's isotherms likewise).
+ * (c) AT HIS TOP ROW (1 000 000 K) the three-point end formula of rule 1363
+ *     (c) gives ζ = ln E a slope of 0 (the last secant 0.41, the one before
+ *     it 1.6: the formula's value changes sign and is set to 0) — a zero heat
+ *     capacity, impossible — so ∂Z/∂ln T → 0, γ̃_Z → 2.2 in the last 0.01 of
+ *     Z, which the table's 0.01 nodes cannot follow (c² off by 4.6 %).
+ *     MEND: at both ends of every column, a's and ζ's slopes are the end
+ *     interval's secant (the interior's weighted harmonic mean unchanged);
+ *     the secant has the data's sign, so ζ still rises everywhere.
+ * (d) The checks of rule 1361 (f) unchanged; the verdict run is the one on
+ *     the merged readings.
+ */
+export const RULE_1364_WRITTEN = '2026-09-28' as const;
