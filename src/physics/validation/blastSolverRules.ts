@@ -4060,3 +4060,34 @@ export const RULE_1374_WRITTEN = '2026-09-28' as const;
  *     V7 and G0/G1/G2 in real air again; C1 again; then Trinity.
  */
 export const RULE_1375_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1376. THE THIRD VERDICT RUN (THE TABLE AT 0.005 IN Z): THE JOIN'S BAND
+ * GIVEN A LEAST WIDTH; CHECK (3)'s GRID OFF THE NEW NODES (28 September 2026,
+ * 13:03).
+ *
+ * (a) THE RUN: (0) 439 573 nodes below his 10 000 K line equal to the bit
+ *     the blended fit's construction at their places — PASSES; (1) PASSES;
+ *     (2) PASSES, 𝒢 ≥ 0.036 (Y −6.74, Z 4.60); V6 (d) PASSES; V8 (VII)
+ *     orders 1.45, 1.25, 1.54 — failed, declared (rule 1375 (b)); (3) the
+ *     table 3.5·10⁻⁵ (Y −6.71, Z 3.695) — FAILS; (4) γ̃ − 1 within 1.9·10⁻⁴
+ *     but c² within 1.36 % at Y −6.297, Z 3.284 — FAILS. The spot of Y −2.67
+ *     is gone (rule 1375's step works there).
+ * (b) (3)'s FAILURE IS THE CHECK's: its Z grid (every 0.002 from −0.499) was
+ *     set between the 0.01 nodes (rule 1348 (a)); with nodes every 0.005 a
+ *     fifth of its points fall on nodes (3.695 = 0.58 + 623·0.005), where a
+ *     central difference straddles the interpolant's jump of γ̃_ZZ. Its grid
+ *     moves to −0.4985 + 0.002k, never on a node, as its design intends; its
+ *     tolerance unchanged.
+ * (c) (4)'s FAILURE IS THE JOIN's: at Y ≈ −6.3 the band of rule 1362 is
+ *     0.03–0.04 wide in Z (his Z barely moves between 10 000 and 14 000 K at
+ *     the lowest densities), so w's own term w_Z(γ̃_G − γ̃_F) makes γ̃_Z swing
+ *     from 1.05 to 0.13 within 0.03 of Z — an artefact of the join, not his
+ *     air. MEND: the band's top Z_U' = Z_L + W + s(Z_U − Z_L − W), W = 0.1,
+ *     s(x) = (x + √(x² + ε²))/2, ε = 0.02 (a smooth maximum, C∞), so the band
+ *     is at least about 0.1 wide; Z_U'(Y) stays below the fit's Z_h at every
+ *     Y of the table (least margin 0.011 at Y = −3.41, as before, where the
+ *     band was already wider); the code stops if not.
+ * (d) Then the verdict run again in full.
+ */
+export const RULE_1376_WRITTEN = '2026-09-28' as const;
