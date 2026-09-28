@@ -12,6 +12,8 @@
  *     differences of the logarithm along T and along density within five
  *     times their local median — is taken; if both pass or neither does,
  *     the cell is null (filled later by rule 1361 (a)'s cubic).
+ * Then (rule 1365 (b)) a cell of Table 102 or 105 read the same twice that
+ * fails both checks is a misprint of the page, and is null too.
  *
  *   pnpm exec tsx scripts/build-gilmore-json.ts
  *
@@ -159,13 +161,27 @@ if (H2 !== null)
     }
   }
 
+// Rule 1365 (b): a cell of 102 or 105 read the same twice that fails both
+// check (1) and check (2) is a misprint of the page, skipped.
+const misprints: { table: Name; T: number; column: number }[] = [];
+for (const x of outcome) {
+  if (x.first !== 'same' || x.table === '109') continue;
+  const i = temps.indexOf(x.T);
+  const j = cols.indexOf(x.column);
+  if (!gammaHolds(i, j) && !smoothHolds(x.table, i, j)) {
+    const row = grid[x.table][i];
+    if (row !== undefined) row[j] = null;
+    misprints.push({ table: x.table, T: x.T, column: x.column });
+  }
+}
+
 const numbers = (t: Name): (number | null)[][] => grid[t].map((row) => row.map((s) => value(s)));
 const count = (k: string): number => outcome.filter((x) => x.first === k).length;
 writeFileSync(
   'src/physics/solvers/blast2d/airEosGilmore.json',
   `${JSON.stringify({
     source:
-      'Gilmore 1967, DASA 1917-1 (DTIC AD0654054), Tables 102 (PV/RT) and 105 (E/RT) of equilibrium air; one transcription, its flagged cells read again blind (rules 1356 (b), 1361, 1362)',
+      'Gilmore 1967, DASA 1917-1 (DTIC AD0654054), Tables 102 (PV/RT) and 105 (E/RT) of equilibrium air; one transcription, its flagged cells read again blind (rules 1356 (b), 1361, 1365)',
     reference: {
       rho_g_per_cm3: 1.2923e-3,
       R_J_per_mol_K: 8.3143,
@@ -182,8 +198,12 @@ writeFileSync(
       firstKept: count('first'),
       secondTaken: count('second'),
       nulled: count('null'),
+      misprints,
     },
   })}\n`
+);
+console.log(
+  `misprints skipped (rule 1365 (b)): ${misprints.map((m) => `T${m.table} ${String(m.T)} K col ${String(m.column)}`).join('; ') || 'none'}`
 );
 console.log(
   `second reading: ${String(outcome.length)} cells — the same ${String(count('same'))}, the first kept ${String(count('first'))}, the second taken ${String(count('second'))}, null ${String(count('null'))}; nulls left: PV/RT ${String(

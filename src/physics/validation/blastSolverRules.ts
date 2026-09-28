@@ -3768,3 +3768,29 @@ export const RULE_1363_WRITTEN = '2026-09-28' as const;
  *     the merged readings.
  */
 export const RULE_1364_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1365. GILMORE's SECOND READING MERGED; A MISPRINT OF THE PAGE, AND HOW
+ * SUCH CELLS ARE TREATED (28 September 2026, 11:08; the merge by the policy
+ * committed in 988735b before the second reading came back).
+ *
+ * (a) THE SECOND READING, blind, of the 175 flagged cells: 104 read, 71 not
+ *     (ink blots, the rows at 90 000 and 100 000 K cut off the page, a
+ *     scratch down column −4.0 of Table 109 p. 299). THE MERGE: the same in
+ *     both 47; the first kept 3; the second taken 20; null 105 (both null,
+ *     or both readings passing the checks or neither). Left null: PV/RT 25
+ *     cells, E/RT 47, all skipped by the interpolant (rule 1363 (c)).
+ * (b) A MISPRINT: E/RT at 15 500 K, column 0, both readers «certa» on
+ *     1.201E 01 — between 1.248E 01 at 15 000 K and 1.278E 01 (or 1.270E 01)
+ *     at 16 000 K; his own Table 109 there, 0.1685, asks for 12.61. The page
+ *     prints it; his energy would fall as T rises, which rule 1363 (c)
+ *     refuses. THE TREATMENT, for this cell and any like it: a cell of
+ *     Tables 102 or 105 whose two blind readings agree but which fails both
+ *     check (1), against Table 109, and check (2), smoothness, is a misprint
+ *     of the page and is skipped (the interpolant passes through its column's
+ *     neighbours, here 500 K away); not corrected from Table 109 (which of
+ *     the three tables a misprint struck is decided by the checks, not
+ *     guessed), and listed.
+ * (c) Then rule 1361 (f)'s checks, the verdict run, on the merged readings.
+ */
+export const RULE_1365_WRITTEN = '2026-09-28' as const;
