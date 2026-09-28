@@ -3974,3 +3974,21 @@ export const RULE_1371_WRITTEN = '2026-09-28' as const;
  *     full.
  */
 export const RULE_1372_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1373. C² WHERE HIS ROWS ARE DENSE, SHAPE-PRESERVING WHERE THEY ARE
+ * SPARSE (28 September 2026, 12:13; rule 1372 (d) tried first).
+ *
+ * (a) TRIED: rule 1372 (d)'s quintic everywhere — on the development grid of
+ *     `scripts/tmp/gil-fund.ts` 731 points get 𝒢 ≤ 0 at Y ≈ −6.9 … −3.3,
+ *     150 000–300 000 K: where his rows lie 50 000–100 000 K apart the
+ *     averaged curvatures overshoot his air's knees (as rule 1368 (a)'s
+ *     structure). Not run to a verdict.
+ * (b) THE CHOICE, by his rows' spacing: below 50 000 K (rows 500–2 000 K
+ *     apart, the curvature resolved by the data) the quintic of rule 1372
+ *     (d), C²; from 50 000 K up (rows 10 000 K and more apart) rule 1363's
+ *     cubic, C¹ — each interval by its lower row; C¹ at 50 000 K. On the
+ *     same development grid 𝒢 > 0.05 everywhere up to his top.
+ * (c) The verdict run of rule 1361 (f) again, in full.
+ */
+export const RULE_1373_WRITTEN = '2026-09-28' as const;
