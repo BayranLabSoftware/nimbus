@@ -1,11 +1,12 @@
 /**
  * Real air above the NASA RP-1181 fit: Gilmore 1967's equilibrium air (DASA
  * 1917-1, Tables 102 and 105, 10 000–1 000 000 K, log density ratio −7 … +1;
- * `airEosGilmore.json`), rules 1356, 1361–1363 of
+ * `airEosGilmore.json`), rules 1356, 1361–1372 of
  * `../../validation/blastSolverRules.ts`.
  *
  * On his grid — columns Y = c + log₁₀(1.2923 g/cm³ / ρ₀), rows x = ln T —
- * along x the shape-preserving cubic Hermite interpolant (rule 1363) of a =
+ * along x the quintic Hermite interpolant with shape-preserving slopes and
+ * averaged second derivatives, C² (rules 1363, 1372), of a =
  * ln(PV/RT) and ζ = ln(E/RT) + x through each column's read rows (a null
  * cell skipped), across the columns the not-a-knot cubic spline. Then Z =
  * ζ/ln 10 + log₁₀((R/M)/(R_air·T₀)), γ̃ − 1 = (PV/RT)/(E/RT), and at a
@@ -169,6 +170,54 @@ function pchipSlopes(x: readonly number[], y: readonly number[]): Float64Array {
   return d;
 }
 
+/** Rule 1375: below 50 000 K each interior row's slope is the parabola's
+ *  through it and its two neighbours (second order on unequal rows), held
+ *  by Hyman's filter to [0, 3·min|δ|] of the data's sign (0 at an extremum);
+ *  from 50 000 K up, and at the ends, rule 1363's (1364's) slopes. */
+function denseSlopes(x: readonly number[], y: readonly number[]): Float64Array {
+  const d = pchipSlopes(x, y);
+  const n = x.length;
+  for (let k = 1; k < n - 1; k++) {
+    if (!((x[k] ?? Infinity) < X_SPARSE)) continue;
+    const h0 = (x[k] ?? 0) - (x[k - 1] ?? 0);
+    const h1 = (x[k + 1] ?? 0) - (x[k] ?? 0);
+    const a = ((y[k] ?? 0) - (y[k - 1] ?? 0)) / h0;
+    const b = ((y[k + 1] ?? 0) - (y[k] ?? 0)) / h1;
+    if (a * b <= 0) {
+      d[k] = 0;
+      continue;
+    }
+    const parabola = (h1 * a + h0 * b) / (h0 + h1);
+    const sign = Math.sign(a);
+    d[k] = sign * Math.min(Math.max(0, sign * parabola), 3 * Math.min(Math.abs(a), Math.abs(b)));
+  }
+  return d;
+}
+
+/** Rule 1372 (d): at each row the mean of the cubic Hermite interpolant's
+ *  two one-sided second derivatives (at the ends, its one side's). */
+function curvatures(x: readonly number[], y: readonly number[], d: Float64Array): Float64Array {
+  const n = x.length;
+  const m = new Float64Array(n);
+  const left = new Float64Array(n).fill(NaN);
+  const right = new Float64Array(n).fill(NaN);
+  for (let k = 0; k + 1 < n; k++) {
+    const h = (x[k + 1] ?? 0) - (x[k] ?? 0);
+    const y0 = y[k] ?? 0;
+    const y1 = y[k + 1] ?? 0;
+    const d0 = (d[k] ?? 0) * h;
+    const d1 = (d[k + 1] ?? 0) * h;
+    right[k] = (-6 * y0 - 4 * d0 + 6 * y1 - 2 * d1) / (h * h);
+    left[k + 1] = (6 * y0 + 2 * d0 - 6 * y1 + 4 * d1) / (h * h);
+  }
+  for (let k = 0; k < n; k++) {
+    const a = left[k] ?? NaN;
+    const b = right[k] ?? NaN;
+    m[k] = Number.isNaN(a) ? b : Number.isNaN(b) ? a : 0.5 * (a + b);
+  }
+  return m;
+}
+
 /** The cubic Hermite interpolant's value and slope at t (beyond its ends,
  *  continued along its end slopes). */
 function evalHermite(
@@ -201,6 +250,123 @@ function evalHermite(
   ];
 }
 
+/** Rule 1373: below 50 000 K (his rows 500–2 000 K apart) the quintic, C²;
+ *  from 50 000 K up (rows 10 000 K and more apart) the cubic, C¹ — the
+ *  interval chosen by its lower row. */
+const X_SPARSE = Math.log(50_000);
+function evalAlong(
+  x: readonly number[],
+  y: readonly number[],
+  d: Float64Array,
+  m: Float64Array,
+  t: number
+): [number, number] {
+  const k = t <= (x[0] ?? 0) ? 0 : interval(x, t);
+  return (x[k] ?? 0) >= X_SPARSE - 1e-12 ? evalHermite(x, y, d, t) : evalQuintic(x, y, d, m, t);
+}
+
+/** The quintic Hermite interpolant (values, slopes, second derivatives at
+ *  the rows: C²) and its slope at t; beyond its ends continued along its end
+ *  slopes. */
+function evalQuintic(
+  x: readonly number[],
+  y: readonly number[],
+  d: Float64Array,
+  m: Float64Array,
+  t: number
+): [number, number] {
+  const n = x.length;
+  const first = x[0] ?? 0;
+  const last = x[n - 1] ?? 0;
+  if (t <= first) return [(y[0] ?? 0) + (d[0] ?? 0) * (t - first), d[0] ?? 0];
+  if (t >= last) return [(y[n - 1] ?? 0) + (d[n - 1] ?? 0) * (t - last), d[n - 1] ?? 0];
+  const k = interval(x, t);
+  const h = (x[k + 1] ?? 0) - (x[k] ?? 0);
+  const u = (t - (x[k] ?? 0)) / h;
+  const u2 = u * u;
+  const u3 = u2 * u;
+  const u4 = u3 * u;
+  const u5 = u4 * u;
+  const y0 = y[k] ?? 0;
+  const y1 = y[k + 1] ?? 0;
+  const d0 = (d[k] ?? 0) * h;
+  const d1 = (d[k + 1] ?? 0) * h;
+  const m0 = (m[k] ?? 0) * h * h;
+  const m1 = (m[k + 1] ?? 0) * h * h;
+  const v =
+    y0 * (1 - 10 * u3 + 15 * u4 - 6 * u5) +
+    d0 * (u - 6 * u3 + 8 * u4 - 3 * u5) +
+    m0 * (0.5 * u2 - 1.5 * u3 + 1.5 * u4 - 0.5 * u5) +
+    y1 * (10 * u3 - 15 * u4 + 6 * u5) +
+    d1 * (-4 * u3 + 7 * u4 - 3 * u5) +
+    m1 * (0.5 * u3 - u4 + 0.5 * u5);
+  const s =
+    y0 * (-30 * u2 + 60 * u3 - 30 * u4) +
+    d0 * (1 - 18 * u2 + 32 * u3 - 15 * u4) +
+    m0 * (u - 4.5 * u2 + 6 * u3 - 2.5 * u4) +
+    y1 * (30 * u2 - 60 * u3 + 30 * u4) +
+    d1 * (-12 * u2 + 28 * u3 - 15 * u4) +
+    m1 * (1.5 * u2 - 4 * u3 + 2.5 * u4);
+  return [v, s / h];
+}
+
+/** Rule 1374 (c): below 50 000 K an empty cell with both neighbouring rows
+ *  valued filled, in the logarithm, by the mean of the cubic along ln T and
+ *  the cubic along the density (lines where the second neighbours are not
+ *  valued; along the density none at the edge columns). */
+export const gilmoreFilled: { table: 'pvrt' | 'ert'; T: number; column: number }[] = [];
+function filledGrid(name: 'pvrt' | 'ert'): (number | null)[][] {
+  const src = data[name];
+  const ln = (i: number, j: number): number => {
+    const v = src[i]?.[j];
+    return typeof v === 'number' ? Math.log(v) : NaN;
+  };
+  const cubicOrLine = (xs: number[], ys: number[], t: number): number => {
+    // xs, ys: the second neighbour below, the first below, the first above,
+    // the second above.
+    const inner = [1, 2];
+    const use = ys.every(Number.isFinite) ? [0, 1, 2, 3] : inner;
+    if (!use.every((k) => Number.isFinite(ys[k] ?? NaN))) return NaN;
+    let sum = 0;
+    for (const p of use) {
+      let w = ys[p] ?? 0;
+      for (const q of use) if (q !== p) w *= (t - (xs[q] ?? 0)) / ((xs[p] ?? 0) - (xs[q] ?? 0));
+      sum += w;
+    }
+    return sum;
+  };
+  return src.map((row, i) =>
+    row.map((v, j) => {
+      if (typeof v === 'number') return v;
+      if (!((XS[i] ?? Infinity) < X_SPARSE) || i < 1 || i + 1 >= NX) return null;
+      if (!Number.isFinite(ln(i - 1, j)) || !Number.isFinite(ln(i + 1, j))) return null;
+      const alongT = cubicOrLine(
+        [XS[i - 2] ?? NaN, XS[i - 1] ?? NaN, XS[i + 1] ?? NaN, XS[i + 2] ?? NaN],
+        [i >= 2 ? ln(i - 2, j) : NaN, ln(i - 1, j), ln(i + 1, j), ln(i + 2, j)],
+        XS[i] ?? NaN
+      );
+      const alongY =
+        j >= 1 && j + 1 < NY
+          ? cubicOrLine(
+              [YS[j - 2] ?? NaN, YS[j - 1] ?? NaN, YS[j + 1] ?? NaN, YS[j + 2] ?? NaN],
+              [j >= 2 ? ln(i, j - 2) : NaN, ln(i, j - 1), ln(i, j + 1), ln(i, j + 2)],
+              YS[j] ?? NaN
+            )
+          : NaN;
+      const both = [alongT, alongY].filter(Number.isFinite);
+      if (both.length === 0) return null;
+      gilmoreFilled.push({
+        table: name,
+        T: data.temperatures[i] ?? NaN,
+        column: data.columns[j] ?? NaN,
+      });
+      return Math.exp(both.reduce((a, b) => a + b, 0) / both.length);
+    })
+  );
+}
+const PVRT = filledGrid('pvrt');
+const ERT = filledGrid('ert');
+
 /** Rule 1363 (c): each column's read rows — x, a = ln(PV/RT), ζ = ln(E/RT)
  *  + x — and their slopes; a null cell skipped (the list kept). */
 export const gilmoreSkipped: { table: 'pvrt' | 'ert'; T: number; column: number }[] = [];
@@ -208,9 +374,11 @@ interface Column {
   xa: number[];
   a: number[];
   da: Float64Array;
+  ma: Float64Array;
   xz: number[];
   zeta: number[];
   dz: Float64Array;
+  mz: Float64Array;
 }
 const COLUMNS: Column[] = data.columns.map((column, j) => {
   const xa: number[] = [];
@@ -219,8 +387,8 @@ const COLUMNS: Column[] = data.columns.map((column, j) => {
   const zeta: number[] = [];
   for (let i = 0; i < NX; i++) {
     const t = data.temperatures[i] ?? NaN;
-    const pv = data.pvrt[i]?.[j];
-    const er = data.ert[i]?.[j];
+    const pv = PVRT[i]?.[j];
+    const er = ERT[i]?.[j];
     if (typeof pv === 'number') {
       xa.push(XS[i] ?? NaN);
       a.push(Math.log(pv));
@@ -234,7 +402,17 @@ const COLUMNS: Column[] = data.columns.map((column, j) => {
   for (let k = 1; k < zeta.length; k++)
     if (!((zeta[k] ?? 0) > (zeta[k - 1] ?? 0)))
       throw new Error(`airGilmore: his energy does not rise with T at column ${String(column)}`);
-  return { xa, a, da: pchipSlopes(xa, a), xz, zeta, dz: pchipSlopes(xz, zeta) };
+  const da = denseSlopes(xa, a);
+  const dz = denseSlopes(xz, zeta);
+  const mz = curvatures(xz, zeta, dz);
+  // Rule 1372 (d): ζ still rising between every pair of rows.
+  for (let k = 0; k + 1 < xz.length; k++)
+    for (let q = 0; q <= 40; q++) {
+      const t = (xz[k] ?? 0) + (((xz[k + 1] ?? 0) - (xz[k] ?? 0)) * q) / 40;
+      if (!(evalAlong(xz, zeta, dz, mz, t)[1] > 0))
+        throw new Error(`airGilmore: his energy falls between rows at column ${String(column)}`);
+    }
+  return { xa, a, da, ma: curvatures(xa, a, da), xz, zeta, dz, mz };
 });
 
 const KY = notAKnot(YS);
@@ -260,8 +438,8 @@ function ab(y: number, x: number): Ab {
   for (let j = 0; j < NY; j++) {
     const c = COLUMNS[j];
     if (c === undefined) continue;
-    const [a, ax] = evalHermite(c.xa, c.a, c.da, x);
-    const [z, zx] = evalHermite(c.xz, c.zeta, c.dz, x);
+    const [a, ax] = evalAlong(c.xa, c.a, c.da, c.ma, x);
+    const [z, zx] = evalAlong(c.xz, c.zeta, c.dz, c.mz, x);
     va[j] = a;
     sa[j] = ax;
     vb[j] = z - x;
@@ -383,12 +561,26 @@ function isotherm(y: number, t: number): { z: number; zY: number } {
   return { z: m.z + sign * m.zY * DELTA * j, zY: m.zY * dj };
 }
 
-/** Rule 1362 (b): the join's band, his Z at 10 000 K and at 14 000 K. */
+/** Rule 1362 (b): the join's band, his Z at 10 000 K and at 14 000 K — the
+ *  top raised to keep the band at least about 0.1 wide (rule 1376 (c)). */
 export const GILMORE_BAND_T = [10_000, 14_000] as const;
+/** Rule 1376 (c): the band's least width in Z and the smooth maximum's ε. */
+const BAND_WIDTH = 0.1;
+const BAND_EPS = 0.02;
 export function gilmoreBand(y: number): { zl: number; zlY: number; zu: number; zuY: number } {
   const lo = isotherm(y, GILMORE_BAND_T[0]);
   const hi = isotherm(y, GILMORE_BAND_T[1]);
-  return { zl: lo.z, zlY: lo.zY, zu: hi.z, zuY: hi.zY };
+  // Z_U' = Z_L + W + s(Z_U − Z_L − W), s(x) = (x + √(x² + ε²))/2.
+  const x = hi.z - lo.z - BAND_WIDTH;
+  const root = Math.sqrt(x * x + BAND_EPS * BAND_EPS);
+  const s = 0.5 * (x + root);
+  const ds = 0.5 * (1 + x / root);
+  return {
+    zl: lo.z,
+    zlY: lo.zY,
+    zu: lo.z + BAND_WIDTH + s,
+    zuY: lo.zY + ds * (hi.zY - lo.zY),
+  };
 }
 
 /** The top of his data at Y: his Z at 1 000 000 K (rule 1361 (e)). */

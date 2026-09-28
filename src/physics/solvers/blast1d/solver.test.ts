@@ -10,7 +10,7 @@ describe('the one-dimensional blast solver', () => {
   // The real-air table is built on first use: outside any one test's time.
   beforeAll(() => {
     airTabled(1e6, 1.2);
-  }, 120_000);
+  }, 300_000);
 
   it('refuses real air over a hot background (rule 1352 (a))', () => {
     expect(

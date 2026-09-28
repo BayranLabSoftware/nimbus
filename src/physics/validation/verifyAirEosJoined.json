@@ -1,52 +1,47 @@
 {
   "rule": "1361 (d), (f); 1362",
   "nodes": {
-    "compared": 220091,
+    "compared": 439573,
     "differing": 0,
     "passes": true
   },
   "hk": {
-    "worst": 0.01771451187710882,
-    "median": 0.00444876181294096,
+    "worst": 0.01771451187633777,
+    "median": 0.0044487618128983275,
     "passes": true
   },
   "grid": {
     "points": 3272500,
     "minima": {
-      "gamma": 0.07380166582729486,
-      "dpde": 0.1073042021101512,
-      "c2": 0.8249975587438243,
-      "fundamental": 0.1708248257657753
+      "gamma": 0.07380181638123484,
+      "dpde": 0.10731690362396998,
+      "c2": 0.8250271724257281,
+      "fundamental": 0.11490155820784675
     },
     "where": {
-      "gamma": "Y -7.50, Z 3.169",
-      "dpde": "Y -7.50, Z 1.471",
-      "c2": "Y -7.50, Z 1.467",
-      "fundamental": "Y -6.72, Z 4.601"
+      "gamma": "Y -7.50, Z 3.167",
+      "dpde": "Y -7.50, Z 1.472",
+      "c2": "Y -7.50, Z 1.468",
+      "fundamental": "Y -3.77, Z 4.676"
     },
-    "fundamentalBeyond": 0.6337547316569586,
+    "fundamentalBeyond": 0.6412486736455805,
     "negativeBeyond": 0,
     "passes": true
   },
   "derivatives": {
-    "table": 2.0992500612131787e-9,
-    "tableWhere": "Y -6.46, Z 3.271",
-    "joined": 0.000009629262086668922,
-    "joinedWhere": "Y -3.98, Z 4.679",
+    "table": 8.80140760273207e-9,
+    "tableWhere": "Y -6.94, Z 3.696",
+    "joined": 0.000007342841180724287,
+    "joinedWhere": "Y -6.08, Z 4.559",
     "passes": true
   },
   "table": {
-    "gamma": 0.0007777858264752524,
-    "c2": 0.012091273848850892,
-    "where": "Y -2.674, Z 3.305",
+    "gamma": 0.00016916729514848683,
+    "c2": 0.009636938483424395,
+    "where": "Y -6.082, Z 4.509",
     "passes": false
   },
   "skipped": [
-    {
-      "table": "pvrt",
-      "T": 22000,
-      "column": -7
-    },
     {
       "table": "ert",
       "T": 90000,
@@ -73,11 +68,6 @@
       "column": -6
     },
     {
-      "table": "ert",
-      "T": 38000,
-      "column": -5.5
-    },
-    {
       "table": "pvrt",
       "T": 90000,
       "column": -5.5
@@ -86,11 +76,6 @@
       "table": "ert",
       "T": 100000,
       "column": -5.5
-    },
-    {
-      "table": "pvrt",
-      "T": 40000,
-      "column": -5
     },
     {
       "table": "pvrt",
@@ -143,16 +128,6 @@
       "column": -4
     },
     {
-      "table": "ert",
-      "T": 16000,
-      "column": -3.5
-    },
-    {
-      "table": "ert",
-      "T": 20000,
-      "column": -3.5
-    },
-    {
       "table": "pvrt",
       "T": 90000,
       "column": -3.5
@@ -176,11 +151,6 @@
       "table": "ert",
       "T": 90000,
       "column": -3
-    },
-    {
-      "table": "ert",
-      "T": 44000,
-      "column": -2.5
     },
     {
       "table": "pvrt",
@@ -244,11 +214,6 @@
     },
     {
       "table": "pvrt",
-      "T": 11000,
-      "column": 0
-    },
-    {
-      "table": "pvrt",
       "T": 90000,
       "column": 0
     },
@@ -256,11 +221,6 @@
       "table": "ert",
       "T": 90000,
       "column": 0
-    },
-    {
-      "table": "ert",
-      "T": 17500,
-      "column": 0.5
     },
     {
       "table": "pvrt",
@@ -276,11 +236,6 @@
       "table": "ert",
       "T": 100000,
       "column": 0.5
-    },
-    {
-      "table": "ert",
-      "T": 10500,
-      "column": 1
     },
     {
       "table": "pvrt",

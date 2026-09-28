@@ -702,7 +702,8 @@ var<workgroup> scratch: array<f32, WG>;
 @group(0) @binding(21) var<storage, read_write> EOS: array<vec4<f32>>;
 const TNY: i32 = ${String(TG.ny)};
 const TNZ: i32 = ${String(TG.nz)};
-const TSTEP: f32 = ${String(TG.step)};
+const TSTEPY: f32 = ${String(TG.stepY)};
+const TSTEPZ: f32 = ${String(TG.stepZ)};
 const TZ0: f32 = ${String(TG.zFrom)};
 const TZTOP: f32 = ${String(TG.zTop)};
 const RHOA: f32 = ${String(TG.rho0)};
@@ -715,8 +716,8 @@ const AUXB: i32 = TNY * TNZ;
 fn tableGamma(y: f32, z: f32) -> vec3<f32> {
   let yc = clamp(y, -7.0, 3.0);
   let zc = min(z, TZTOP);
-  let x = (yc + 7.0) / TSTEP;
-  let w = (zc - TZ0) / TSTEP;
+  let x = (yc + 7.0) / TSTEPY;
+  let w = (zc - TZ0) / TSTEPZ;
   let m = min(TNY - 2, i32(floor(x)));
   let n = clamp(i32(floor(w)), 0, TNZ - 2);
   let u = x - f32(m);
@@ -729,13 +730,13 @@ fn tableGamma(y: f32, z: f32) -> vec3<f32> {
   var f = 0.0; var fy = 0.0; var fz = 0.0;
   for (var i = 0; i < 2; i++) {
     let wy = select(a.z, a.x, i == 0);
-    let sy = select(a.w, a.y, i == 0) * TSTEP;
-    let dwy = select(da.z, da.x, i == 0) / TSTEP;
+    let sy = select(a.w, a.y, i == 0) * TSTEPY;
+    let dwy = select(da.z, da.x, i == 0) / TSTEPY;
     let dsy = select(da.w, da.y, i == 0);
     for (var j = 0; j < 2; j++) {
       let wz = select(b.z, b.x, j == 0);
-      let sz = select(b.w, b.y, j == 0) * TSTEP;
-      let dwz = select(db.z, db.x, j == 0) / TSTEP;
+      let sz = select(b.w, b.y, j == 0) * TSTEPZ;
+      let dwz = select(db.z, db.x, j == 0) / TSTEPZ;
       let dsz = select(db.w, db.y, j == 0);
       let q = EOS[(m + i) * TNZ + (n + j)];
       f += wy * wz * q.x + sy * wz * q.y + wy * sz * q.z + sy * sz * q.w;

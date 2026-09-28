@@ -8,7 +8,7 @@
  *       the bit as the old table's (the blended fit, top 4.5), recomputed;
  *   (1) Hilsenrath & Klein's 49 points: p within 5 %, the median within 2 %;
  *   (2) on the grid Y every 0.01 from −7.495 to 3.495, Z every 0.002 from
- *       −0.499 to 5.449 (between the nodes): γ̃ > 1, ∂p/∂e > 0, c² > 0, and
+ *       −0.4985 to 5.4495 (between the nodes, rule 1376 (b)): γ̃ > 1, ∂p/∂e > 0, c² > 0, and
  *       𝒢 > 0 (central differences along the isentrope) at and below the
  *       data's top (`airDataTop`: his 1 000 000 K line) — beyond reported;
  *   (3) the derivatives against central differences (h = 10⁻⁶), within 10⁻⁵
@@ -51,14 +51,14 @@ let differing = 0;
   const tableF64 = new Float64Array(4);
   const h = 1e-6;
   for (let m = 0; m < geometry.ny; m++) {
-    const y = -7 + m * geometry.step;
+    const y = -7 + m * geometry.stepY;
     const zl = Math.min(
       gilmoreBand(y).zl,
       gilmoreBand(Math.min(3, y + h)).zl,
       gilmoreBand(Math.max(-7, y - h)).zl
     );
     for (let n = 0; n < geometry.nz; n++) {
-      const z = AIR_COLD_Z + n * geometry.step;
+      const z = AIR_COLD_Z + n * geometry.stepZ;
       if (z > zl - 0.01 || z > 4.5) break;
       const v = airGammaBlended(y, z);
       const up = airGammaBlended(Math.min(3, y + h), z);
@@ -131,7 +131,8 @@ for (let iy = 0; iy < 1100; iy++) {
   const foot = gilmoreBand(Math.min(3, Math.max(-7, y))).zl - 0.05;
   let guess = Math.log(1e4);
   for (let iz = 0; iz <= 2974; iz++) {
-    const z = -0.499 + iz / 500;
+    // Rule 1376 (b): never on a node of the 0.005 grid.
+    const z = -0.4985 + iz / 500;
     points++;
     const rho = AIR_RHO0 * 10 ** y;
     const e = RT0 * 10 ** z;

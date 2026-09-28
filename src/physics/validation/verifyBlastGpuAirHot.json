@@ -18,8 +18,8 @@
   },
   "g1": {
     "reaches": 0,
-    "peaks": 0.0000014643785810619647,
+    "peaks": 9.096981343770238e-7,
     "passes": true
   },
-  "newtonResiduals": 112657
+  "newtonResiduals": 114441
 }

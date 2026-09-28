@@ -4091,3 +4091,41 @@ export const RULE_1375_WRITTEN = '2026-09-28' as const;
  * (d) Then the verdict run again in full.
  */
 export const RULE_1376_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1377. THE FOURTH VERDICT RUN; CHECK (4) DECLARED FAILED BY ANDREA's
+ * DECISION; TRINITY's SOURCE FIXED (28 September 2026, 13:38).
+ *
+ * (a) THE RUN (rules 1375–1376): (0) PASSES — 439 573 nodes; (1) PASSES —
+ *     1.77 %, median 0.44 %; (2) PASSES — γ̃ − 1 ≥ 0.074, ∂p/∂e and c²
+ *     positive, 𝒢 ≥ 0.115 up to his 1 000 000 K line and ≥ 0.641 beyond; (3)
+ *     PASSES — the table 8.8·10⁻⁹, the joined function 7.3·10⁻⁶; V6 (d)
+ *     PASSES; V8 (VI) PASSES (orders 0.81, 1.52, 4.25); G1 hot PASSES
+ *     (0.000 %, 19 022 steps both; 114 441 GPU face Newtons above 10⁻⁶,
+ *     open); V8 (VII) failed, declared (rule 1375 (b)); (4) γ̃ − 1 within
+ *     1.69·10⁻⁴ (passes its part) but c² within 0.96 % against 0.5 %, at Y
+ *     −6.08, Z 4.51 — FAILS.
+ * (b) WHY (4) STANDS: its worst is now where his rows are sparse (50 000–
+ *     100 000 K apart, the 90 000 and 100 000 K rows unread at most columns)
+ *     and the interpolant is C¹ by necessity (rule 1373): the table's cubic
+ *     between its nodes and the joined function are two interpolations of
+ *     the same sparse data and differ by ~1 % in c² — less than what four-
+ *     figure data 50 000–100 000 K apart fix of a derivative (at Y −2.67 two
+ *     reasonable interpolants of his rows already differed by ~10 % in γ̃_Z).
+ *     Chasing it with a 0.0025 step would chase the interpolant, not his air.
+ * (c) ANDREA's DECISION (asked, 13:37): (4) stays FAILED as fixed — the
+ *     criterion not touched — with c² in the region above 50 000 K declared
+ *     uncertain by a few per cent; rule 1361 (f)'s «each to pass before any
+ *     Trinity run counts» is set aside for (4) and V8 (VII) only, as a
+ *     declared deviation that every Trinity verdict reports.
+ * (d) TRINITY's SOURCE (rule 1357 (b), 1361 (e)): his 1 000 000 K line at
+ *     the site's density (Y = −0.0868) is Z = 5.2952, e = 1.547·10¹⁰ J/kg;
+ *     24.8 kt in the site's air at that e gives r_s = 11.4806 m — taken as
+ *     11.49 m (rounded up, so the source stays below the data's top); grids
+ *     r_s/8, /16, /32 = 1.43625, 0.718125, 0.3590625 m (rule 1359 (c)); the
+ *     judged range 3 r_s = 34.47 m to 130 m.
+ * (e) NEXT: the GPU's V7 and G0/G1/G2 in real air; C1 again (rule 1375
+ *     (c)); Trinity's ground test (rule 1359) and its runs; C1 judged before
+ *     Trinity is.
+ */
+export const RULE_1377_WRITTEN = '2026-09-28' as const;

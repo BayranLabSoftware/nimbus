@@ -542,21 +542,24 @@ export function airDataTop(y: number): number {
  * Rule 1334 (d): the blended function — since rules 1361–1362 joined to
  * Gilmore's air — tabulated once in (Y, Z) and read by
  * bicubic Hermite interpolation — values, γ̃_Y, γ̃_Z and γ̃_YZ at the nodes
- * (γ̃_YZ by central differences of γ̃_Z in Y), every TABLE_STEP in Y from −7
- * to 3 and in Z from AIR_COLD_Z to TABLE_Z_TOP (held beyond, where the
+ * (γ̃_YZ by central differences of γ̃_Z in Y), every TABLE_STEP_Y in Y from −7
+ * to 3 and every TABLE_STEP_Z in Z (0.005 since rule 1375) from AIR_COLD_Z
+ * to TABLE_Z_TOP (held beyond, where the
  * continuation is constant in Z) — its c² from the interpolant's own
  * derivatives (Swesty 1996), so the table is itself a thermodynamically
  * consistent equation of state.
  */
-const TABLE_STEP = 0.01;
+const TABLE_STEP_Y = 0.01;
+const TABLE_STEP_Z = 0.005;
 const TABLE_Z_TOP = 5.45;
-const TABLE_NY = Math.round(10 / TABLE_STEP) + 1;
-const TABLE_NZ = Math.round((TABLE_Z_TOP - AIR_COLD_Z) / TABLE_STEP) + 1;
+const TABLE_NY = Math.round(10 / TABLE_STEP_Y) + 1;
+const TABLE_NZ = Math.round((TABLE_Z_TOP - AIR_COLD_Z) / TABLE_STEP_Z) + 1;
 /** The table's geometry and the reference state, for the GPU's shader. */
 export const AIR_TABLE_GEOMETRY = {
   ny: TABLE_NY,
   nz: TABLE_NZ,
-  step: TABLE_STEP,
+  stepY: TABLE_STEP_Y,
+  stepZ: TABLE_STEP_Z,
   zFrom: AIR_COLD_Z,
   zTop: TABLE_Z_TOP,
   rho0: AIR_RHO0,
@@ -573,12 +576,12 @@ function airTable(): Float64Array {
   const saved = { ...airBlendedCounts };
   const h = 1e-6;
   for (let m = 0; m < TABLE_NY; m++) {
-    const y = -7 + m * TABLE_STEP;
+    const y = -7 + m * TABLE_STEP_Y;
     checkBand(y);
     // His Newton starts from the node below's temperature.
     let guess = Math.log(1e4);
     for (let n = 0; n < TABLE_NZ; n++) {
-      const z = AIR_COLD_Z + n * TABLE_STEP;
+      const z = AIR_COLD_Z + n * TABLE_STEP_Z;
       const v = airGammaJoined(y, z, guess);
       if (Number.isFinite(v.x)) guess = v.x;
       const up = airGammaJoined(Math.min(3, y + h), z, guess);
@@ -608,7 +611,8 @@ export function airTableForGpu(): {
   nodes: Float32Array;
   ny: number;
   nz: number;
-  step: number;
+  stepY: number;
+  stepZ: number;
   zFrom: number;
   zTop: number;
   rho0: number;
@@ -618,7 +622,8 @@ export function airTableForGpu(): {
     nodes: Float32Array.from(airTable()),
     ny: TABLE_NY,
     nz: TABLE_NZ,
-    step: TABLE_STEP,
+    stepY: TABLE_STEP_Y,
+    stepZ: TABLE_STEP_Z,
     zFrom: AIR_COLD_Z,
     zTop: TABLE_Z_TOP,
     rho0: AIR_RHO0,
@@ -650,26 +655,27 @@ export function airGammaTable(y: number, z: number): Blended {
   const yc = Math.min(3, Math.max(-7, y));
   if (yc !== y) airBlendedCounts.clamped++;
   const zc = Math.min(TABLE_Z_TOP, z);
-  const x = (yc + 7) / TABLE_STEP;
-  const w = (zc - AIR_COLD_Z) / TABLE_STEP;
+  const x = (yc + 7) / TABLE_STEP_Y;
+  const w = (zc - AIR_COLD_Z) / TABLE_STEP_Z;
   const m = Math.min(TABLE_NY - 2, Math.floor(x));
   const n = Math.min(TABLE_NZ - 2, Math.floor(w));
   const [a0, a1, a2, a3, da0, da1, da2, da3] = hermiteBasis(x - m);
   const [b0, b1, b2, b3, db0, db1, db2, db3] = hermiteBasis(w - n);
-  const H = TABLE_STEP;
+  const HY = TABLE_STEP_Y;
+  const HZ = TABLE_STEP_Z;
   let f = 0;
   let fY = 0;
   let fZ = 0;
   // Corners (m + i, n + j), i, j ∈ {0, 1}: weights in Y (value, slope) and Z.
   for (let i = 0; i < 2; i++) {
     const wy = i === 0 ? a0 : a2;
-    const sy = (i === 0 ? a1 : a3) * H;
-    const dwy = (i === 0 ? da0 : da2) / H;
+    const sy = (i === 0 ? a1 : a3) * HY;
+    const dwy = (i === 0 ? da0 : da2) / HY;
     const dsy = i === 0 ? da1 : da3;
     for (let j = 0; j < 2; j++) {
       const wz = j === 0 ? b0 : b2;
-      const sz = (j === 0 ? b1 : b3) * H;
-      const dwz = (j === 0 ? db0 : db2) / H;
+      const sz = (j === 0 ? b1 : b3) * HZ;
+      const dwz = (j === 0 ? db0 : db2) / HZ;
       const dsz = j === 0 ? db1 : db3;
       const o = 4 * ((m + i) * TABLE_NZ + (n + j));
       const v = t[o] ?? NaN;
