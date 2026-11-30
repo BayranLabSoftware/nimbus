@@ -61,6 +61,7 @@ import {
 import { projectAlongAzimuth } from '../stadiumPolygon.js';
 import type { EvidenceQuantity } from '../../physics/validation/evidenceClasses.js';
 import { evidenceText, type EvidenceText } from './evidenceText.js';
+import { POLAR_CAP_EDGE_LAT_DEG, type Pole } from './polarCaps.js';
 import { RING_RADIUS_SIGMA } from './ringSigma.js';
 import { INTENSITY_BANDS } from './shakingOverlay.js';
 import {
@@ -2675,9 +2676,16 @@ export interface RasterTile {
   height: number;
   /** RGBA, row by row from the north-west corner. */
   data: Uint8ClampedArray<ArrayBuffer>;
+  /** The polar disc this tile is painted on, free of the ground (B-129);
+   *  absent on the globe's own surface. */
+  cap?: Pole;
 }
 
+/** The terrain's edge: Web Mercator ends at ±85.05°. */
 const MAX_LAT = 85;
+/** A disc's tile begins a hair inside the disc's edge, so that no line of the
+ *  bare disc shows between it and the ground's. */
+const CAP_TILE_OVERLAP_DEG = 0.02;
 
 /**
  * The field painted onto one or two latitude–longitude tiles around the point
@@ -2686,7 +2694,9 @@ const MAX_LAT = 85;
  * colour at that radius — read from a table in the logarithm of the radius,
  * 2 048 entries across the span, so the model is asked two thousand times and
  * not once a texel. A cap that crosses ±180° is two tiles; one that reaches a
- * pole, or a quarter of the Earth, is a band of latitude around the globe.
+ * pole, or a quarter of the Earth, is a band of latitude around the globe —
+ * and, where it reaches a polar disc (`polarCaps.ts`), a tile of that disc
+ * besides, from the disc's edge to as far as the field goes (B-129).
  */
 export function rasterizeGround(
   field: GroundField,
@@ -2713,15 +2723,29 @@ export function rasterizeGround(
   const delta = Math.min(reachM / R_EARTH, Math.PI);
   const deltaDeg = (delta * 180) / Math.PI;
   const lat0 = anchor.latDeg;
-  const boxes: { west: number; south: number; east: number; north: number }[] = [];
-  const polar = lat0 + deltaDeg >= MAX_LAT || lat0 - deltaDeg <= -MAX_LAT || delta >= Math.PI / 2;
+  const boxes: { west: number; south: number; east: number; north: number; cap?: Pole }[] = [];
+  const capEdge = POLAR_CAP_EDGE_LAT_DEG - CAP_TILE_OVERLAP_DEG;
+  const polar = lat0 + deltaDeg >= capEdge || lat0 - deltaDeg <= -capEdge || delta >= Math.PI / 2;
   if (polar) {
-    boxes.push({
-      west: -180,
-      east: 180,
-      south: Math.max(lat0 - deltaDeg, -MAX_LAT),
-      north: Math.min(lat0 + deltaDeg, MAX_LAT),
-    });
+    const south = Math.max(lat0 - deltaDeg, -MAX_LAT);
+    const north = Math.min(lat0 + deltaDeg, MAX_LAT);
+    if (north > south) boxes.push({ west: -180, east: 180, south, north });
+    if (lat0 + deltaDeg > capEdge)
+      boxes.push({
+        west: -180,
+        east: 180,
+        south: Math.max(capEdge, lat0 - deltaDeg),
+        north: Math.min(lat0 + deltaDeg, 90),
+        cap: 'north',
+      });
+    if (lat0 - deltaDeg < -capEdge)
+      boxes.push({
+        west: -180,
+        east: 180,
+        south: Math.max(lat0 - deltaDeg, -90),
+        north: Math.min(-capEdge, lat0 + deltaDeg),
+        cap: 'south',
+      });
   } else {
     const dLon =
       (Math.asin(Math.min(1, Math.sin(delta) / Math.cos((lat0 * Math.PI) / 180))) * 180) / Math.PI;

@@ -37,6 +37,7 @@ import {
   type GeoPoint,
   type WaveMapKey,
 } from './impactFieldMap.js';
+import { POLAR_CAP_EDGE_LAT_DEG } from './polarCaps.js';
 import { ringOutlinePositions } from './ringPresentation.js';
 
 const t = ((key: string, params?: Record<string, unknown>) =>
@@ -295,9 +296,62 @@ describe('the ground painted as an image', () => {
     expect(east.some((tile) => tile.east === 180)).toBe(true);
     expect(east.some((tile) => tile.west === -180)).toBe(true);
     const polar = rasterizeGround(layer.field, shape, { latDeg: 84.9, lonDeg: 20 }, 64);
-    expect(polar.length).toBe(1);
-    expect(polar[0]?.west).toBe(-180);
-    expect(polar[0]?.east).toBe(180);
+    const band = polar.filter((tile) => tile.cap === undefined);
+    expect(band.length).toBe(1);
+    expect(band[0]?.west).toBe(-180);
+    expect(band[0]?.east).toBe(180);
+  });
+
+  it('B-129: a field that reaches a pole is painted on the polar disc too', () => {
+    // Pre-fix: the globe closes each pole with a disc of its own past the
+    // terrain's edge, the field was clamped to the terrain alone and stopped
+    // at 85°: Chicxulub moved to 72° N left a white hole at the pole inside
+    // its own 5 psi line.
+    const chicxulub = simulateImpact(IMPACT_PRESETS.CHICXULUB.input);
+    const blast = buildImpactLayer(chicxulub, 'overpressure', ctx);
+    if (blast?.field === null || blast?.field === undefined) throw new Error('no field');
+    const at = { latDeg: 72, lonDeg: 20 };
+    const tiles = rasterizeGround(blast.field, familyShapes(chicxulub).blast, at, 200);
+    // On the globe's own surface, as before: one band, never past 85°.
+    const band = tiles.filter((tile) => tile.cap === undefined);
+    expect(band.length).toBe(1);
+    expect(band[0]?.north).toBeLessThanOrEqual(85);
+    // And the disc's own tile: from the disc's edge to the pole, all round.
+    const north = tiles.find((tile) => tile.cap === 'north');
+    expect(north).toBeDefined();
+    if (north === undefined) return;
+    expect(north.south).toBeCloseTo(POLAR_CAP_EDGE_LAT_DEG, 1);
+    expect(north.south).toBeLessThanOrEqual(POLAR_CAP_EDGE_LAT_DEG);
+    expect(north.north).toBe(90);
+    expect([north.west, north.east]).toEqual([-180, 180]);
+    // The pole is 2 000 km from the impact, well inside the 5 psi line: every
+    // texel of the disc is painted.
+    expect(chicxulub.damage.overpressure5psi as number).toBeGreaterThan(2_100_000);
+    let painted = 0;
+    for (let i = 3; i < north.data.length; i += 4) if ((north.data[i] ?? 0) > 0) painted++;
+    expect(painted).toBe(north.width * north.height);
+    // The same colour either side of the disc's edge: one field, not two.
+    const texel = (tile: (typeof tiles)[number], latDeg: number, lonDeg: number): number[] => {
+      const x = Math.floor(((lonDeg - tile.west) / (tile.east - tile.west)) * tile.width);
+      const y = Math.floor(((tile.north - latDeg) / (tile.north - tile.south)) * tile.height);
+      const o = (Math.min(y, tile.height - 1) * tile.width + Math.min(x, tile.width - 1)) * 4;
+      return [...tile.data.slice(o, o + 4)];
+    };
+    const mainTile = band[0];
+    if (mainTile === undefined) return;
+    for (const lon of [-150, -60, 20, 110]) {
+      const below = texel(mainTile, POLAR_CAP_EDGE_LAT_DEG - 0.2, lon);
+      const above = texel(north, POLAR_CAP_EDGE_LAT_DEG + 0.2, lon);
+      for (let c = 0; c < 4; c++)
+        expect(Math.abs((below[c] ?? 0) - (above[c] ?? 0))).toBeLessThanOrEqual(6);
+    }
+    // No disc where the field does not reach one: none at the south here, and
+    // none at all for Meteor Crater's few kilometres in Arizona.
+    expect(tiles.some((tile) => tile.cap === 'south')).toBe(false);
+    if (layer?.field === null || layer?.field === undefined) throw new Error('no field');
+    expect(
+      rasterizeGround(layer.field, shape, METEOR, 64).some((tile) => tile.cap !== undefined)
+    ).toBe(false);
   });
 });
 

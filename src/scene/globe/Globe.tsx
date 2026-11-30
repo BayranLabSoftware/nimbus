@@ -124,6 +124,7 @@ import {
   ringOutlinePositions,
   spreadLabelBearings,
 } from './ringPresentation.js';
+import { POLAR_CAP_ENTITY_ID, POLAR_CAP_HEIGHT_M, POLAR_CAP_RADIUS_M } from './polarCaps.js';
 import {
   cityDisplayName,
   formatPopulation,
@@ -150,6 +151,7 @@ import {
   grabSquare,
   MAP_TONE,
   setImageryTone,
+  setPolarCapTone,
   settleScene,
 } from './impactFieldRenderer.js';
 import { registerGlobeShots, type GlobeShots } from './globeShots.js';
@@ -755,18 +757,19 @@ export function Globe(): JSX.Element {
       // polo. Due calotte disegnate sull'ellissoide lo chiudono: a nord
       // banchisa al livello del mare, a sud il plateau antartico alla
       // sua quota reale, così non affonda sotto il bordo del DEM.
+      // Raggio e quote stanno in `polarCaps.ts`: la mappa di un impatto che
+      // arriva a un polo si disegna sopra queste calotte (B-129).
       const POLAR_CAP_COLOR = Color.fromCssColorString('#c6d1d8');
-      const POLAR_CAP_RADIUS = 590_000; // 85°→90° ≈ 556 km, più un soprammesso
       for (const cap of [
-        { id: 'polar-cap-north', lat: 90, height: 0 },
-        { id: 'polar-cap-south', lat: -90, height: 2_700 },
+        { id: POLAR_CAP_ENTITY_ID.north, lat: 90, height: POLAR_CAP_HEIGHT_M.north },
+        { id: POLAR_CAP_ENTITY_ID.south, lat: -90, height: POLAR_CAP_HEIGHT_M.south },
       ]) {
         viewer.entities.add({
           id: cap.id,
           position: Cartesian3.fromDegrees(0, cap.lat),
           ellipse: {
-            semiMajorAxis: POLAR_CAP_RADIUS,
-            semiMinorAxis: POLAR_CAP_RADIUS,
+            semiMajorAxis: POLAR_CAP_RADIUS_M,
+            semiMinorAxis: POLAR_CAP_RADIUS_M,
             height: cap.height,
             material: POLAR_CAP_COLOR,
           },
@@ -4389,10 +4392,9 @@ export function Globe(): JSX.Element {
     const layer = impact === null ? null : resolveImpactLayer(impact.data, impactFieldLayer, ctx);
     // Under an impact's map the imagery turns to greys; back otherwise, and
     // under the tsunami's layer, whose wave map was drawn on the colours.
-    setImageryTone(
-      viewer.imageryLayers.get(0),
-      layer === null || !isFieldLayer(layer.id) ? BASE_TONE : MAP_TONE
-    );
+    const tone = layer === null || !isFieldLayer(layer.id) ? BASE_TONE : MAP_TONE;
+    setImageryTone(viewer.imageryLayers.get(0), tone);
+    setPolarCapTone(viewer, tone);
     // The tsunami's layer takes the field off the globe and draws nothing of
     // its own: the wave map the redraw above has drawn is what it shows.
     if (impact === null || anchor === null || layer === null || !isFieldLayer(layer.id)) {

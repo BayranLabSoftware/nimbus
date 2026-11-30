@@ -8,7 +8,9 @@
 import {
   Cartesian2,
   Cartesian3,
+  Cartographic,
   Color,
+  ColorMaterialProperty,
   HeightReference,
   ImageMaterialProperty,
   LabelStyle,
@@ -32,6 +34,14 @@ import {
   type FamilyShape,
   type ImpactMapLayer,
 } from './impactFieldMap.js';
+import {
+  POLAR_CAP_ENTITY_ID,
+  POLAR_CAP_HEIGHT_M,
+  POLAR_CAP_LIFT_M,
+  POLAR_CAP_RGB,
+  polarRuns,
+  tonedCapRgb,
+} from './polarCaps.js';
 import { ringOutlinePositions } from './ringPresentation.js';
 import type { IsolineHoverInfo } from './RingTooltip.js';
 
@@ -88,6 +98,25 @@ export function setImageryTone(
   layer.gamma = tone.gamma;
 }
 
+/**
+ * B-129: the polar discs follow the imagery's tone. Under an impact's map
+ * the imagery is grey and dark; a disc left in its own pale ice shows through
+ * the field as a lighter patch, a difference the model does not compute.
+ */
+export function setPolarCapTone(viewer: Viewer, tone: typeof BASE_TONE | typeof MAP_TONE): void {
+  for (const pole of ['north', 'south'] as const) {
+    const [r, g, b] = tone === MAP_TONE ? tonedCapRgb(tone, pole) : POLAR_CAP_RGB;
+    const color = new Color(r, g, b, 1);
+    const ellipse = viewer.entities.getById(POLAR_CAP_ENTITY_ID[pole])?.ellipse;
+    if (ellipse === undefined) continue;
+    const now = ellipse.material?.getValue(viewer.clock.currentTime) as
+      | { color?: Color }
+      | undefined;
+    if (now?.color?.equalsEpsilon(color, 1e-6) === true) continue;
+    ellipse.material = new ColorMaterialProperty(color);
+  }
+}
+
 /** Remove every entity of the map; the ids go too, so the caller can drop
  *  their tooltips. */
 export function clearImpactFieldLayer(viewer: Viewer): string[] {
@@ -127,6 +156,7 @@ export function drawImpactFieldLayer(
   for (const mark of layer.marks) {
     const shape = shapes[mark.family];
     const base = `${IMPACT_FIELD_PREFIX}mark-${mark.id}`;
+    const markCapIds: string[] = [];
     const ground = markGroundField(mark);
     if (ground !== null)
       addGround(
@@ -140,11 +170,13 @@ export function drawImpactFieldLayer(
       );
     if (mark.state === 'modelLimit') {
       const positions = ringOutlinePositions(levelGeometry(anchor, shape, mark.fromM));
-      if (positions.length >= 3)
+      if (positions.length >= 3) {
         viewer.entities.add({
           id: `${base}-line`,
           polyline: { positions, width: 4, material: LIMIT_MATERIAL, clampToGround: true },
         });
+        markCapIds.push(...addLineOnCaps(viewer, `${base}-line`, positions, 4, LIMIT_MATERIAL));
+      }
     }
     const at = isolinePointAtBearing(anchor, shape, markLabelRadius(mark), mark.labelBearingDeg);
     if (labels)
@@ -180,6 +212,7 @@ export function drawImpactFieldLayer(
       color: '#E4E4E4',
     };
     for (const suffix of ['-line', '-label']) hover.set(`${base}${suffix}`, info);
+    for (const id of markCapIds) hover.set(id, info);
   }
 
   // The crater, where there is one: the hole itself, on every layer.
@@ -197,15 +230,12 @@ export function drawImpactFieldLayer(
         heightReference: HeightReference.CLAMP_TO_GROUND,
       },
     });
+    const rim = ringOutlinePositions(g);
     viewer.entities.add({
       id: `${IMPACT_FIELD_PREFIX}crater-rim`,
-      polyline: {
-        positions: ringOutlinePositions(g),
-        width: 1.4,
-        material: CRATER_RIM,
-        clampToGround: true,
-      },
+      polyline: { positions: rim, width: 1.4, material: CRATER_RIM, clampToGround: true },
     });
+    addLineOnCaps(viewer, `${IMPACT_FIELD_PREFIX}crater-rim`, rim, 1.4, CRATER_RIM);
     if (labels)
       viewer.entities.add({
         id: `${IMPACT_FIELD_PREFIX}crater-label`,
@@ -234,11 +264,14 @@ export function drawImpactFieldLayer(
     // isoline of damage: the limit's own line stands there, and they are
     // written as one callout on it.
     const atLimit = line.state === 'modelLimit';
-    if (!atLimit)
+    const capIds: string[] = [];
+    if (!atLimit) {
       viewer.entities.add({
         id: `${base}-line`,
         polyline: { positions, width: 3, material: ISOLINE_MATERIAL, clampToGround: true },
       });
+      capIds.push(...addLineOnCaps(viewer, `${base}-line`, positions, 3, ISOLINE_MATERIAL));
+    }
     const at = isolinePointAtBearing(anchor, shape, line.radiusM, line.labelBearingDeg);
     if (labels)
       viewer.entities.add({
@@ -264,12 +297,46 @@ export function drawImpactFieldLayer(
       color: '#F4F1EA',
     };
     for (const suffix of ['-line', '-label']) hover.set(`${base}${suffix}`, info);
+    for (const id of capIds) hover.set(id, info);
   }
   viewer.scene.requestRender();
   return hover;
 }
 
-/** A field painted on the ground as one or two textured rectangles. */
+/**
+ * B-129: the stretches of a ground line that cross a polar disc, drawn again
+ * free of the ground just above the disc — a line clamped to the ground is
+ * draped over the terrain alone, and the terrain ends at the disc's edge.
+ * Returns the ids it added.
+ */
+function addLineOnCaps(
+  viewer: Viewer,
+  id: string,
+  positions: readonly Cartesian3[],
+  width: number,
+  material: PolylineOutlineMaterialProperty | PolylineDashMaterialProperty | Color
+): string[] {
+  const line = positions.map((p) => {
+    const c = Cartographic.fromCartesian(p);
+    return { latDeg: (c.latitude * 180) / Math.PI, lonDeg: (c.longitude * 180) / Math.PI };
+  });
+  return polarRuns(line).map((run, i) => {
+    const capId = `${id}-cap-${run.pole}-${i.toString()}`;
+    const height = POLAR_CAP_HEIGHT_M[run.pole] + POLAR_CAP_LIFT_M + 150;
+    viewer.entities.add({
+      id: capId,
+      polyline: {
+        positions: run.points.map((q) => Cartesian3.fromDegrees(q.lonDeg, q.latDeg, height)),
+        width,
+        material,
+      },
+    });
+    return capId;
+  });
+}
+
+/** A field painted on the ground as one or two textured rectangles, and on a
+ *  polar disc, where it reaches one, as a rectangle just above the disc. */
 function addGround(
   viewer: Viewer,
   name: string,
@@ -291,7 +358,9 @@ function addGround(
       rectangle: {
         coordinates: Rectangle.fromDegrees(tile.west, tile.south, tile.east, tile.north),
         material: new ImageMaterialProperty({ image: canvas, transparent: true }),
-        heightReference: HeightReference.CLAMP_TO_GROUND,
+        ...(tile.cap === undefined
+          ? { heightReference: HeightReference.CLAMP_TO_GROUND }
+          : { height: POLAR_CAP_HEIGHT_M[tile.cap] + POLAR_CAP_LIFT_M }),
       },
     });
   });
