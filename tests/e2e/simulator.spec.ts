@@ -23,11 +23,19 @@ test.beforeEach(async ({ page }) => {
  * first so the same test suite runs unchanged against the desktop
  * and mobile projects.
  */
-async function expandSimulatorPanelIfCollapsed(page: Page): Promise<void> {
+async function expandSimulatorPanelIfCollapsed(
+  page: Page,
+  // The panel's names in the page's language; English unless told.
+  names: { panel: string; expand: string; collapse: string } = {
+    panel: 'Simulator controls',
+    expand: 'Expand simulator panel',
+    collapse: 'Collapse simulator panel',
+  }
+): Promise<void> {
   // Wait for the panel landmark first — the goto can resolve before
   // React mounts the simulator UI on slower CI runners, in which
   // case the toggle button doesn't exist yet.
-  await expect(page.getByRole('complementary', { name: 'Simulator controls' })).toBeVisible();
+  await expect(page.getByRole('complementary', { name: names.panel })).toBeVisible();
 
   // The mobile-only toggle is `display: none` on desktop and only
   // `display: inline-flex` under `@media (max-width: 767px)`. On a
@@ -41,12 +49,12 @@ async function expandSimulatorPanelIfCollapsed(page: Page): Promise<void> {
   const isNarrowViewport = viewport !== null && viewport.width < 768;
   if (!isNarrowViewport) return;
 
-  const expandButton = page.getByRole('button', { name: 'Expand simulator panel' });
+  const expandButton = page.getByRole('button', { name: names.expand });
   // Auto-waits for visibility; covers the race where CSS modules /
   // React commit haven't finished by the time we get here.
   await expect(expandButton).toBeVisible();
   await expandButton.click();
-  await expect(page.getByRole('button', { name: 'Collapse simulator panel' })).toBeVisible();
+  await expect(page.getByRole('button', { name: names.collapse })).toBeVisible();
 }
 
 test.describe('simulator flow', () => {
@@ -626,6 +634,44 @@ test.describe('calibration envelope', () => {
     await expect(band).toHaveAttribute('data-state', 'belowThreshold');
     await expect(band).toContainText('continues below threshold');
     await expect(band.locator('[data-card]')).toHaveCount(5);
+    // B-131: what lies beyond the edge is said with the cards closed, once:
+    // under the row that keys the edge, and so not under the field's card.
+    await expect(card).not.toHaveAttribute('open', '');
+    await expect(band.getByTestId('impact-mark-beyond')).toBeVisible();
+    await expect(band.getByTestId('impact-mark-beyond')).toContainText('Beyond the edge: ');
+    await expect(legend.getByTestId('impact-layer-beyond')).toHaveCount(0);
+  });
+
+  test('B-132: the legend’s colour bar prints its words whole, in Italian too', async ({
+    page,
+  }) => {
+    await page.goto('/?lng=it&m=globe&t=impact&p=CHICXULUB&lat=21.4&lon=-89.5');
+    await expandSimulatorPanelIfCollapsed(page, {
+      panel: 'Controlli del simulatore',
+      expand: 'Espandi pannello simulatore',
+      collapse: 'Riduci pannello simulatore',
+    });
+    const launch = page.getByRole('button', { name: 'Avvia simulazione' });
+    await expect(launch).toBeEnabled();
+    await launch.click({ timeout: 60_000 });
+    const legend = page.getByTestId('impact-field-legend');
+    await expect(legend).toBeAttached({ timeout: 90_000 });
+    await legend.getByTestId('impact-layer-thermal').click();
+    // The heat's longest words: the clause that ran past the edge is on the
+    // line of the reach, and nothing in the drawing ends beyond its width.
+    await expect(legend.locator('svg')).toContainText('edifici in fiamme · ');
+    await expect
+      .poll(() =>
+        legend.locator('svg text').evaluateAll(
+          (texts) =>
+            texts.filter((el) => {
+              const text = el as SVGTextElement;
+              const width = text.ownerSVGElement?.viewBox.baseVal.width ?? 0;
+              return Number(text.getAttribute('x')) + text.getComputedTextLength() > width;
+            }).length
+        )
+      )
+      .toBe(0);
   });
 
   test('rule 1031 (e): out of the crater’s domain the toll is not assessable', async ({ page }) => {

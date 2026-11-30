@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 import type { JSX } from 'react';
-import { useId, useMemo } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ImpactScenarioResult } from '../../physics/simulate.js';
 import {
@@ -17,6 +17,8 @@ import {
 import type { ProvenanceCard } from '../../scene/globe/mapGrammarRules.js';
 import { useAppStore } from '../../store/index.js';
 import styles from './ImpactFieldLegend.module.css';
+import { foldMarkWords } from './colorbarWords.js';
+import { beyondEdgeLine } from './impactLegendBeyond.js';
 
 /**
  * The legend of an impact's map (ROADMAP IMP-7b): which layer is drawn and
@@ -49,6 +51,12 @@ export function ImpactFieldLegend({ result }: { result: ImpactScenarioResult }):
       fixed: fixedImpactObjects(result, ctx),
     };
   }, [result, t, language, uncertaintyKey, layerId, waveMap, waveUnpropagatedReachM, preset]);
+  // B-131: what lies past the field's own edge, said outside the card —
+  // here when no row below keys an edge and says it there, once not twice.
+  const layerBeyond =
+    layer === null || layer.marks.some((m) => m.card.beyond !== 'notApplicable')
+      ? null
+      : beyondEdgeLine(layer.card.beyond, t);
 
   return (
     <section className={styles.map} data-testid="impact-field-legend">
@@ -108,6 +116,15 @@ export function ImpactFieldLegend({ result }: { result: ImpactScenarioResult }):
             <summary>{t('globe.impactMap.card.heading')}</summary>
             <CardFields card={layer.card} t={t} />
           </details>
+          {layerBeyond !== null && (
+            <p
+              className={styles.beyond}
+              data-testid="impact-layer-beyond"
+              data-beyond={layer.card.beyond}
+            >
+              {layerBeyond}
+            </p>
+          )}
           {layer.uncertainty !== undefined && (
             <div
               className={styles.chips}
@@ -175,10 +192,13 @@ export function ImpactFieldLegend({ result }: { result: ImpactScenarioResult }):
                     }}
                     aria-hidden="true"
                   />
-                  <details className={styles.markCard}>
-                    <summary>{m.label}</summary>
-                    <CardFields card={m.card} t={t} />
-                  </details>
+                  <div>
+                    <details className={styles.markCard}>
+                      <summary>{m.label}</summary>
+                      <CardFields card={m.card} t={t} />
+                    </details>
+                    <BeyondLine beyond={m.card.beyond} t={t} />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -237,6 +257,23 @@ export function ImpactFieldLegend({ result }: { result: ImpactScenarioResult }):
   );
 }
 
+/** B-131: the card's fifth field, in the open under the row it belongs to. */
+function BeyondLine({
+  beyond,
+  t,
+}: {
+  beyond: ProvenanceCard['beyond'];
+  t: TFunction;
+}): JSX.Element | null {
+  const line = beyondEdgeLine(beyond, t);
+  if (line === null) return null;
+  return (
+    <p className={styles.beyond} data-testid="impact-mark-beyond" data-beyond={beyond}>
+      {line}
+    </p>
+  );
+}
+
 /** Rule 1029: a card's five fixed fields — the globe's legend's, and the
  *  panel's for the Coastal Deep Dive (rule 1212). */
 export function CardFields({ card, t }: { card: ProvenanceCard; t: TFunction }): JSX.Element {
@@ -281,10 +318,41 @@ function Colorbar({ spec }: { spec: ColorbarSpec }): JSX.Element {
     );
   });
   const labelX = 104;
+  const viewWidth = 280;
+  // B-132: the words that were measured too long for their line, by their
+  // text. A text's length in the drawing's units does not depend on how large
+  // the drawing is shown, so a text once too long stays so and the set only
+  // grows; it is measured again when the page's fonts arrive.
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [tooLong, setTooLong] = useState<ReadonlySet<string>>(new Set());
+  const [fontsTick, setFontsTick] = useState(0);
+  useEffect(() => {
+    let live = true;
+    // jsdom has no `document.fonts`.
+    const fonts = (document as { fonts?: FontFaceSet }).fonts;
+    void fonts?.ready.then(() => {
+      if (live) setFontsTick((n) => n + 1);
+    });
+    return (): void => {
+      live = false;
+    };
+  }, []);
+  useLayoutEffect(() => {
+    const found: string[] = [];
+    for (const el of svgRef.current?.querySelectorAll<SVGTextElement>('text[data-whole]') ?? []) {
+      const whole = el.dataset.whole;
+      if (whole === undefined || tooLong.has(whole)) continue;
+      // jsdom draws nothing and has no lengths to give.
+      if (typeof el.getComputedTextLength !== 'function') continue;
+      if (labelX + el.getComputedTextLength() > viewWidth) found.push(whole);
+    }
+    if (found.length > 0) setTooLong((prev) => new Set([...prev, ...found]));
+  }, [spec, tooLong, fontsTick]);
   return (
     <svg
+      ref={svgRef}
       className={styles.colorbar}
-      viewBox={`0 0 280 ${(top + height + 12).toString()}`}
+      viewBox={`0 0 ${viewWidth.toString()} ${(top + height + 12).toString()}`}
       role="img"
       aria-hidden="true"
     >
@@ -311,29 +379,32 @@ function Colorbar({ spec }: { spec: ColorbarSpec }): JSX.Element {
           </g>
         );
       })}
-      {marks.map((m) => (
-        <g key={`${m.label}-${m.detail}`}>
-          <line
-            x1={x - 3}
-            x2={x + width + 3}
-            y1={m.y}
-            y2={m.y}
-            stroke="#ffffff"
-            strokeWidth={1.6}
-          />
-          <path
-            d={`M${(x + width + 3).toString()},${m.y.toString()} L${(labelX - 12).toString()},${m.y.toString()} L${(labelX - 4).toString()},${m.ly.toString()}`}
-            fill="none"
-            stroke="rgba(255,255,255,0.35)"
-          />
-          <text x={labelX} y={m.ly - 1} className={styles.markLabel}>
-            {m.label}
-          </text>
-          <text x={labelX} y={m.ly + 11} className={styles.markDetail}>
-            {m.detail}
-          </text>
-        </g>
-      ))}
+      {marks.map((m) => {
+        const words = tooLong.has(m.label) ? foldMarkWords(m.label, m.detail) : m;
+        return (
+          <g key={`${m.label}-${m.detail}`}>
+            <line
+              x1={x - 3}
+              x2={x + width + 3}
+              y1={m.y}
+              y2={m.y}
+              stroke="#ffffff"
+              strokeWidth={1.6}
+            />
+            <path
+              d={`M${(x + width + 3).toString()},${m.y.toString()} L${(labelX - 12).toString()},${m.y.toString()} L${(labelX - 4).toString()},${m.ly.toString()}`}
+              fill="none"
+              stroke="rgba(255,255,255,0.35)"
+            />
+            <text x={labelX} y={m.ly - 1} className={styles.markLabel} data-whole={m.label}>
+              {words.label}
+            </text>
+            <text x={labelX} y={m.ly + 11} className={styles.markDetail}>
+              {words.detail}
+            </text>
+          </g>
+        );
+      })}
     </svg>
   );
 }
