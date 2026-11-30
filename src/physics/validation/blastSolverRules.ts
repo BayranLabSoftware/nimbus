@@ -4420,3 +4420,45 @@ export const RULE_1383_WRITTEN = '2026-11-30' as const;
  *     T4 in real air; three pages at a time; each outcome a rule as it comes.
  */
 export const RULE_1384_WRITTEN = '2026-11-30' as const;
+
+/**
+ * RULE 1385. T2 ON THE PRESENT SCHEME: FAILED AS FIXED, FARTHER THAN BEFORE,
+ * AND ITS REACHES STILL GROWING WITH THE GRID (30 November 2026, 11:28;
+ * rule 1384 (b)(1); `blast2dT2.json`, `docs/BLAST2D_T2.md`).
+ *
+ * (a) THE NUMBERS. 78 runs on the GPU (29 minutes, three pages at once;
+ *     5 183 s of GPU time), no fall-back, no reading beyond the domain. Of
+ *     104 readings 60 judged, 44 left out by rule 1256 (a): worst 0.834,
+ *     median 0.162 — the criterion 0.10 and 0.05. By threshold, worst and
+ *     median: 1 psi 0.834 and 0.346; 2 psi 0.800 and 0.155; 4 psi 0.590 and
+ *     0.024; 10 psi 0.069 and 0.038 (10 psi alone would pass, as in rule
+ *     1283). T2 FAILS.
+ * (b) AGAINST RULE 1283's SCHEME: of the 79 readings with a value on both,
+ *     the median change is +2.2 %, from −4.7 % to +88 % — the two largest at
+ *     contours' tips left out of the judgement (2 psi at 1.19 km, 4 psi at
+ *     0.68 km); the judged 1 and 2 psi reaches between 0.32 and 1.11 km lie
+ *     5 to 8 % farther out. The median moved from 0.122 to 0.162: the
+ *     present scheme, which rounds the front less, stands farther from
+ *     Glasstone & Dolan, not nearer.
+ * (c) THE SHAPE, as rule 1283 (b) found it: at 1 psi the solver is 1.14 to
+ *     1.22 times G&D from 0.05 to 0.52 km and 1.35 at the ground, then 1.43
+ *     to 1.83 from 0.59 km up; at 2 psi 1.05 to 1.12 up to 0.37 km and 1.41
+ *     to 1.80 from 0.48 km.
+ * (d) NOT CONVERGED AT 5 m, which rule 1283 (b) did not say and its own
+ *     runs already showed in part. On the three grids 44 of the 60 judged
+ *     reaches grow at each halving (rule 1283's scheme: 22), 3 shrink, 13
+ *     do neither; the last halving, 10 to 5 m, moves a judged reach by a
+ *     median 3.9 % and up to 12.9 % (rule 1283's scheme: 1.9 % and 8.1 %),
+ *     most where the 1 psi contour turns: 2.04, 2.26 and 2.52 km at 0.43
+ *     km, 2.04, 2.26 and 2.58 km at 0.48 km — a step that grows with the
+ *     refinement, no order to extrapolate by (rule 1256 (c) gives one for 32
+ *     of the 60). So the verdict stands as the fixed procedure's, on a grid
+ *     that has not settled, and the growth is away from the reference: a
+ *     finer grid would fail by more, not by less. The direction is that of
+ *     rules 1324 and 1328 — a recorded peak rises with every refinement,
+ *     and the one-dimensional surrogate settles only under 1.25 m cells at
+ *     1 kt — and of Trinity's ground run (rule 1381 (b)). Which makes it
+ *     here, the front's reading on cells of 5 m or the reflection at the
+ *     ground, these runs do not separate. Open.
+ */
+export const RULE_1385_WRITTEN = '2026-11-30' as const;
