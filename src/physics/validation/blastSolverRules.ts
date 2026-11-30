@@ -4348,3 +4348,75 @@ export const RULE_1382_WRITTEN = '2026-11-30' as const;
  *     runs them.
  */
 export const RULE_1383_WRITTEN = '2026-11-30' as const;
+
+/**
+ * RULE 1384. T2 AND T4 AGAIN, ON THE PRESENT SCHEME AND IN REAL AIR; T3 NOT
+ * RUN AGAIN, AND WHY (30 November 2026, 10:30; Andrea's choice of the road
+ * after Trinity). Written before the runs and before any change to their
+ * scripts.
+ *
+ * (a) WHERE THE THREE TESTS STAND. T2 (1 kt against Glasstone & Dolan's
+ *     height-of-burst map) and T4 (Collins et al. 2017's Table 2) were last
+ *     judged on rule 1280's scheme (rules 1283 and 1284: both FAILED), before
+ *     the characteristic reconstruction, the ground's slope and the mirror
+ *     of rules 1309–1317. T3 (250 Mt against Cart3D) was recorded on those
+ *     by rule 1332 and FAILED. Since rule 1332 the ideal gas's path has not
+ *     moved: real air entered beside it with the cold branch and the ideal
+ *     gas identical to the bit, on the CPU and on the GPU (V7, G0–G2, rules
+ *     1343 and 1354–1358). The present scheme's ideal gas is rule 1332's.
+ * (b) WHAT IS RUN, on the GPU (rule 1282 (a)), nothing of a case changed:
+ *     (1) T2 as fixed — 26 heights × 20, 10 and 5 m, 1 kt one for one in the
+ *         45 m source, the uniform sea-level air, the ideal gas, rules 1274's
+ *         floor and 1277's limiter — judged by rules 1254 (c) and 1256;
+ *     (2) T4 as fixed — rule 1260's source, the 28 cases, every number of
+ *         the table within 15 % on the finest grid, rule 1276's lower bounds;
+ *     (3) the same cases of T2 and of T4 in real air (`eos: 'air'`, the
+ *         joined equation of state of rules 1361–1377 on its table), their
+ *         outputs in files of their own beside the ideal gas's.
+ *     The outcomes of rules 1283 and 1284 are kept under their scheme's name
+ *     (`*.r1280.json`, `*.r1280.md`).
+ * (c) HOW THEY ARE JUDGED, fixed now.
+ *     T2's and T4's verdicts are those of their fixed setups, (1) and (2):
+ *     they replace rules 1283's and 1284's as the present scheme's.
+ *     T2 IN REAL AIR is judged by T2's own criterion (every judged reach
+ *     within 10 %, the median within 5 %, rule 1256's exclusions) and
+ *     stated beside as «T2 in real air»: its reference is measured, and real
+ *     air is the truer air. Its energy stays one for one; what share of a
+ *     nuclear yield the air shock carries (rule 1267; C1's f_b between 0.88
+ *     and 0.98, rule 1353) is not put into it — rule 1283 (c)'s scaling by
+ *     W^(1/3) is reported as a diagnostic, and the convention stays Andrea's
+ *     decision.
+ *     T4 IN REAL AIR has no verdict: iSALE's air is a perfect gas of γ = 1.4
+ *     (rule 1285), so real air against it is not the reference's setup. It
+ *     is reported as the equation of state's effect — the ratio of each of
+ *     the table's numbers in real air to the ideal gas's — which answers
+ *     rule 1284 (d)'s first question by measurement.
+ *     For every batch: the fall-backs, the limiter's faces and the readings
+ *     beyond the domain are counted and stated; the three grids give rule
+ *     1256 (c)'s order and band for every reading; nothing is changed
+ *     between a batch's runs and its verdict (rule 1282 (c)).
+ * (d) T3 IS NOT RUN AGAIN. In the ideal gas rule 1332's record stands, by
+ *     (a). In real air it cannot be what rule 1333 (f) planned: 250 Mt in a
+ *     sphere of 0.5 km holds 1.3·10⁹ J/kg at the ground (Z 4.22) and
+ *     1.4·10¹¹ J/kg at 31.5 km (Z 6.24) — beyond the table's top (Z 5.45,
+ *     10⁶ K) for every burst above some 18 km, and where it is inside, air
+ *     at 10⁵–10⁶ K whose energy radiation carries (rule 1334 (e): it waits
+ *     for T3's source and for radiation); and the 1976 standard atmosphere
+ *     is not in the two-dimensional solver (uniform and isothermal only).
+ *     T2's and T4's source holds 8.968 MJ/kg (Z 2.06), well inside the fit.
+ * (e) WHAT IS ALREADY KNOWN, so that nothing below is read as a prediction
+ *     kept: T2 and T4 failed on rule 1280's scheme, the solver beyond both
+ *     references (rule 1283: worst 0.80, median 0.122; rule 1284: median
+ *     1.29); between that scheme and the present one T3's readings moved by
+ *     a median +0.97 % (rule 1332 (b)), so the ideal gas's verdicts are
+ *     expected to stand; in free air real air's peak is 12 to 31 % below
+ *     the ideal gas's between 100 m and 2 km at 1 kt (rule 1353), so real
+ *     air's reaches are expected shorter, towards both references. No
+ *     criterion follows from either expectation.
+ * (f) BEFORE THE BATCHES: G0, G1 and G2 in real air once more on today's
+ *     code (`verify-blast-gpu-air.ts`: the CPU on the table against the GPU
+ *     on T2 at the ground and T4's 5 Mt), their output identical to the
+ *     committed or the batches do not start. ORDER: T2, T2 in real air, T4,
+ *     T4 in real air; three pages at a time; each outcome a rule as it comes.
+ */
+export const RULE_1384_WRITTEN = '2026-11-30' as const;
