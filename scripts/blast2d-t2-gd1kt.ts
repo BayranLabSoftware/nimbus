@@ -9,8 +9,11 @@
  *
  *   pnpm exec tsx scripts/blast2d-t2-gd1kt.ts [parallel]
  *   BLAST2D_ENGINE=gpu pnpm exec tsx scripts/blast2d-t2-gd1kt.ts [pages]   (rule 1282)
+ *   BLAST2D_EOS=air BLAST2D_ENGINE=gpu pnpm exec tsx scripts/blast2d-t2-gd1kt.ts [pages]
  *
- * Writes src/physics/validation/blast2dT2.json and docs/BLAST2D_T2.md.
+ * Writes src/physics/validation/blast2dT2.json and docs/BLAST2D_T2.md; with
+ * BLAST2D_EOS=air (rule 1384 (b)(3): the same cases in real air, judged by the
+ * same criterion and stated beside) blast2dT2Air.json and BLAST2D_T2_AIR.md.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -30,6 +33,8 @@ const KT = 4.184e12;
 const GRIDS = [20, 10, 5];
 const heights = figure.heightsKm1kt;
 const parallel = Number(process.argv[2] ?? 4);
+/** Rule 1384 (b)(3): the same cases in real air. */
+const AIR = process.env.BLAST2D_EOS === 'air';
 
 const caseAt = (hKm: number, dx: number): BlastCase => ({
   atmosphere: { kind: 'uniform', rho0: 1.225, p0: 101_325 },
@@ -42,6 +47,7 @@ const caseAt = (hKm: number, dx: number): BlastCase => ({
   // Rules 1274 and 1278 (e): the stop's floor and the continuous limiter.
   soundFloor: 1.1,
   limiter: 'has',
+  ...(AIR ? { eos: 'air' as const } : {}),
 });
 
 const cases = GRIDS.flatMap((dx) => heights.map((h) => caseAt(h, dx)));
@@ -58,18 +64,22 @@ const all = thresholds.flatMap((t) => t.rows);
 const overall = verdict(all);
 const fallbacks = runs.reduce((n, r) => n + r.fallbacks, 0);
 const out = {
-  rule: '1254 (c) T2, T5',
+  rule: AIR ? '1254 (c) T2, T5; 1384 (b)(3): real air' : '1254 (c) T2, T5',
+  eos: AIR ? 'air' : 'ideal',
   grids: GRIDS,
   overall,
   fallbacks,
   seconds: runs.reduce((n, r) => n + r.seconds, 0),
   thresholds,
 };
-writeFileSync('src/physics/validation/blast2dT2.json', `${JSON.stringify(out, null, 1)}\n`);
+writeFileSync(
+  `src/physics/validation/blast2dT2${AIR ? 'Air' : ''}.json`,
+  `${JSON.stringify(out, null, 1)}\n`
+);
 
 const f = (x: number | null, d = 3): string => (x === null ? '—' : x.toFixed(d));
 const lines = [
-  '# Blast solver — T2: 1 kt against Glasstone & Dolan (rules 1254, 1256)',
+  `# Blast solver — T2: 1 kt against Glasstone & Dolan (rules 1254, 1256)${AIR ? ' — in real air (rule 1384)' : ''}`,
   '',
   `Overall: ${String(overall.judged)} readings judged, ${String(overall.left)} left out (${String(overall.beyond)} of them beyond the domain, rule 1276); ${String(overall.bounds)} judged readings are lower bounds («≥»); worst ${f(overall.worst)}, median ${f(overall.median)} — **${overall.passes ? 'PASSES' : 'FAILS'}** (every judged reach within 0.10, median within 0.05). Faces blended by the positivity limiter (rules 1277–1278; first-order fall-backs without it): ${String(fallbacks)}.`,
   '',
@@ -87,7 +97,7 @@ for (const t of thresholds) {
     ''
   );
 }
-writeFileSync('docs/BLAST2D_T2.md', lines.join('\n'));
+writeFileSync(`docs/BLAST2D_T2${AIR ? '_AIR' : ''}.md`, lines.join('\n'));
 console.log(
   JSON.stringify(
     { overall, perPsi: thresholds.map((t) => ({ psi: t.psi, ...t.verdict })) },

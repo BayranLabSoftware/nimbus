@@ -10,11 +10,15 @@
  *
  *   pnpm exec tsx scripts/blast2d-t4-collins.ts [parallel]
  *   BLAST2D_ENGINE=gpu pnpm exec tsx scripts/blast2d-t4-collins.ts [pages]   (rule 1282)
+ *   BLAST2D_EOS=air BLAST2D_ENGINE=gpu pnpm exec tsx scripts/blast2d-t4-collins.ts [pages]
  *
- * Writes src/physics/validation/blast2dT4.json and docs/BLAST2D_T4.md.
+ * Writes src/physics/validation/blast2dT4.json and docs/BLAST2D_T4.md; with
+ * BLAST2D_EOS=air (rule 1384 (b)(3) and (c): the same cases in real air, no
+ * verdict — iSALE's air is a perfect gas — each number set against the ideal
+ * gas's, read from blast2dT4.json) blast2dT4Air.json and BLAST2D_T4_AIR.md.
  */
 
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { beyondDomain, convergeBounded } from './blast2d-hob-judge.js';
 import { runPool } from './blast2d-pool.js';
 import { reachOf, type BlastCase, type BlastRun } from './blast2d-run.js';
@@ -27,6 +31,8 @@ const KT = 4.184e12;
 const SPECIFIC = 8.968e6;
 const GRIDS_1KT = [20, 10, 5];
 const parallel = Number(process.argv[2] ?? 4);
+/** Rule 1384 (b)(3): the same cases in real air. */
+const AIR = process.env.BLAST2D_EOS === 'air';
 
 type Cell = number | null;
 interface Row {
@@ -108,6 +114,7 @@ const caseOf = (row: Row, v: Variant, dx1kt: number): BlastCase => {
     // Rules 1274 and 1278 (e): the stop's floor and the continuous limiter.
     soundFloor: 1.1,
     limiter: 'has',
+    ...(AIR ? { eos: 'air' as const } : {}),
   };
 };
 
@@ -198,14 +205,46 @@ for (const row of TABLE)
   }
 const passes = checks.every((c) => c.within);
 const fallbacks = runs.reduce((s, r) => s + r.fallbacks, 0);
+// Rule 1384 (c): in real air each number against the ideal gas's, from the
+// ideal gas's own output — the equation of state's effect, no verdict.
+const IDEAL_FILE = 'src/physics/validation/blast2dT4.json';
+const againstIdeal: {
+  mt: number;
+  source: string;
+  quantity: string;
+  air: number;
+  ideal: number;
+  ratio: number;
+}[] = [];
+if (AIR && existsSync(IDEAL_FILE)) {
+  const ideal = JSON.parse(readFileSync(IDEAL_FILE, 'utf8')) as {
+    checks: { mt: number; source: string; quantity: string; solver: number | null }[];
+  };
+  for (const c of checks) {
+    const twin = ideal.checks.find(
+      (x) => x.mt === c.mt && x.source === c.source && x.quantity === c.quantity
+    );
+    const a = c.solver as number | null;
+    const b = twin?.solver ?? null;
+    if (a !== null && b !== null && Number.isFinite(a) && Number.isFinite(b) && b !== 0)
+      againstIdeal.push({
+        mt: c.mt,
+        source: c.source,
+        quantity: c.quantity,
+        air: a,
+        ideal: b,
+        ratio: a / b,
+      });
+  }
+}
 writeFileSync(
-  'src/physics/validation/blast2dT4.json',
-  `${JSON.stringify({ rule: '1254 (c) T4, 1260', criterion: 0.15, passes, fallbacks, checks, sensitivity }, null, 1)}\n`
+  AIR ? 'src/physics/validation/blast2dT4Air.json' : IDEAL_FILE,
+  `${JSON.stringify({ rule: AIR ? '1254 (c) T4, 1260; 1384 (b)(3): real air, no verdict' : '1254 (c) T4, 1260', eos: AIR ? 'air' : 'ideal', criterion: 0.15, passes, fallbacks, checks, sensitivity, ...(AIR ? { againstIdeal } : {}) }, null, 1)}\n`
 );
 const f = (x: number | null, d = 3): string =>
   x === null || !Number.isFinite(x) ? '—' : x.toFixed(d);
 const lines = [
-  "# Blast solver — T4: Collins et al. (2017)'s Table 2 (rules 1254, 1260)",
+  `# Blast solver — T4: Collins et al. (2017)'s Table 2 (rules 1254, 1260)${AIR ? ' — in real air (rule 1384: no verdict, the reference is a perfect gas)' : ''}`,
   '',
   `${String(checks.filter((c) => c.within).length)} of ${String(checks.length)} numbers within 15 % (${String(checks.filter((c) => c.lowerBound).length)} solver readings are lower bounds «≥», ${String(checks.filter((c) => c.beyondDomain).length)} of them beyond the domain and to be run again, rule 1276) — **${passes ? 'PASSES' : 'FAILS'}**. Faces blended by the positivity limiter (rules 1277–1278; first-order fall-backs without it): ${String(fallbacks)}.`,
   '',
@@ -223,7 +262,19 @@ const lines = [
   ...sensitivity.map((s) => `| ${String(s.mt)} | ${s.quantity} | ${f(s.s)} | ${f(s.s45)} |`),
   '',
 ];
-writeFileSync('docs/BLAST2D_T4.md', lines.join('\n'));
+if (AIR && againstIdeal.length > 0)
+  lines.push(
+    "## Real air against the ideal gas (rule 1384 (c)): the equation of state's effect",
+    '',
+    '| Mt | Source | Quantity | Real air | Ideal gas | Ratio |',
+    '| --: | --- | --- | --: | --: | --: |',
+    ...againstIdeal.map(
+      (x) =>
+        `| ${String(x.mt)} | ${x.source} | ${x.quantity} | ${f(x.air)} | ${f(x.ideal)} | ${f(x.ratio, 3)} |`
+    ),
+    ''
+  );
+writeFileSync(`docs/BLAST2D_T4${AIR ? '_AIR' : ''}.md`, lines.join('\n'));
 console.log(
   JSON.stringify(
     { passes, within: checks.filter((c) => c.within).length, of: checks.length },
