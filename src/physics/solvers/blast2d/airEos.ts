@@ -574,29 +574,53 @@ function airTable(): Float64Array {
   if (airTableData !== null) return airTableData;
   const t = new Float64Array(4 * TABLE_NY * TABLE_NZ);
   const saved = { ...airBlendedCounts };
-  const h = 1e-6;
-  for (let m = 0; m < TABLE_NY; m++) {
-    const y = -7 + m * TABLE_STEP_Y;
-    checkBand(y);
-    // His Newton starts from the node below's temperature.
-    let guess = Math.log(1e4);
-    for (let n = 0; n < TABLE_NZ; n++) {
-      const z = AIR_COLD_Z + n * TABLE_STEP_Z;
-      const v = airGammaJoined(y, z, guess);
-      if (Number.isFinite(v.x)) guess = v.x;
-      const up = airGammaJoined(Math.min(3, y + h), z, guess);
-      const down = airGammaJoined(Math.max(-7, y - h), z, guess);
-      const o = 4 * (m * TABLE_NZ + n);
-      t[o] = v.f;
-      t[o + 1] = v.fY;
-      t[o + 2] = v.fZ;
-      t[o + 3] = (up.fZ - down.fZ) / (Math.min(3, y + h) - Math.max(-7, y - h));
-    }
-  }
+  for (let m = 0; m < TABLE_NY; m++) fillAirTableRow(t, m);
   airBlendedCounts.held = saved.held;
   airBlendedCounts.clamped = saved.clamped;
   airTableData = t;
   return t;
+}
+
+/** One row of the table (one Y, every Z): rows do not read one another. */
+function fillAirTableRow(t: Float64Array, m: number): void {
+  const h = 1e-6;
+  const y = -7 + m * TABLE_STEP_Y;
+  checkBand(y);
+  // His Newton starts from the node below's temperature.
+  let guess = Math.log(1e4);
+  for (let n = 0; n < TABLE_NZ; n++) {
+    const z = AIR_COLD_Z + n * TABLE_STEP_Z;
+    const v = airGammaJoined(y, z, guess);
+    if (Number.isFinite(v.x)) guess = v.x;
+    const up = airGammaJoined(Math.min(3, y + h), z, guess);
+    const down = airGammaJoined(Math.max(-7, y - h), z, guess);
+    const o = 4 * (m * TABLE_NZ + n);
+    t[o] = v.f;
+    t[o + 1] = v.fY;
+    t[o + 2] = v.fZ;
+    t[o + 3] = (up.fZ - down.fZ) / (Math.min(3, y + h) - Math.max(-7, y - h));
+  }
+}
+
+/**
+ * The same table, built a few rows at a time with the event loop yielded
+ * between them: the build takes some 50 s in one piece, longer than a test
+ * worker may stay silent. Row by row in the same order, so the nodes are the
+ * synchronous build's to the bit; a table already built is left alone.
+ */
+export async function airTableReady(rowsPerTurn = 8): Promise<void> {
+  if (airTableData !== null) return;
+  const t = new Float64Array(4 * TABLE_NY * TABLE_NZ);
+  for (let m = 0; m < TABLE_NY; m++) {
+    const saved = { ...airBlendedCounts };
+    fillAirTableRow(t, m);
+    airBlendedCounts.held = saved.held;
+    airBlendedCounts.clamped = saved.clamped;
+    if ((m + 1) % rowsPerTurn === 0) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    }
+  }
+  airTableData = t;
 }
 
 /** Rule 1361 (d): the table's nodes as the CPU holds them (for its check;

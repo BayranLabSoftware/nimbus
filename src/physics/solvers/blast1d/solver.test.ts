@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { airTabled } from '../blast2d/airEos.js';
+import { airTableReady } from '../blast2d/airEos.js';
 import { BlastSolver1D } from './solver.js';
 
 /** Rule 1351 (b): the one-dimensional solver's tests (rule 1333 (c)). */
@@ -7,10 +7,12 @@ import { BlastSolver1D } from './solver.js';
 const AIR = { rho0: 1.225, p0: 101_325 };
 
 describe('the one-dimensional blast solver', () => {
-  // The real-air table is built on first use: outside any one test's time.
-  beforeAll(() => {
-    airTabled(1e6, 1.2);
-  }, 300_000);
+  // The real-air table is built before the tests, outside any one test's
+  // time, and row by row: in one piece its 50 s (more on the CI's runner)
+  // keep the worker silent past the test runner's own time-out.
+  beforeAll(async () => {
+    await airTableReady();
+  }, 600_000);
 
   it('refuses real air over a hot background (rule 1352 (a))', () => {
     expect(
