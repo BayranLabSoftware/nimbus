@@ -124,7 +124,13 @@ import {
   ringOutlinePositions,
   spreadLabelBearings,
 } from './ringPresentation.js';
-import { POLAR_CAP_ENTITY_ID, POLAR_CAP_HEIGHT_M, POLAR_CAP_RADIUS_M } from './polarCaps.js';
+import {
+  POLAR_CAP_ENTITY_ID,
+  POLAR_CAP_HEIGHT_M,
+  POLAR_CAP_RADIUS_M,
+  poleOf,
+} from './polarCaps.js';
+import { arrivalDirection, streakLonStride } from './tsunamiStreaks.js';
 import {
   cityDisplayName,
   formatPopulation,
@@ -1982,28 +1988,21 @@ export function Globe(): JSX.Element {
       gMaxLon: number,
       lat: number,
       lon: number
-    ): { east: number; north: number } => {
-      const ti = ((gnLat - 1) * (gMaxLat - lat)) / (gMaxLat - gMinLat);
-      const tj = ((gnLon - 1) * (lon - gMinLon)) / (gMaxLon - gMinLon);
-      const i = Math.round(ti);
-      const j = Math.round(tj);
-      if (i <= 0 || i >= gnLat - 1 || j <= 0 || j >= gnLon - 1) return { east: 0, north: 0 };
-      const tC = arrivalTimes[i * gnLon + j] ?? Number.POSITIVE_INFINITY;
-      if (!Number.isFinite(tC)) return { east: 0, north: 0 };
-      const tN = arrivalTimes[(i - 1) * gnLon + j] ?? Number.POSITIVE_INFINITY;
-      const tS = arrivalTimes[(i + 1) * gnLon + j] ?? Number.POSITIVE_INFINITY;
-      const tE = arrivalTimes[i * gnLon + (j + 1)] ?? Number.POSITIVE_INFINITY;
-      const tW = arrivalTimes[i * gnLon + (j - 1)] ?? Number.POSITIVE_INFINITY;
-      let dNorth = 0;
-      if (Number.isFinite(tN) && Number.isFinite(tS)) dNorth = (tN - tS) / 2;
-      else if (Number.isFinite(tN)) dNorth = tN - tC;
-      else if (Number.isFinite(tS)) dNorth = tC - tS;
-      let dEast = 0;
-      if (Number.isFinite(tE) && Number.isFinite(tW)) dEast = (tE - tW) / 2;
-      else if (Number.isFinite(tE)) dEast = tE - tC;
-      else if (Number.isFinite(tW)) dEast = tC - tW;
-      return { north: dNorth, east: dEast };
-    };
+    ): { east: number; north: number } =>
+      // B-130: il gradiente al suolo, non per cella (`tsunamiStreaks.ts`).
+      arrivalDirection(
+        {
+          arrivalTimes,
+          nLat: gnLat,
+          nLon: gnLon,
+          minLat: gMinLat,
+          maxLat: gMaxLat,
+          minLon: gMinLon,
+          maxLon: gMaxLon,
+        },
+        lat,
+        lon
+      );
 
     // Bullseye marker: a tight gold core dot wrapped in a faint
     // gold halo. Two entities so the halo can render with a
@@ -3345,7 +3344,14 @@ export function Globe(): JSX.Element {
             // ── Pass 2: emit arrows at the adaptive step. ──────────
             let totalArrows = 0;
             for (let lat = latLo; lat <= latHi; lat += stepDeg) {
-              for (let lon = lonLo; lon <= lonHi; lon += stepDeg) {
+              // B-130: niente scie sulle calotte (lì il globo non ha
+              // superficie e la griglia finisce), e passo in longitudine
+              // allargato di 1/cos(lat): la stessa distanza sul terreno
+              // a ogni latitudine, perché la densità delle scie si legge
+              // come altezza dell'onda.
+              if (poleOf(lat) !== null) continue;
+              const lonStep = stepDeg * streakLonStride(lat);
+              for (let lon = lonLo; lon <= lonHi; lon += lonStep) {
                 // Look up amplitude at this geographic point. Map
                 // (lat, lon) to (i, j) in the global grid via the same
                 // row-major-north-to-south convention as the FMM.
