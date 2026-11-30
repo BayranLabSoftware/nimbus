@@ -13,6 +13,8 @@ import {
   airTemperature,
   grabau,
   rp1181,
+  airTabled,
+  airTableRowsBuilt,
 } from './airEos.js';
 
 /** Rules 1308 and 1312: the equation of state of real air (NASA RP-1181). */
@@ -145,4 +147,30 @@ describe('the blended equation of state', () => {
     expect(airGammaBlended(4, 1.5).fY).toBe(0);
     expect(airBlendedCounts.clamped).toBe(2);
   });
+});
+
+/** Rule 1383: the table's rows are built as they are first read. */
+describe('the table built row by row', () => {
+  it('builds the two rows a state stands between, and no other', () => {
+    const before = airTableRowsBuilt();
+    // A hot state at a density no other test of this file reads.
+    const rho = AIR_RHO0 * 10 ** -5.555;
+    const first = airTabled(3e7, rho);
+    const after = airTableRowsBuilt();
+    expect(after.of).toBe(1_001);
+    expect(after.built - before.built).toBe(2);
+    // Read again, and at another energy on the same rows: nothing more built,
+    // and the same state to the bit.
+    const again = airTabled(3e7, rho);
+    airTabled(8e6, rho);
+    expect(airTableRowsBuilt().built).toBe(after.built);
+    expect([again.gamma, again.p, again.c2, again.dpde]).toEqual([
+      first.gamma,
+      first.p,
+      first.c2,
+      first.dpde,
+    ]);
+    expect(first.gamma).toBeGreaterThan(1);
+    expect(first.c2).toBeGreaterThan(0);
+  }, 120_000);
 });

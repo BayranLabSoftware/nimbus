@@ -568,18 +568,37 @@ export const AIR_TABLE_GEOMETRY = {
   eCold: AIR_COLD_E,
 } as const;
 let airTableData: Float64Array | null = null;
+/** 1 where a row of the table has been built (rule 1383). */
+let airTableRows: Uint8Array | null = null;
 
-/** The table: 4 numbers per node (f, f_Y, f_Z, f_YZ), node (m, n) at
- *  4(m·TABLE_NZ + n), Y = −7 + m·step, Z = AIR_COLD_Z + n·step. */
-function airTable(): Float64Array {
-  if (airTableData !== null) return airTableData;
-  const t = new Float64Array(4 * TABLE_NY * TABLE_NZ);
+/** The table's store, its rows built on first use (rule 1383): a row is one
+ *  Y and every Z, and reads no other row, so the nodes are the same whichever
+ *  rows are asked first — 50 ms a row, 50 s the whole table. */
+function airTableStore(): { t: Float64Array; rows: Uint8Array } {
+  if (airTableData === null || airTableRows === null) {
+    airTableData = new Float64Array(4 * TABLE_NY * TABLE_NZ);
+    airTableRows = new Uint8Array(TABLE_NY);
+  }
+  return { t: airTableData, rows: airTableRows };
+}
+
+/** Row m of the table, built if it is not yet. */
+function airTableRow(store: { t: Float64Array; rows: Uint8Array }, m: number): void {
+  if (store.rows[m] === 1) return;
   const saved = { ...airBlendedCounts };
-  for (let m = 0; m < TABLE_NY; m++) fillAirTableRow(t, m);
+  fillAirTableRow(store.t, m);
   airBlendedCounts.held = saved.held;
   airBlendedCounts.clamped = saved.clamped;
-  airTableData = t;
-  return t;
+  store.rows[m] = 1;
+}
+
+/** The table: 4 numbers per node (f, f_Y, f_Z, f_YZ), node (m, n) at
+ *  4(m·TABLE_NZ + n), Y = −7 + m·step, Z = AIR_COLD_Z + n·step — every row
+ *  of it built. */
+function airTable(): Float64Array {
+  const store = airTableStore();
+  for (let m = 0; m < TABLE_NY; m++) airTableRow(store, m);
+  return store.t;
 }
 
 /** One row of the table (one Y, every Z): rows do not read one another. */
@@ -603,25 +622,11 @@ function fillAirTableRow(t: Float64Array, m: number): void {
   }
 }
 
-/**
- * The same table, built a few rows at a time with the event loop yielded
- * between them: the build takes some 50 s in one piece, longer than a test
- * worker may stay silent. Row by row in the same order, so the nodes are the
- * synchronous build's to the bit; a table already built is left alone.
- */
-export async function airTableReady(rowsPerTurn = 8): Promise<void> {
-  if (airTableData !== null) return;
-  const t = new Float64Array(4 * TABLE_NY * TABLE_NZ);
-  for (let m = 0; m < TABLE_NY; m++) {
-    const saved = { ...airBlendedCounts };
-    fillAirTableRow(t, m);
-    airBlendedCounts.held = saved.held;
-    airBlendedCounts.clamped = saved.clamped;
-    if ((m + 1) % rowsPerTurn === 0) {
-      await new Promise<void>((resolve) => setTimeout(resolve, 0));
-    }
-  }
-  airTableData = t;
+/** How many of the table's rows are built, of how many (rule 1383). */
+export function airTableRowsBuilt(): { built: number; of: number } {
+  let built = 0;
+  if (airTableRows !== null) for (const r of airTableRows) built += r;
+  return { built, of: TABLE_NY };
 }
 
 /** Rule 1361 (d): the table's nodes as the CPU holds them (for its check;
@@ -676,7 +681,8 @@ function hermiteBasis(u: number): [number, number, number, number, number, numbe
  *  and Z to the table's top (counted as the blended function counts). */
 export function airGammaTable(y: number, z: number): Blended {
   if (z <= AIR_COLD_Z) return { f: 1.4, fY: 0, fZ: 0 };
-  const t = airTable();
+  const store = airTableStore();
+  const t = store.t;
   const yc = Math.min(3, Math.max(-7, y));
   if (yc !== y) airBlendedCounts.clamped++;
   const zc = Math.min(TABLE_Z_TOP, z);
@@ -684,6 +690,9 @@ export function airGammaTable(y: number, z: number): Blended {
   const w = (zc - AIR_COLD_Z) / TABLE_STEP_Z;
   const m = Math.min(TABLE_NY - 2, Math.floor(x));
   const n = Math.min(TABLE_NZ - 2, Math.floor(w));
+  // The two rows this cell stands between, built on first use (rule 1383).
+  airTableRow(store, m);
+  airTableRow(store, m + 1);
   const [a0, a1, a2, a3, da0, da1, da2, da3] = hermiteBasis(x - m);
   const [b0, b1, b2, b3, db0, db1, db2, db3] = hermiteBasis(w - n);
   const HY = TABLE_STEP_Y;

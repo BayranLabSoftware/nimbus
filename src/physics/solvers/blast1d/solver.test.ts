@@ -1,18 +1,24 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { airTableReady } from '../blast2d/airEos.js';
+import { airEffectiveEdge, airTableRowsBuilt } from '../blast2d/airEos.js';
 import { BlastSolver1D } from './solver.js';
 
 /** Rule 1351 (b): the one-dimensional solver's tests (rule 1333 (c)). */
 
 const AIR = { rho0: 1.225, p0: 101_325 };
 
+// Rule 1383: the real-air table's rows are built as a run first reads them —
+// the 50 s of the whole table, minutes on the CI's runner, are not a test's
+// to pay. A test in hot real air has its own time for the rows it reads.
+const HOT_AIR_MS = 900_000;
+/** The event loop's turn: a worker silent for a minute ends the run red. */
+const breathe = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
+
 describe('the one-dimensional blast solver', () => {
-  // The real-air table is built before the tests, outside any one test's
-  // time, and row by row: in one piece its 50 s (more on the CI's runner)
-  // keep the worker silent past the test runner's own time-out.
-  beforeAll(async () => {
-    await airTableReady();
-  }, 600_000);
+  // The equation of state's own preparation (Z_h's envelope, 3 s here) is
+  // made on first use: outside any one test's time, as in `airEos.test.ts`.
+  beforeAll(() => {
+    airEffectiveEdge(0);
+  }, 300_000);
 
   it('refuses real air over a hot background (rule 1352 (a))', () => {
     expect(
@@ -59,14 +65,26 @@ describe('the one-dimensional blast solver', () => {
     expect(Array.from(b.en)).toEqual(Array.from(a.en));
   });
 
-  it('runs a real-air hot sphere with no fall-back and positive pressures', () => {
-    const s = new BlastSolver1D({ n: 300, dr: 1 }, AIR, { eos: 'air' });
-    s.depositHotSphere(4.184e9, 4);
-    for (let k = 0; k < 300; k++) s.step();
-    expect(s.fallbacks).toBe(0);
-    for (let i = 0; i < s.n; i++) expect(s.pressure(i)).toBeGreaterThan(0);
-    expect(s.beyondEdgeEnergy()).toBe(0);
-  });
+  it(
+    'runs a real-air hot sphere with no fall-back and positive pressures',
+    async () => {
+      const s = new BlastSolver1D({ n: 300, dr: 1 }, AIR, { eos: 'air' });
+      s.depositHotSphere(4.184e9, 4);
+      for (let k = 0; k < 300; k++) {
+        s.step();
+        // A step in fresh densities builds up to a dozen rows of the table.
+        await breathe();
+      }
+      expect(s.fallbacks).toBe(0);
+      for (let i = 0; i < s.n; i++) expect(s.pressure(i)).toBeGreaterThan(0);
+      expect(s.beyondEdgeEnergy()).toBe(0);
+      // It read the table, and not the whole of it.
+      const rows = airTableRowsBuilt();
+      expect(rows.built).toBeGreaterThan(0);
+      expect(rows.built).toBeLessThan(rows.of);
+    },
+    HOT_AIR_MS
+  );
 
   it('reads a probe: the foot before the peak, a positive impulse, the phase closed', () => {
     const s = new BlastSolver1D({ n: 400, dr: 1 }, AIR, { probes: [150] });

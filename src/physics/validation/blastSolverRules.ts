@@ -4314,3 +4314,37 @@ export const RULE_1381_WRITTEN = '2026-09-28' as const;
  *     every test green.
  */
 export const RULE_1382_WRITTEN = '2026-11-30' as const;
+
+/**
+ * RULE 1383. THE BLOCK's FIRST RUN ON THE CI: TWO OF ITS OWN TESTS TOO SLOW
+ * FOR THE RUNNER; THE TABLE's ROWS BUILT ON FIRST USE (30 November 2026,
+ * 09:26; the run of commit 3e8237b6).
+ *
+ * (a) WHAT THE RUN SAID: the impacts' seal passed on macOS arm64; of 3 310
+ *     unit tests two failed, both the block's own and neither on a number —
+ *     the one-dimensional solver's `beforeAll`, which built the whole
+ *     real-air table, passed 600 s (the runner measures coverage: some 50 s
+ *     here), and «is the blended fit to the bit below the band» passed the
+ *     default 5 s. The tests of rules 1359–1382 had never run there: the
+ *     block was pushed whole. The E2E jobs fell before any test, at the
+ *     browsers' installation — `ubuntu-latest` is Ubuntu 26.04 now and the
+ *     locked Playwright 1.59.1 does not install on it; they are held on
+ *     ubuntu-24.04 (commit f5154f3c).
+ * (b) THE TABLE's ROWS ARE BUILT WHEN FIRST READ (`airTableRow`): a row is
+ *     one Y and every Z and reads no other row (rule 1382 (k)), so a state
+ *     builds the two rows it stands between and a run pays for the densities
+ *     it visits — 50 ms a row here — while `airTableNodes` and
+ *     `airTableForGpu` still build all 1 001. Proof that no node moves: 400
+ *     states asked in a scrambled order (539 rows), then the whole table —
+ *     its SHA-256 the synchronous build's of rule 1382 (k) (91102875…), and
+ *     the 400 states read again identical to the bit. No run's number can
+ *     change; the stored verdicts are not regenerated.
+ * (c) `airTableReady` (rule 1382 (k)) is WITHDRAWN: with (b) no test builds
+ *     the whole table. The solver's test in hot real air checks that it read
+ *     the table and not all of it; `airEos.test.ts` that a state builds its
+ *     two rows and no other.
+ * (d) LESSON, for the next block: a block's tests are run once under
+ *     coverage before its push (`pnpm test -- --coverage`), as the runner
+ *     runs them.
+ */
+export const RULE_1383_WRITTEN = '2026-11-30' as const;

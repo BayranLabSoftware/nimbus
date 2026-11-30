@@ -48,7 +48,9 @@ describe("Gilmore's air", () => {
       const above = band.zu + 0.001;
       expect(airGammaJoined(y, above).f).toBe(gilmoreGamma(y, above).f);
     }
-  });
+    // The band and Z_h's envelope are built on first use: seconds under the
+    // CI's coverage, where the default 5 s were passed (rule 1383).
+  }, 120_000);
 
   it('is C¹ across the band, the top row and the end columns', () => {
     const h = 1e-7;
