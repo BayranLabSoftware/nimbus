@@ -1,0 +1,1738 @@
+{
+  "rule": "1254 (c) T2, T5; 1384 (b)(3): real air",
+  "eos": "air",
+  "grids": [20, 10, 5],
+  "overall": {
+    "judged": 60,
+    "left": 44,
+    "beyond": 0,
+    "bounds": 0,
+    "worst": 0.6080521906388654,
+    "median": 0.08953642973587878,
+    "passes": false
+  },
+  "fallbacks": 0,
+  "seconds": 4726.727200000003,
+  "thresholds": [
+    {
+      "psi": 1,
+      "verdict": {
+        "judged": 25,
+        "left": 1,
+        "beyond": 0,
+        "bounds": 0,
+        "worst": 0.46027941535191164,
+        "median": 0.13463743981691412,
+        "passes": false
+      },
+      "rows": [
+        {
+          "psi": 1,
+          "h": 0,
+          "reference": 1.1733,
+          "solver": 1.453889037082853,
+          "ratio": 1.2391451777745275,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.4035763789171118, 1.4347303417466042, 1.453889037082853],
+            "order": 0.7014163676794014,
+            "extrapolated": 1.4844890722378798,
+            "error": 0.03060003515502685,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.0159,
+          "reference": 1.2082,
+          "solver": 1.3350763711842084,
+          "ratio": 1.105012722383884,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.4209861320157102, 1.3713830898955846, 1.3350763711842084],
+            "order": 0.45019205308365073,
+            "extrapolated": 1.2359378512291677,
+            "error": 0.09913851995504075,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.0476,
+          "reference": 1.2967,
+          "solver": 1.445675498300409,
+          "ratio": 1.1148881763711027,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.4651065136520423, 1.4703937455119593, 1.445675498300409],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.02471824721155036,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.0794,
+          "reference": 1.3892,
+          "solver": 1.5762383313936572,
+          "ratio": 1.1346374398169141,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.5947743413790227, 1.5854672095690368, 1.5762383313936572],
+            "order": 0.012181348778283002,
+            "extrapolated": 0.48782636427748716,
+            "error": 1.08841196711617,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.1587,
+          "reference": 1.607,
+          "solver": 1.7245918613483648,
+          "ratio": 1.0731747737077566,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.680004210411109, 1.713623801273277, 1.7245918613483648],
+            "order": 1.6159937893327043,
+            "extrapolated": 1.7299026874881749,
+            "error": 0.005310826139810043,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.1873,
+          "reference": 1.6816,
+          "solver": 1.7817178030704077,
+          "ratio": 1.0595372282768838,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.7244183128482236, 1.7780347804769765, 1.7817178030704077],
+            "order": 3.86371402195484,
+            "extrapolated": 1.781989457778272,
+            "error": 0.00027165470786427726,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.2064,
+          "reference": 1.7293,
+          "solver": 1.820817448855097,
+          "ratio": 1.0529216728474509,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.7479880724230343, 1.8203160091309825, 1.820817448855097],
+            "order": 7.172332895229755,
+            "extrapolated": 1.8208209495380967,
+            "error": 0.000003500682999701965,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.2381,
+          "reference": 1.8069,
+          "solver": 1.8924428089107326,
+          "ratio": 1.0473423038965812,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.7860233762559468, 1.885783612866923, 1.8924428089107326],
+            "order": 3.9050449687487543,
+            "extrapolated": 1.892919118215975,
+            "error": 0.0004763093052424505,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.2926,
+          "reference": 1.9401,
+          "solver": 2.0221670094976707,
+          "ratio": 1.0423004017822126,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.83650958656753, 1.9800018155642023, 2.0221670094976707],
+            "order": 1.7668481129796805,
+            "extrapolated": 2.0397132011763084,
+            "error": 0.01754619167863769,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.3175,
+          "reference": 1.9899,
+          "solver": 2.076499345190892,
+          "ratio": 1.0435194457967194,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.8528220528810178, 2.012230215300046, 2.076499345190892],
+            "order": 1.3105276580741172,
+            "extrapolated": 2.119914975423445,
+            "error": 0.04341563023255324,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.3651,
+          "reference": 2.0535,
+          "solver": 2.159659838121409,
+          "ratio": 1.0516970236773358,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.8737933501031019, 2.0551847641980916, 2.159659838121409],
+            "order": 0.7959473900945199,
+            "extrapolated": 2.3015678000306865,
+            "error": 0.14190796190927735,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.4286,
+          "reference": 2.1032,
+          "solver": 2.207447531002182,
+          "ratio": 1.0495661520550503,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.8846978582555378, 2.076451161744573, 2.207447531002182],
+            "order": 0.5497246063517656,
+            "extrapolated": 2.489885230924835,
+            "error": 0.282437699922653,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.4762,
+          "reference": 2.141,
+          "solver": 2.185806456665607,
+          "ratio": 1.020927817218873,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.8824286979484055, 2.0678765271966526, 2.185806456665607],
+            "order": 0.6530834737787726,
+            "extrapolated": 2.391788400861358,
+            "error": 0.2059819441957509,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.5238,
+          "reference": 2.1122,
+          "solver": 2.123786649194617,
+          "ratio": 1.005485583370238,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.8711920554806842, 2.044946615215829, 2.123786649194617],
+            "order": 1.1400505348281325,
+            "extrapolated": 2.1892745279807597,
+            "error": 0.0654878787861426,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.5873,
+          "reference": 1.7551,
+          "solver": 2.0250622210285263,
+          "ratio": 1.1538158629300475,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.8567825533575204, 1.997347777705286, 2.0250622210285263],
+            "order": 2.3425297828679223,
+            "extrapolated": 2.0318684687278683,
+            "error": 0.006806247699342016,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.635,
+          "reference": 1.5881,
+          "solver": 1.959860571570166,
+          "ratio": 1.2340914121089137,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.8440801238332005, 1.9621921360703813, 1.959860571570166],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.11811201223718082,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.6826,
+          "reference": 1.5274,
+          "solver": 1.903411020687477,
+          "ratio": 1.246177177352021,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.8229969641849233, 1.9257331414716425, 1.903411020687477],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.10273617728671924,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.7461,
+          "reference": 1.4637,
+          "solver": 1.8391119504596134,
+          "ratio": 1.2564814855910456,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.7983862427567574, 1.8740213586065042, 1.8391119504596134],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.0756351158497468,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.7937,
+          "reference": 1.421,
+          "solver": 1.7949911789030195,
+          "ratio": 1.2631887254771426,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.7827355795783701, 1.8380978900491798, 1.7949911789030195],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.05536231047080964,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.8413,
+          "reference": 1.3762,
+          "solver": 1.754033090439029,
+          "ratio": 1.2745480965259621,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.7607616613835542, 1.8026310263464185, 1.754033090439029],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.04859793590738937,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.9048,
+          "reference": 1.3146,
+          "solver": 1.7010188794879664,
+          "ratio": 1.293944073853618,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.736287281612415, 1.7532567317699714, 1.7010188794879664],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.05223785228200506,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 0.9524,
+          "reference": 1.2688,
+          "solver": 1.6625607588967146,
+          "ratio": 1.3103410773145607,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.7187834616061728, 1.7184229794180466, 1.6625607588967146],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.05622270270945817,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 1.032,
+          "reference": 1.1873,
+          "solver": 1.6016024918572873,
+          "ratio": 1.348945078629906,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.6836382807806032, 1.6530126636756624, 1.6016024918572873],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.08203578892331587,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 1.111,
+          "reference": 1.1037,
+          "solver": 1.5400278606593134,
+          "ratio": 1.3953319386240044,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.6474239176295171, 1.586352792503193, 1.5400278606593134],
+            "order": 0.3987015708320621,
+            "extrapolated": 1.3944988234877376,
+            "error": 0.14552903717157584,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 1.191,
+          "reference": 1.0132,
+          "solver": 1.4795551036345571,
+          "ratio": 1.4602794153519116,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.6016280061063752, 1.5144029839971802, 1.4795551036345571],
+            "order": 1.3236711518907567,
+            "extrapolated": 1.4563698986907005,
+            "error": 0.023185204943856563,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 1,
+          "h": 1.27,
+          "reference": 0.9038,
+          "solver": 1.4081356433207706,
+          "ratio": 1.5580168658118727,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [1.5473043302357588, 1.4400367650516677, 1.4081356433207706],
+            "order": 1.7495348508927886,
+            "extrapolated": 1.3946325307807508,
+            "error": 0.01350311254001979,
+            "lowerBound": false
+          }
+        }
+      ]
+    },
+    {
+      "psi": 2,
+      "verdict": {
+        "judged": 18,
+        "left": 8,
+        "beyond": 0,
+        "bounds": 0,
+        "worst": 0.6080521906388654,
+        "median": 0.04365750584042721,
+        "passes": false
+      },
+      "rows": [
+        {
+          "psi": 2,
+          "h": 0,
+          "reference": 0,
+          "solver": 0.8832065554099316,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0.8176541785972524, 0.8666583672150052, 0.8832065554099316],
+            "order": 1.5662317985218008,
+            "extrapolated": 0.8916439022477173,
+            "error": 0.008437346837785631,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.0159,
+          "reference": 0.8084,
+          "solver": 0.825968210562634,
+          "ratio": 1.021732076401081,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0.8285628281237698, 0.8254099356505611, 0.825968210562634],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.0031528924732087127,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.0476,
+          "reference": 0.871,
+          "solver": 0.8782433802756583,
+          "ratio": 1.008316165643695,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.858135191465655, 0.9057852005647523, 0.8782433802756583],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.047650009099097335,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.0794,
+          "reference": 0.9347,
+          "solver": 0.9568562326160063,
+          "ratio": 1.0237041110687988,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.9456732664735018, 0.9605089964556291, 0.9568562326160063],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.014835729982127344,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.1587,
+          "reference": 1.059,
+          "solver": 1.0148370106590352,
+          "ratio": 0.9582974604901183,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.9961844217352286, 1.040107126445487, 1.0148370106590352],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.0439227047102585,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.1873,
+          "reference": 1.1097,
+          "solver": 1.060422552231652,
+          "ratio": 0.955593901263091,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.0208177168629335, 1.0799734535037102, 1.060422552231652],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.05915573664077667,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.2064,
+          "reference": 1.1425,
+          "solver": 1.0934765669615425,
+          "ratio": 0.9570910870560546,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.032494158642003, 1.104702107724205, 1.0934765669615425],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.07220794908220207,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.2381,
+          "reference": 1.1853,
+          "solver": 1.1485740121339472,
+          "ratio": 0.9690154493663605,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.049716085357043, 1.1386925244970414, 1.1485740121339472],
+            "order": 3.1706232047047544,
+            "extrapolated": 1.1498085257920598,
+            "error": 0.0012345136581126681,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.2926,
+          "reference": 1.244,
+          "solver": 1.2221819798519238,
+          "ratio": 0.9824613985947941,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.0663627298182727, 1.1773981882429343, 1.2221819798519238],
+            "order": 1.3099718811795866,
+            "extrapolated": 1.252454244494826,
+            "error": 0.030272264642902114,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.3175,
+          "reference": 1.2638,
+          "solver": 1.241410469552458,
+          "ratio": 0.9822839607156654,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.0681948173903668, 1.1826814245410529, 1.241410469552458],
+            "order": 0.9630327555481186,
+            "extrapolated": 1.3032693564122506,
+            "error": 0.06185888685979268,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.3651,
+          "reference": 1.2619,
+          "solver": 1.2440222852143483,
+          "ratio": 0.9858327008592981,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.0626167342501596, 1.176825156323645, 1.2440222852143483],
+            "order": 0.76519754542296,
+            "extrapolated": 1.3400726983267364,
+            "error": 0.09605041311238804,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.4286,
+          "reference": 1.1594,
+          "solver": 1.1883508861749208,
+          "ratio": 1.0249705763109547,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.0470002968261516, 1.1407836803037383, 1.1883508861749208],
+            "order": 0.9793650460064884,
+            "extrapolated": 1.2373086146495906,
+            "error": 0.04895772847466984,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.4762,
+          "reference": 0.9078,
+          "solver": 1.1329327027068619,
+          "ratio": 1.247998130322606,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.0333357488955441, 1.104401252127804, 1.1329327027068619],
+            "order": 1.3165963162403704,
+            "extrapolated": 1.1520713368450775,
+            "error": 0.019138634138215593,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.5238,
+          "reference": 0.867,
+          "solver": 1.0828758452395246,
+          "ratio": 1.2489917476811125,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [1.0120645948815972, 1.0666062498753308, 1.0828758452395246],
+            "order": 1.7451801069148214,
+            "extrapolated": 1.0897921109403204,
+            "error": 0.006916265700795732,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.5873,
+          "reference": 0.7994,
+          "solver": 1.0241511402343277,
+          "ratio": 1.2811497876336349,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.9876218871531167, 1.0090798286739953, 1.0241511402343277],
+            "order": 0.509706712766582,
+            "extrapolated": 1.0597167567725982,
+            "error": 0.035565616538270506,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.635,
+          "reference": 0.745,
+          "solver": 0.9827694554192804,
+          "ratio": 1.3191536314352756,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.9673817306253524, 0.9672191490166415, 0.9827694554192804],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.01555030640263888,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.6826,
+          "reference": 0.696,
+          "solver": 0.941698382669607,
+          "ratio": 1.3530149176287458,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.9409139748551616, 0.9220393167213116, 0.941698382669607],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.019659065948295473,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.7461,
+          "reference": 0.6264,
+          "solver": 0.8817210818870894,
+          "ratio": 1.4076007054391595,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.9067366070754435, 0.8533100987785635, 0.8817210818870894],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.053426508296880004,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.7937,
+          "reference": 0.5617,
+          "solver": 0.831712857868814,
+          "ratio": 1.480706529942699,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.8762347704316076, 0.7976742871179423, 0.831712857868814],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.07856048331366527,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.8413,
+          "reference": 0.4821,
+          "solver": 0.775241961106997,
+          "ratio": 1.6080521906388654,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.8260832123690265, 0.7319468264392829, 0.775241961106997],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.0941363859297436,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.9048,
+          "reference": 0.3568,
+          "solver": 0.6799103238817409,
+          "ratio": 1.905578262000395,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0.6949203998495755, 0.6373430288658652, 0.6799103238817409],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.057577370983710296,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 0.9524,
+          "reference": 0.1908,
+          "solver": 0.5971171343603745,
+          "ratio": 3.1295447293520677,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0.5332623689173899, 0.5524620316219578, 0.5971171343603745],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.06385476544298463,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 1.032,
+          "reference": 0,
+          "solver": 0.415652071103762,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0.38759505159675167, 0.415652071103762],
+            "order": 3.7881164871362447,
+            "extrapolated": 0.4178415372335101,
+            "error": 0.0021894661297480744,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 1.111,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0.0703701475629757, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.0703701475629757,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 1.191,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 2,
+          "h": 1.27,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        }
+      ]
+    },
+    {
+      "psi": 4,
+      "verdict": {
+        "judged": 11,
+        "left": 15,
+        "beyond": 0,
+        "bounds": 0,
+        "worst": 0.3235104398332791,
+        "median": 0.054459468656928856,
+        "passes": false
+      },
+      "rows": [
+        {
+          "psi": 4,
+          "h": 0,
+          "reference": 0,
+          "solver": 0.5327710151839254,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0.4842939055891847, 0.5380897264340152, 0.5327710151839254],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.05379582084483048,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.0159,
+          "reference": 0.518,
+          "solver": 0.5296900432566144,
+          "ratio": 1.0225676510745452,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0.49207128149461926, 0.5227523174694648, 0.5296900432566144],
+            "order": 2.14481247315569,
+            "extrapolated": 0.5317172264386217,
+            "error": 0.0020271831820073416,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.0476,
+          "reference": 0.5538,
+          "solver": 0.5529221856699598,
+          "ratio": 0.9984149253700971,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.5164585759695521, 0.5767021735495902, 0.5529221856699598],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.060243597580038055,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.0794,
+          "reference": 0.5876,
+          "solver": 0.5954254798142437,
+          "ratio": 1.013317698798917,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.5757324495521651, 0.6028949016379236, 0.5954254798142437],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.027162452085758515,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.1587,
+          "reference": 0.683,
+          "solver": 0.6458041829073177,
+          "ratio": 0.9455405313430711,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.6004402130526857, 0.6471267923309788, 0.6458041829073177],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.04668657927829312,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.1873,
+          "reference": 0.7069,
+          "solver": 0.6803308467685406,
+          "ratio": 0.962414551943048,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.6098367958257909, 0.6671878482775839, 0.6803308467685406],
+            "order": 2.125525506598519,
+            "extrapolated": 0.6842382435855622,
+            "error": 0.003907396817021569,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.2064,
+          "reference": 0.7268,
+          "solver": 0.701068088409162,
+          "ratio": 0.9645956087082581,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.612785213367644, 0.6773251110641576, 0.701068088409162],
+            "order": 1.4426904321796667,
+            "extrapolated": 0.7148860180065009,
+            "error": 0.013817929597338852,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.2381,
+          "reference": 0.7527,
+          "solver": 0.7271821476290011,
+          "ratio": 0.9660982431632803,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.6157508657067982, 0.6861399855000128, 0.7271821476290011],
+            "order": 0.7782457103307822,
+            "extrapolated": 0.7845802292800853,
+            "error": 0.057398081651084176,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.2926,
+          "reference": 0.7815,
+          "solver": 0.730986944514316,
+          "ratio": 0.9353639725071222,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.6079897107989934, 0.67760513816705, 0.730986944514316],
+            "order": 0.38305893034851524,
+            "extrapolated": 0.9065249372546578,
+            "error": 0.17553799274034176,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.3175,
+          "reference": 0.7944,
+          "solver": 0.7113992024368953,
+          "ratio": 0.8955176264311371,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.6016767132557178, 0.662223099476528, 0.7113992024368953],
+            "order": 0.30008344284508726,
+            "extrapolated": 0.924084238242628,
+            "error": 0.21268503580573273,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.3651,
+          "reference": 0.7666,
+          "solver": 0.6573069992651893,
+          "ratio": 0.8574315148254492,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.5831567962394313, 0.6269834513230979, 0.6573069992651893],
+            "order": 0.5313700115625867,
+            "extrapolated": 0.7254037380494941,
+            "error": 0.06809673878430478,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.4286,
+          "reference": 0.4782,
+          "solver": 0.5837908643771167,
+          "ratio": 1.2208090012068522,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0.5561794456324786, 0.5679619397037126, 0.5837908643771167],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.027611418744638128,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.4762,
+          "reference": 0.4145,
+          "solver": 0.5274581192284574,
+          "ratio": 1.2725165723243848,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.5224326212356889, 0.5199290370234657, 0.5274581192284574],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.0075290822049917105,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.5238,
+          "reference": 0.3519,
+          "solver": 0.4657433237773309,
+          "ratio": 1.323510439833279,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.4441075618809641, 0.45104927027873476, 0.4657433237773309],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.02163576189636679,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.5873,
+          "reference": 0.2494,
+          "solver": 0.36232553564236814,
+          "ratio": 1.4527888357753334,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0, 0.33676326575196885, 0.36232553564236814],
+            "order": 3.71964692114112,
+            "extrapolated": 0.3644252385695409,
+            "error": 0.002099702927172764,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.635,
+          "reference": 0.06740000000000002,
+          "solver": 0.25456001737044553,
+          "ratio": 3.776854857128271,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0, 0.215609110857858, 0.25456001737044553],
+            "order": 2.468689332497061,
+            "extrapolated": 0.2631482011107664,
+            "error": 0.008588183740320887,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.6826,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.7461,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.7937,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.8413,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.9048,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 0.9524,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 1.032,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 1.111,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 1.191,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 4,
+          "h": 1.27,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        }
+      ]
+    },
+    {
+      "psi": 10,
+      "verdict": {
+        "judged": 6,
+        "left": 20,
+        "beyond": 0,
+        "bounds": 0,
+        "worst": 0.20519280706795773,
+        "median": 0.09187895972040588,
+        "passes": false
+      },
+      "rows": [
+        {
+          "psi": 10,
+          "h": 0,
+          "reference": 0,
+          "solver": 0.2924488898254873,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0.2554428639201157, 0.29435798197870816, 0.2924488898254873],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.038915118058592435,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.0159,
+          "reference": 0.327,
+          "solver": 0.31465061914796155,
+          "ratio": 0.9622343093209833,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0.2599208880948855, 0.30999985344694264, 0.31465061914796155],
+            "order": 3.4286645901475046,
+            "extrapolated": 0.3151267467905255,
+            "error": 0.00047612764256393936,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.0476,
+          "reference": 0.3419,
+          "solver": 0.3266459571732358,
+          "ratio": 0.9553844901235327,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.28609623938960665, 0.33428782129641865, 0.3266459571732358],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.048191581906812,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.0794,
+          "reference": 0.3578,
+          "solver": 0.3396959412473663,
+          "ratio": 0.9494017362978376,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.3127262772810307, 0.3425580915619958, 0.3396959412473663],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.029831814280965097,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.1587,
+          "reference": 0.4016,
+          "solver": 0.3716444608613975,
+          "ratio": 0.9254095140971054,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.3120554820491703, 0.3534799654016651, 0.3716444608613975],
+            "order": 1.1893624104644125,
+            "extrapolated": 0.38582971739841004,
+            "error": 0.014185256537012525,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.1873,
+          "reference": 0.4225,
+          "solver": 0.37637675933023,
+          "ratio": 0.8908325664620829,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.3058462261830478, 0.352153480143131, 0.37637675933023],
+            "order": 0.9348440263946163,
+            "extrapolated": 0.4029465802346601,
+            "error": 0.026569820904430108,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.2064,
+          "reference": 0.4294,
+          "solver": 0.3700376741818182,
+          "ratio": 0.8617551797434052,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.30065438212312046, 0.3454218617980972, 0.3700376741818182],
+            "order": 0.8628657465831361,
+            "extrapolated": 0.4001065618104604,
+            "error": 0.030068887628642182,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.2381,
+          "reference": 0.4284,
+          "solver": 0.3404954014520869,
+          "ratio": 0.7948071929320423,
+          "lowerBound": false,
+          "left": "judged",
+          "convergence": {
+            "reaches": [0.2860343473791315, 0.32831191906627144, 0.3404954014520869],
+            "order": 1.794965959012996,
+            "extrapolated": 0.3454278398973647,
+            "error": 0.004932438445277798,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.2926,
+          "reference": 0.2544,
+          "solver": 0.2687705966098679,
+          "ratio": 1.0564881942211788,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0, 0.2688955705965073, 0.2687705966098679],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.2688955705965073,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.3175,
+          "reference": 0.2166,
+          "solver": 0.22683280449080082,
+          "ratio": 1.0472428646851377,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0, 0.2129627494162599, 0.22683280449080082],
+            "order": 3.940555680761742,
+            "extrapolated": 0.22779908016659534,
+            "error": 0.0009662756757945201,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.3651,
+          "reference": 0.14,
+          "solver": 0.11402768385219567,
+          "ratio": 0.8144834560871118,
+          "lowerBound": false,
+          "left": "illConditioned",
+          "convergence": {
+            "reaches": [0, 0, 0.11402768385219567],
+            "order": null,
+            "extrapolated": null,
+            "error": 0.11402768385219567,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.4286,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.4762,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.5238,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.5873,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.635,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.6826,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.7461,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.7937,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.8413,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.9048,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 0.9524,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 1.032,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 1.111,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 1.191,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        },
+        {
+          "psi": 10,
+          "h": 1.27,
+          "reference": 0,
+          "solver": 0,
+          "ratio": null,
+          "lowerBound": false,
+          "left": "zero",
+          "convergence": {
+            "reaches": [0, 0, 0],
+            "order": null,
+            "extrapolated": null,
+            "error": 0,
+            "lowerBound": false
+          }
+        }
+      ]
+    }
+  ]
+}

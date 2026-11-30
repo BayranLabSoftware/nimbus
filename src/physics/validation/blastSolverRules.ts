@@ -4462,3 +4462,54 @@ export const RULE_1384_WRITTEN = '2026-11-30' as const;
  *     ground, these runs do not separate. Open.
  */
 export const RULE_1385_WRITTEN = '2026-11-30' as const;
+
+/**
+ * RULE 1386. T2 IN REAL AIR: FAILS BY T2's CRITERION, AT HALF THE DISTANCE —
+ * WITHIN 7 % OF GLASSTONE & DOLAN BELOW THE KNEE, 15 TO 46 % BEYOND ABOVE IT
+ * (30 November 2026, 11:55; rule 1384 (b)(3) and (c); `blast2dT2Air.json`,
+ * `docs/BLAST2D_T2_AIR.md`).
+ *
+ * (a) THE NUMBERS. The same 78 cases with `eos: 'air'`, on the GPU (27
+ *     minutes; 4 727 s of GPU time), no fall-back, no reading beyond the
+ *     domain. 60 judged, 44 left out, as in the ideal gas: worst 0.608,
+ *     median 0.090 (the ideal gas, rule 1385: 0.834 and 0.162; the criterion
+ *     0.10 and 0.05). By threshold, worst and median: 1 psi 0.460 and 0.135;
+ *     2 psi 0.608 and 0.044; 4 psi 0.324 and 0.054; 10 psi 0.205 and 0.092.
+ *     «T2 IN REAL AIR» FAILS. Only 2 psi's median is within its 0.05.
+ * (b) THE EQUATION OF STATE's EFFECT, the same case against the same case:
+ *     a judged reach in real air is 0.80 to 0.93 of the ideal gas's at 1
+ *     psi (median 0.83), 0.86 to 0.93 at 2 psi (0.91), 0.83 to 0.95 at 4 psi
+ *     (0.92), 0.85 to 0.93 at 10 psi (0.92) — shorter everywhere, as rule
+ *     1384 (e) expected from rule 1353.
+ * (c) THE SHAPE. Below the knee real air lies on the map: at 1 psi 1.01 to
+ *     1.07 times G&D from 0.16 to 0.52 km (1.11 to 1.13 at the lowest
+ *     heights, 1.24 at the ground); at 2 psi 0.96 to 1.02 from 0.05 to 0.43
+ *     km; at 4 psi 0.94 to 1.01 up to 0.29 km. Above the knee it is still
+ *     beyond: 1.15 to 1.46 at 1 psi from 0.59 km, 1.25 to 1.61 at 2 psi from
+ *     0.48 km, 1.27 and 1.32 at 4 psi. And at 10 psi it now falls short,
+ *     0.96 down to 0.79 as the height rises to 0.24 km, where the ideal gas
+ *     was within 7 %. The knee — the solver's contours reaching higher and
+ *     farther than the map's where the regular reflection ends — is not the
+ *     equation of state's: it stands in both.
+ * (d) THE ENERGY, a diagnostic and no verdict (rule 1384 (c);
+ *     `scripts/tmp/t2-energy-diag.mjs`, G&D's curve taken linearly between
+ *     its read heights): the solver's 1 kt read as a share f of a nuclear
+ *     yield, range and height scaled as W^(1/3). The ideal gas at rule
+ *     1267's f = 0.72: median 0.091, worst 0.449. Real air at f = 1: 0.090
+ *     and 0.608; at C1's window (rule 1353), f = 0.98, 0.93 and 0.88: 0.089,
+ *     0.081 and 0.083, worst 0.567, 0.467 and 0.374. So real air with no
+ *     share taken does as the ideal gas did with 28 % of its energy taken
+ *     away, and C1's own share moves it little: what remains is the knee,
+ *     and 10 psi's shortfall, which a smaller share makes worse (median
+ *     0.092 → 0.120 at f = 0.88).
+ * (e) THE GRIDS: 31 of the 60 judged reaches grow at each halving, 6
+ *     shrink, 23 do neither; the last halving moves a judged reach by a
+ *     median 2.7 %, at most 7.3 % (the ideal gas: 3.9 % and 12.9 %, rule
+ *     1385 (d)). Less unsettled than the ideal gas, not settled: of the
+ *     same sign, so a finer grid would again read farther.
+ * (f) WHAT STANDS: T2 fails in both gases as fixed. Read after the runs and
+ *     declared so: the ideal gas's excess below the knee was the equation
+ *     of state (rule 1284 (d)'s first candidate, for this test); the knee
+ *     and the grid's growth are the solver's, or the map's, and are open.
+ */
+export const RULE_1386_WRITTEN = '2026-11-30' as const;
