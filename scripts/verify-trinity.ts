@@ -167,12 +167,15 @@ function load(
   beyondShareMax: number;
   fallbacks: number;
 } {
-  if (!TWO_D)
-    return JSON.parse(readFileSync(fileOf(dx, s), 'utf8')) as {
-      probes: { r: number; foot: number }[];
+  if (!TWO_D) {
+    const one = JSON.parse(readFileSync(fileOf(dx, s), 'utf8')) as {
+      probes: { r: number; foot: number | null }[];
       beyondShareMax: number;
       fallbacks: number;
     };
+    // A foot never read is null in the file: not a time, never zero (rule 1382 (i)).
+    return { ...one, probes: one.probes.map((p) => ({ r: p.r, foot: p.foot ?? NaN })) };
+  }
   const two = JSON.parse(readFileSync(fileOf2d(dx, s), 'utf8')) as {
     distance: number[];
     foot: number[];

@@ -4,11 +4,13 @@
  * `airEosGilmore.json`), rules 1356, 1361–1372 of
  * `../../validation/blastSolverRules.ts`.
  *
- * On his grid — columns Y = c + log₁₀(1.2923 g/cm³ / ρ₀), rows x = ln T —
- * along x the quintic Hermite interpolant with shape-preserving slopes and
- * averaged second derivatives, C² (rules 1363, 1372), of a =
- * ln(PV/RT) and ζ = ln(E/RT) + x through each column's read rows (a null
- * cell skipped), across the columns the not-a-knot cubic spline. Then Z =
+ * On his grid — columns Y = c + log₁₀(1.2923·10⁻³ g/cm³ / ρ₀), rows x = ln T —
+ * along x, below 50 000 K the quintic Hermite interpolant with
+ * shape-preserving slopes and averaged second derivatives, C² (rules 1363,
+ * 1372), from 50 000 K the shape-preserving cubic, C¹ (rule 1373), of a =
+ * ln(PV/RT) and ζ = ln(E/RT) + x through each column's rows (the isolated
+ * unread cells filled, rule 1374), across the columns the not-a-knot cubic
+ * spline. Then Z =
  * ζ/ln 10 + log₁₀((R/M)/(R_air·T₀)), γ̃ − 1 = (PV/RT)/(E/RT), and at a
  * (Y, Z) the row's x by Newton on Z kept inside [ln 10⁴, ln 10⁶]. Above 1 000 000 K and above his densest column, φ = ln(γ̃ − 1)
  * continued with its slope let down over 0.05 by J(s) = s − s³ + s⁴/2 (rule

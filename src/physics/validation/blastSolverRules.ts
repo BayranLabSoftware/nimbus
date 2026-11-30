@@ -4255,3 +4255,62 @@ export const RULE_1380_WRITTEN = '2026-09-28' as const;
  *     run that does not converge.
  */
 export const RULE_1381_WRITTEN = '2026-09-28' as const;
+
+/**
+ * RULE 1382. ERRATA FROM THE INDEPENDENT REVIEW OF RULES 1359–1381, BEFORE
+ * THEIR PUSH (30 November 2026, 08:57; the review's proofs in
+ * `scripts/tmp/gauss-*.ts`). No formula in error was found and no committed
+ * number or verdict moves; what the rules' texts state wrongly is corrected
+ * here, the texts left as written.
+ *
+ * (a) RULE 1380 (b): the free-air model on r_s/8–32 fails at 11 of 16 rows,
+ *     not 12 (`verifyTrinity.json`: within at 1.93, 3.26, 3.53, 3.80 and
+ *     4.07 ms). FAILS as stated.
+ * (b) RULE 1360 (a)(2): against the OCR 97 of 125 cells agree, not 106 (26
+ *     the OCR's glyph errors, 2 disagree — the two named);
+ *     `verifyTaylorTranscription.json`.
+ * (c) RULE 1360 (a)(1): row 4 fails its own logarithm by 1.11 × its bound
+ *     (0.001392 against 0.001254), not 1.02. The flag stands.
+ * (d) RULE 1379's heading: C1's spreads moved in the second figure, not the
+ *     fourth (at 300 m 0.0646 → 0.0687, at 700 m 0.0705 → 0.0701); the f_b
+ *     windows are the same and C1 and C2 stay CONSISTENT.
+ * (e) RULE 1380 (c): from the radii it quotes at 3.3 ms the two-dimensional
+ *     ground run stands +1.3, +0.9 and +4.4 % over one dimension on r_s/8,
+ *     /16, /32; «+1 %, 0 % and +3 %» is those less the control's own
+ *     two-against-one-dimension difference, which the text did not say.
+ * (f) RULES 1378 (b) AND 1380 (c): the GPU's faces above 10⁻⁶ in the stored
+ *     ground runs number 8.0·10⁶, 6.0·10⁷, 4.7·10⁸ and 3.6·10⁸ on r_s/8 …
+ *     /64; the 1.08·10⁹ «at r_s/8» came from a diagnostic whose output was
+ *     not kept and is withdrawn as a figure. That they are single
+ *     precision's floor rests on the unchanged reading, as stated.
+ * (g) RULE 1381 (c): «within 2.6 % over 0.4–25 ms» holds for the times as
+ *     printed. Row 20, whose printed logarithm disagrees with its time,
+ *     is judged with both readings (rule 1360 (b)): on its logarithm's
+ *     reading the free-air model is +3.2 % off on r_s/16–64 (+3.5 % on
+ *     r_s/8–32). The statement is: within 2.6 % on the printed times, within
+ *     3.2 % if row 20's logarithm is the page's truth.
+ * (h) COMMENTS made to say what the code does (no code changed):
+ *     `airGilmore.ts`' heading (1.2923·10⁻³ g/cm³; cubic from 50 000 K and
+ *     the isolated cells filled, rules 1373–1374) and `airEos.ts`' on the
+ *     join's band (its least width, rule 1376).
+ * (i) LATENT, NOTHING COMMITTED MOVED: `scripts/verify-trinity.ts` read a
+ *     one-dimensional run's unread foot (null in the file) as time zero —
+ *     none of the 136 stored runs has one; now not-a-number, as in two
+ *     dimensions, and the three verdict files regenerate identical. Left as
+ *     they are and declared: the feet's ladder ends at 10⁹ Pa, so a foot
+ *     under a peak above 2·10¹⁰ Pa is unreadable (the first axis cell of
+ *     the r_s/64 ground run, inside the source, not judged); beyond his
+ *     densest column `airGilmore.ts` holds Z at the end row in a strip
+ *     0.004 wide at the band's foot, where the join's weight is under 0.5 %
+ *     (γ̃ off by some 3·10⁻⁵; curing it would move the table).
+ * (j) NOT REVIEWED, so not vouched for by this review: the source pages
+ *     themselves; anything run on the GPU; the diagnostics behind rules 1378
+ *     (b) and 1380 (c); the outcome numbers of rules 1363–1364, 1374 and
+ *     1376, whose outputs were overwritten by later runs.
+ * (k) THE TESTS' TABLE (commit efa520eb): the real-air table is built for
+ *     the tests row by row with the event loop yielded (`airTableReady`),
+ *     its nodes the synchronous build's to the bit (SHA-256 91102875…); in
+ *     one piece its 50 s ended the suite red on the runner's time-out with
+ *     every test green.
+ */
+export const RULE_1382_WRITTEN = '2026-11-30' as const;

@@ -489,7 +489,8 @@ export function airBlended(
 /**
  * Rules 1361 and 1362: the blended fit joined to Gilmore's air (`airGilmore.ts`)
  * — below his Z at 10 000 K the blended fit exactly, above his Z at 14 000 K
- * his air, between them w = s²(3 − 2s) with s the place in that band; the
+ * (or 0.1 above the band's foot where that is higher, rule 1376) his air,
+ * between them w = s²(3 − 2s) with s the place in that band; the
  * derivatives with w's own. `guess` is a starting ln T for his Newton.
  */
 export function airGammaJoined(y: number, z: number, guess?: number): Blended & { x: number } {
