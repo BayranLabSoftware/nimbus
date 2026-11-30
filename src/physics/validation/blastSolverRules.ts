@@ -4513,3 +4513,60 @@ export const RULE_1385_WRITTEN = '2026-11-30' as const;
  *     and the grid's growth are the solver's, or the map's, and are open.
  */
 export const RULE_1386_WRITTEN = '2026-11-30' as const;
+
+/**
+ * RULE 1387. T4 ON THE PRESENT SCHEME: FAILED AS FIXED — NONE OF 39 WITHIN
+ * 15 %, EVERY NUMBER ABOVE ISALE, AND EVERY ONE STILL RISING WITH THE GRID
+ * (30 November 2026, 14:52; rule 1384 (b)(2); `blast2dT4.json`,
+ * `docs/BLAST2D_T4.md`).
+ *
+ * (a) THE NUMBERS. 28 runs on the GPU (2 h 57 min, three pages at once;
+ *     28 267 s of GPU time), no fall-back, no face blended by the limiter,
+ *     no reading beyond the domain; 6 readings lower bounds (rule 1276), the
+ *     same 6 as in rule 1284. 0 of 39 numbers within 15 % (rule 1284: 1).
+ *     T4 FAILS.
+ * (b) THE SHAPE, rule 1284 (b)'s: every number above Collins et al.'s
+ *     iSALE, none below — median 1.33 (rule 1284: 1.29); the peak at ground
+ *     zero 1.20 to 1.63 (median 1.30), at three burst altitudes 1.27 to 1.65
+ *     (1.45), the ranges of 1 to 35 kPa 1.17 to 1.47 (median 1.31), with the
+ *     same two outliers where a range sits at a knee (20 kPa at 5 Mt static,
+ *     2.06; 35 kPa at 5 Mt moving, 6.17).
+ * (c) AGAINST RULE 1284's SCHEME, number for number: the median change is
+ *     +2.3 %, from −4.1 % to +9.5 %. The six lower bounds have not moved
+ *     (the domain is the same); the peak at ground zero of 15 and 50 Mt is
+ *     2 to 4 % lower, and the 35 kPa range of 50 Mt moving 1.7 % shorter;
+ *     every other number is higher. The one number rule 1284 had within 15 %
+ *     (20 kPa at 50 Mt moving, 1.12) is now 1.17. As in T2 (rule 1385 (b)),
+ *     the present scheme stands a little farther from the reference, not
+ *     nearer.
+ * (d) THE GRIDS, where this rule corrects rule 1284 (b)'s «the three grids
+ *     agree with each other to a few per cent almost everywhere: not a
+ *     resolution effect». Of the 33 readings that are not lower bounds, on
+ *     the present scheme every one grows at the last halving and none
+ *     shrinks; 32 grow at both halvings. The last halving moves a reading by
+ *     a median 5.6 %, at most 36 % (the peak at ground zero of 50 Mt moving:
+ *     237, 390 and 531 kPa on the three grids), then 16.5 % (the 10 kPa
+ *     range of 15 Mt static: 41.4, 42.2 and 49.2 km, a step that grows with
+ *     the refinement), 15.6 and 15.5 % (the peak at ground zero of 50 Mt
+ *     static and of 15 Mt moving). Rule 1256 (c) gives an order for 25 of
+ *     the 33, below 1 for 10 of them. On rule 1284's scheme the same 33
+ *     counted, from its kept file: 26 grew and 7 shrank at the last halving,
+ *     by a median 3.7 %, at most 44 % — so that sentence was already wide of
+ *     its own runs. The verdict stands as the fixed procedure's, on grids
+ *     that have not settled, and the growth is away from the reference: a
+ *     finer grid would fail by more. The same direction as T2's (rule 1385
+ *     (d)) and as rules 1324, 1328 and 1381 (b); what makes it, these runs
+ *     do not separate. Open.
+ * (e) THE SOURCE's RADIUS (the literal 45 m·W^(1/3), static source, finest
+ *     grid), as in rule 1284 (b): the far field within −1.7 and +4.1 %, the
+ *     peak at ground zero of 15 and 50 Mt 12 and 16 % lower (rule 1284: 9
+ *     and 15 %), of 0.5 and 5 Mt 2 % higher.
+ * (f) WHAT STANDS. T4 fails as fixed on the present scheme, as on rule
+ *     1280's, by a little more. Rule 1284 (c)'s reading — more of the
+ *     source's energy in the blast than in iSALE's — is not tested by these
+ *     runs; rule 1284 (d)'s first question, the air's equation of state, is
+ *     what T4 in real air measures (rule 1384 (c): no verdict, the ratio of
+ *     each number to the ideal gas's), launched at 14:52 on the same code.
+ *     Nothing is changed.
+ */
+export const RULE_1387_WRITTEN = '2026-11-30' as const;
