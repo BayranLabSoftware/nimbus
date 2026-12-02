@@ -239,14 +239,14 @@ if (AIR && existsSync(IDEAL_FILE)) {
 }
 writeFileSync(
   AIR ? 'src/physics/validation/blast2dT4Air.json' : IDEAL_FILE,
-  `${JSON.stringify({ rule: AIR ? '1254 (c) T4, 1260; 1384 (b)(3): real air, no verdict' : '1254 (c) T4, 1260', eos: AIR ? 'air' : 'ideal', criterion: 0.15, passes, fallbacks, checks, sensitivity, ...(AIR ? { againstIdeal } : {}) }, null, 1)}\n`
+  `${JSON.stringify({ rule: AIR ? '1254 (c) T4, 1260; 1384 (b)(3): real air, no verdict' : '1254 (c) T4, 1260', eos: AIR ? 'air' : 'ideal', criterion: 0.15, ...(AIR ? {} : { passes }), fallbacks, checks, sensitivity, ...(AIR ? { againstIdeal } : {}) }, null, 1)}\n`
 );
 const f = (x: number | null, d = 3): string =>
   x === null || !Number.isFinite(x) ? '—' : x.toFixed(d);
 const lines = [
   `# Blast solver — T4: Collins et al. (2017)'s Table 2 (rules 1254, 1260)${AIR ? ' — in real air (rule 1384: no verdict, the reference is a perfect gas)' : ''}`,
   '',
-  `${String(checks.filter((c) => c.within).length)} of ${String(checks.length)} numbers within 15 % (${String(checks.filter((c) => c.lowerBound).length)} solver readings are lower bounds «≥», ${String(checks.filter((c) => c.beyondDomain).length)} of them beyond the domain and to be run again, rule 1276) — **${passes ? 'PASSES' : 'FAILS'}**. Faces blended by the positivity limiter (rules 1277–1278; first-order fall-backs without it): ${String(fallbacks)}.`,
+  `${String(checks.filter((c) => c.within).length)} of ${String(checks.length)} numbers within 15 % (${String(checks.filter((c) => c.lowerBound).length)} solver readings are lower bounds «≥», ${String(checks.filter((c) => c.beyondDomain).length)} of them beyond the domain and to be run again, rule 1276) — ${AIR ? 'a count and no verdict (rule 1384 (c))' : `**${passes ? 'PASSES' : 'FAILS'}**`}. Faces blended by the positivity limiter (rules 1277–1278; first-order fall-backs without it): ${String(fallbacks)}.`,
   '',
   '| Mt | Source | Quantity | Collins | Solver (5 m) | Ratio | Within | Grids 20/10/5 m | Order | Extrapolated |',
   '| --: | --- | --- | --: | --: | --: | --- | --- | --: | --: |',
@@ -277,7 +277,11 @@ if (AIR && againstIdeal.length > 0)
 writeFileSync(`docs/BLAST2D_T4${AIR ? '_AIR' : ''}.md`, lines.join('\n'));
 console.log(
   JSON.stringify(
-    { passes, within: checks.filter((c) => c.within).length, of: checks.length },
+    {
+      ...(AIR ? {} : { passes }),
+      within: checks.filter((c) => c.within).length,
+      of: checks.length,
+    },
     null,
     1
   )

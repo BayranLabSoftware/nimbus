@@ -1,0 +1,1014 @@
+{
+  "rule": "1254 (c) T4, 1260; 1384 (b)(3): real air, no verdict",
+  "eos": "air",
+  "criterion": 0.15,
+  "fallbacks": 0,
+  "checks": [
+    {
+      "mt": 0.5,
+      "source": "S",
+      "quantity": "peak at ground zero (kPa)",
+      "collins": 3.81,
+      "solver": 4.24327880859375,
+      "ratio": 1.1137214720718505,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [4.13854736328125, 4.172923828125, 4.24327880859375],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 0.5,
+      "source": "S",
+      "quantity": "peak at 3 z_b (kPa)",
+      "collins": 0.786,
+      "solver": 1.0416794509363847,
+      "ratio": 1.3252919223109219,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [0.9608438551999039, 1.05810155534038, 1.0416794509363847],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 0.5,
+      "source": "S",
+      "quantity": "1 kPa range (km)",
+      "collins": 52.3,
+      "solver": 66.99891379016455,
+      "ratio": 1.281049976867391,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [62.207438693398444, 68.06587003839836, 66.99891379016455],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 0.5,
+      "source": "M",
+      "quantity": "peak at ground zero (kPa)",
+      "collins": 5.27,
+      "solver": 6.752228515625,
+      "ratio": 1.2812577828510439,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [6.2493828125, 6.70207763671875, 6.752228515625],
+      "order": 3.1741919222107424,
+      "extrapolated": 6.758476555582766
+    },
+    {
+      "mt": 0.5,
+      "source": "M",
+      "quantity": "peak at 3 z_b (kPa)",
+      "collins": 0.811,
+      "solver": 1.271320975282438,
+      "ratio": 1.567596763603499,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [1.1871620030789554, 1.26655817709116, 1.271320975282438],
+      "order": 4.059188162231771,
+      "extrapolated": 1.2716249176723047
+    },
+    {
+      "mt": 0.5,
+      "source": "M",
+      "quantity": "1 kPa range (km)",
+      "collins": 54.8,
+      "solver": 77.40564379659934,
+      "ratio": 1.4125117481131266,
+      "within": false,
+      "lowerBound": true,
+      "beyondDomain": false,
+      "grids": [74.44184305176344, 77.42548630974895, 77.40564379659934],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 5,
+      "source": "S",
+      "quantity": "peak at ground zero (kPa)",
+      "collins": 21.6,
+      "solver": 21.8631171875,
+      "ratio": 1.0121813512731481,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [18.223283203125, 20.964119140625, 21.8631171875],
+      "order": 1.6082260865788018,
+      "extrapolated": 22.30191665644284
+    },
+    {
+      "mt": 5,
+      "source": "S",
+      "quantity": "peak at 3 z_b (kPa)",
+      "collins": 4.16,
+      "solver": 5.012141628437418,
+      "ratio": 1.2048417376051486,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [4.824681072977159, 4.909779071450991, 5.012141628437418],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 5,
+      "source": "S",
+      "quantity": "1 kPa range (km)",
+      "collins": 142,
+      "solver": 170.44185248499974,
+      "ratio": 1.2002947358098572,
+      "within": false,
+      "lowerBound": true,
+      "beyondDomain": false,
+      "grids": [170.48460188366667, 170.39910308633284, 170.44185248499974],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 5,
+      "source": "S",
+      "quantity": "10 kPa range (km)",
+      "collins": 18.7,
+      "solver": 21.222287098121036,
+      "ratio": 1.134881663001125,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [21.011978510009023, 21.139475390831002, 21.222287098121036],
+      "order": 0.6225553078371149,
+      "extrapolated": 21.375755873606213
+    },
+    {
+      "mt": 5,
+      "source": "S",
+      "quantity": "20 kPa range (km)",
+      "collins": 4.48,
+      "solver": 5.092385429089394,
+      "ratio": 1.1366931761360255,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [0, 4.059719498397436, 5.092385429089394],
+      "order": 1.9750064343093663,
+      "extrapolated": 5.444674842064741
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "peak at ground zero (kPa)",
+      "collins": 35.2,
+      "solver": 45.54343359375,
+      "ratio": 1.2938475452769886,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [37.13590625, 43.34729296875, 45.54343359375],
+      "order": 1.4999449551841493,
+      "extrapolated": 46.74461367889666
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "peak at 3 z_b (kPa)",
+      "collins": 4.41,
+      "solver": 6.686022234687501,
+      "ratio": 1.5161048151218823,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [6.066087365473464, 6.430885598049129, 6.686022234687501],
+      "order": 0.5158286604862032,
+      "extrapolated": 7.279618404784851
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "1 kPa range (km)",
+      "collins": 140,
+      "solver": 170.44185248499974,
+      "ratio": 1.2174418034642838,
+      "within": false,
+      "lowerBound": true,
+      "beyondDomain": false,
+      "grids": [170.48460188366667, 170.39910308633284, 170.44185248499974],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "10 kPa range (km)",
+      "collins": 22.4,
+      "solver": 29.34961811262801,
+      "ratio": 1.3102508085994649,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [27.702229951084504, 28.828790121073588, 29.34961811262801],
+      "order": 1.113045478112446,
+      "extrapolated": 29.797442756000287
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "20 kPa range (km)",
+      "collins": 11.8,
+      "solver": 15.413722623037065,
+      "ratio": 1.3062476799183953,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [14.96392090775092, 15.115025990115164, 15.413722623037065],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "35 kPa range (km)",
+      "collins": 1.16,
+      "solver": 6.76809910077116,
+      "ratio": 5.834568190319966,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [4.223653204704839, 6.237818027882393, 6.76809910077116],
+      "order": 1.9253525858554597,
+      "extrapolated": 6.95760047930525
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "peak at ground zero (kPa)",
+      "collins": 65.8,
+      "solver": 64.91540234375,
+      "ratio": 0.9865562666223405,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [41.77164453125, 61.19712890625, 64.91540234375],
+      "order": 2.3852457993379224,
+      "extrapolated": 65.79560681869026
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "peak at 3 z_b (kPa)",
+      "collins": 11.8,
+      "solver": 14.241956958510627,
+      "ratio": 1.2069455049585276,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [12.192222458531877, 13.440124201753749, 14.241956958510627],
+      "order": 0.6381310830427073,
+      "extrapolated": 15.683294037116948
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "1 kPa range (km)",
+      "collins": 257,
+      "solver": 308.46147519688355,
+      "ratio": 1.2002392031007143,
+      "within": false,
+      "lowerBound": true,
+      "beyondDomain": false,
+      "grids": [308.5231304987418, 308.3998198950253, 308.46147519688355],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "10 kPa range (km)",
+      "collins": 34.4,
+      "solver": 42.247538168903674,
+      "ratio": 1.2281261095611533,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [36.04733844529435, 38.537671014862184, 42.247538168903674],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "20 kPa range (km)",
+      "collins": 19.2,
+      "solver": 21.41024408749084,
+      "ratio": 1.1151168795568147,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [19.064787021752043, 21.017890489716965, 21.41024408749084],
+      "order": 2.3155420452359996,
+      "extrapolated": 21.50887702581507
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "35 kPa range (km)",
+      "collins": 11.1,
+      "solver": 11.584246674354198,
+      "ratio": 1.0436258265183962,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [10.809375827768742, 11.664685360579261, 11.584246674354198],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "peak at ground zero (kPa)",
+      "collins": 143,
+      "solver": 221.79396875,
+      "ratio": 1.5510067744755245,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [128.106890625, 190.780203125, 221.79396875],
+      "order": 1.0149425410056205,
+      "extrapolated": 252.17512556314313
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "peak at 3 z_b (kPa)",
+      "collins": 13,
+      "solver": 17.5554004290457,
+      "ratio": 1.3504154176189,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [15.07624954973503, 16.70148036704428, 17.5554004290457],
+      "order": 0.9284716997398216,
+      "extrapolated": 18.500777460638496
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "1 kPa range (km)",
+      "collins": 236,
+      "solver": 308.46147519688355,
+      "ratio": 1.307040149139337,
+      "within": false,
+      "lowerBound": true,
+      "beyondDomain": false,
+      "grids": [308.5231304987418, 308.3998198950253, 308.46147519688355],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "10 kPa range (km)",
+      "collins": 36.2,
+      "solver": 43.7936584002016,
+      "ratio": 1.2097695690663424,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [40.95968765372613, 43.26268006290724, 43.7936584002016],
+      "order": 2.1167847472440195,
+      "extrapolated": 43.952764357173876
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "20 kPa range (km)",
+      "collins": 22.1,
+      "solver": 27.56451058313691,
+      "ratio": 1.2472629223138874,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [24.307213629773, 26.441763537255373, 27.56451058313691],
+      "order": 0.9268989681705624,
+      "extrapolated": 28.810366843161034
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "35 kPa range (km)",
+      "collins": 14.9,
+      "solver": 19.07764694659437,
+      "ratio": 1.28037898970432,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [15.972401144543948, 17.794872790158248, 19.07764694659437],
+      "order": 0.5066291752272583,
+      "extrapolated": 22.12659486541108
+    },
+    {
+      "mt": 50,
+      "source": "S",
+      "quantity": "peak at ground zero (kPa)",
+      "collins": 116,
+      "solver": 111.4704375,
+      "ratio": 0.9609520474137931,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [63.0286015625, 98.1685390625, 111.4704375],
+      "order": 1.401479464534077,
+      "extrapolated": 119.57283632505774
+    },
+    {
+      "mt": 50,
+      "source": "S",
+      "quantity": "peak at 3 z_b (kPa)",
+      "collins": 19.6,
+      "solver": 23.3314756506529,
+      "ratio": 1.190381410747597,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [18.520335518632685, 21.39381516019976, 23.3314756506529],
+      "order": 0.5684830184761253,
+      "extrapolated": 27.34349888376794
+    },
+    {
+      "mt": 50,
+      "source": "S",
+      "quantity": "10 kPa range (km)",
+      "collins": 57,
+      "solver": 68.43088508724519,
+      "ratio": 1.2005418436358806,
+      "within": false,
+      "lowerBound": true,
+      "beyondDomain": false,
+      "grids": [58.769578057196284, 61.399602923368015, 68.43088508724519],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 50,
+      "source": "S",
+      "quantity": "20 kPa range (km)",
+      "collins": 32.4,
+      "solver": 38.098505868771525,
+      "ratio": 1.1758798107645534,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [30.789298876577472, 34.925300212826365, 38.098505868771525],
+      "order": 0.38229562618277246,
+      "extrapolated": 48.556835025115305
+    },
+    {
+      "mt": 50,
+      "source": "S",
+      "quantity": "35 kPa range (km)",
+      "collins": 20.4,
+      "solver": 22.074809554600257,
+      "ratio": 1.0820985075784442,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [18.881339077120217, 21.375298576072694, 22.074809554600257],
+      "order": 1.8340194313188332,
+      "extrapolated": 22.34749255637549
+    },
+    {
+      "mt": 50,
+      "source": "M",
+      "quantity": "peak at ground zero (kPa)",
+      "collins": 326,
+      "solver": 589.6588125,
+      "ratio": 1.8087693634969324,
+      "within": false,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [257.288953125, 426.80775, 589.6588125],
+      "order": 0.057892121190416396,
+      "extrapolated": 4567.092085309188
+    },
+    {
+      "mt": 50,
+      "source": "M",
+      "quantity": "peak at 3 z_b (kPa)",
+      "collins": 20.5,
+      "solver": 23.207648734007126,
+      "ratio": 1.1320804260491282,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [21.549291992022532, 23.2218784536196, 23.207648734007126],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 50,
+      "source": "M",
+      "quantity": "10 kPa range (km)",
+      "collins": 54.3,
+      "solver": 59.74382649283969,
+      "ratio": 1.100254631544009,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [59.44434167056314, 59.75057159888958, 59.74382649283969],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 50,
+      "source": "M",
+      "quantity": "20 kPa range (km)",
+      "collins": 33.5,
+      "solver": 36.41053956518178,
+      "ratio": 1.0868817780651276,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [34.833414108058086, 36.46809413736687, 36.41053956518178],
+      "order": null,
+      "extrapolated": null
+    },
+    {
+      "mt": 50,
+      "source": "M",
+      "quantity": "35 kPa range (km)",
+      "collins": 23.3,
+      "solver": 25.502026635397403,
+      "ratio": 1.0945075809183435,
+      "within": true,
+      "lowerBound": false,
+      "beyondDomain": false,
+      "grids": [23.42142585504886, 25.327491205090674, 25.502026635397403],
+      "order": 3.4490057481600997,
+      "extrapolated": 25.519619525988062
+    }
+  ],
+  "sensitivity": [
+    {
+      "mt": 0.5,
+      "quantity": "peak at ground zero (kPa)",
+      "s": 4.24327880859375,
+      "s45": 4.0986630859375
+    },
+    {
+      "mt": 0.5,
+      "quantity": "peak at 3 z_b (kPa)",
+      "s": 1.0416794509363847,
+      "s45": 1.0102319997379254
+    },
+    {
+      "mt": 0.5,
+      "quantity": "1 kPa range (km)",
+      "s": 66.99891379016455,
+      "s45": 65.12538827919715
+    },
+    {
+      "mt": 0.5,
+      "quantity": "10 kPa range (km)",
+      "s": 0,
+      "s45": 0
+    },
+    {
+      "mt": 0.5,
+      "quantity": "20 kPa range (km)",
+      "s": 0,
+      "s45": 0
+    },
+    {
+      "mt": 0.5,
+      "quantity": "35 kPa range (km)",
+      "s": 0,
+      "s45": 0
+    },
+    {
+      "mt": 5,
+      "quantity": "peak at ground zero (kPa)",
+      "s": 21.8631171875,
+      "s45": 20.988552734375
+    },
+    {
+      "mt": 5,
+      "quantity": "peak at 3 z_b (kPa)",
+      "s": 5.012141628437418,
+      "s45": 4.687120573386321
+    },
+    {
+      "mt": 5,
+      "quantity": "1 kPa range (km)",
+      "s": 170.44185248499974,
+      "s45": 170.44185248499974
+    },
+    {
+      "mt": 5,
+      "quantity": "10 kPa range (km)",
+      "s": 21.222287098121036,
+      "s45": 19.402607101178663
+    },
+    {
+      "mt": 5,
+      "quantity": "20 kPa range (km)",
+      "s": 5.092385429089394,
+      "s45": 3.252209254823802
+    },
+    {
+      "mt": 5,
+      "quantity": "35 kPa range (km)",
+      "s": 0,
+      "s45": 0
+    },
+    {
+      "mt": 15,
+      "quantity": "peak at ground zero (kPa)",
+      "s": 64.91540234375,
+      "s45": 52.027140625
+    },
+    {
+      "mt": 15,
+      "quantity": "peak at 3 z_b (kPa)",
+      "s": 14.241956958510627,
+      "s45": 14.007839214729362
+    },
+    {
+      "mt": 15,
+      "quantity": "1 kPa range (km)",
+      "s": 308.46147519688355,
+      "s45": 308.46147519688355
+    },
+    {
+      "mt": 15,
+      "quantity": "10 kPa range (km)",
+      "s": 42.247538168903674,
+      "s45": 41.391273411800086
+    },
+    {
+      "mt": 15,
+      "quantity": "20 kPa range (km)",
+      "s": 21.41024408749084,
+      "s45": 21.0575362555916
+    },
+    {
+      "mt": 15,
+      "quantity": "35 kPa range (km)",
+      "s": 11.584246674354198,
+      "s45": 8.873089521059857
+    },
+    {
+      "mt": 50,
+      "quantity": "peak at ground zero (kPa)",
+      "s": 111.4704375,
+      "s45": 90.5113046875
+    },
+    {
+      "mt": 50,
+      "quantity": "peak at 3 z_b (kPa)",
+      "s": 23.3314756506529,
+      "s45": 22.53173282011565
+    },
+    {
+      "mt": 50,
+      "quantity": "1 kPa range (km)",
+      "s": 68.43088508724519,
+      "s45": 68.43088508724519
+    },
+    {
+      "mt": 50,
+      "quantity": "10 kPa range (km)",
+      "s": 68.43088508724519,
+      "s45": 67.30062082379852
+    },
+    {
+      "mt": 50,
+      "quantity": "20 kPa range (km)",
+      "s": 38.098505868771525,
+      "s45": 36.849519215005174
+    },
+    {
+      "mt": 50,
+      "quantity": "35 kPa range (km)",
+      "s": 22.074809554600257,
+      "s45": 19.89838941062494
+    }
+  ],
+  "againstIdeal": [
+    {
+      "mt": 0.5,
+      "source": "S",
+      "quantity": "peak at ground zero (kPa)",
+      "air": 4.24327880859375,
+      "ideal": 4.9355185546875,
+      "ratio": 0.8597432593103523
+    },
+    {
+      "mt": 0.5,
+      "source": "S",
+      "quantity": "peak at 3 z_b (kPa)",
+      "air": 1.0416794509363847,
+      "ideal": 1.2082131977243684,
+      "ratio": 0.8621652642913976
+    },
+    {
+      "mt": 0.5,
+      "source": "S",
+      "quantity": "1 kPa range (km)",
+      "air": 66.99891379016455,
+      "ideal": 76.64119628958849,
+      "ratio": 0.8741893007124966
+    },
+    {
+      "mt": 0.5,
+      "source": "M",
+      "quantity": "peak at ground zero (kPa)",
+      "air": 6.752228515625,
+      "ideal": 7.03284033203125,
+      "ratio": 0.9600997885408835
+    },
+    {
+      "mt": 0.5,
+      "source": "M",
+      "quantity": "peak at 3 z_b (kPa)",
+      "air": 1.271320975282438,
+      "ideal": 1.3370238511652857,
+      "ratio": 0.9508588602771864
+    },
+    {
+      "mt": 0.5,
+      "source": "M",
+      "quantity": "1 kPa range (km)",
+      "air": 77.40564379659934,
+      "ideal": 77.40564379659934,
+      "ratio": 1
+    },
+    {
+      "mt": 5,
+      "source": "S",
+      "quantity": "peak at ground zero (kPa)",
+      "air": 21.8631171875,
+      "ideal": 25.8449140625,
+      "ratio": 0.8459349926499683
+    },
+    {
+      "mt": 5,
+      "source": "S",
+      "quantity": "peak at 3 z_b (kPa)",
+      "air": 5.012141628437418,
+      "ideal": 5.8329259840723395,
+      "ratio": 0.859284284100948
+    },
+    {
+      "mt": 5,
+      "source": "S",
+      "quantity": "1 kPa range (km)",
+      "air": 170.44185248499974,
+      "ideal": 170.44185248499974,
+      "ratio": 1
+    },
+    {
+      "mt": 5,
+      "source": "S",
+      "quantity": "10 kPa range (km)",
+      "air": 21.222287098121036,
+      "ideal": 24.911844473615922,
+      "ratio": 0.8518954556174078
+    },
+    {
+      "mt": 5,
+      "source": "S",
+      "quantity": "20 kPa range (km)",
+      "air": 5.092385429089394,
+      "ideal": 9.239487232748141,
+      "ratio": 0.5511545501183343
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "peak at ground zero (kPa)",
+      "air": 45.54343359375,
+      "ideal": 45.80929296875,
+      "ratio": 0.9941963877246183
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "peak at 3 z_b (kPa)",
+      "air": 6.686022234687501,
+      "ideal": 6.998805803821188,
+      "ratio": 0.9553090087221859
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "1 kPa range (km)",
+      "air": 170.44185248499974,
+      "ideal": 170.44185248499974,
+      "ratio": 1
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "10 kPa range (km)",
+      "air": 29.34961811262801,
+      "ideal": 30.52992230070742,
+      "ratio": 0.9613394303315322
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "20 kPa range (km)",
+      "air": 15.413722623037065,
+      "ideal": 16.08210528371524,
+      "ratio": 0.9584393554894222
+    },
+    {
+      "mt": 5,
+      "source": "M",
+      "quantity": "35 kPa range (km)",
+      "air": 6.76809910077116,
+      "ideal": 7.154050199999768,
+      "ratio": 0.9460513850981056
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "peak at ground zero (kPa)",
+      "air": 64.91540234375,
+      "ideal": 79.4220546875,
+      "ratio": 0.8173473048408411
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "peak at 3 z_b (kPa)",
+      "air": 14.241956958510627,
+      "ideal": 16.795533036147244,
+      "ratio": 0.8479609981927441
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "1 kPa range (km)",
+      "air": 308.46147519688355,
+      "ideal": 308.46147519688355,
+      "ratio": 1
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "10 kPa range (km)",
+      "air": 42.247538168903674,
+      "ideal": 49.18545902182832,
+      "ratio": 0.8589436595509737
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "20 kPa range (km)",
+      "air": 21.41024408749084,
+      "ideal": 25.23351638719015,
+      "ratio": 0.8484843633747297
+    },
+    {
+      "mt": 15,
+      "source": "S",
+      "quantity": "35 kPa range (km)",
+      "air": 11.584246674354198,
+      "ideal": 14.137950407359526,
+      "ratio": 0.8193724224923017
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "peak at ground zero (kPa)",
+      "air": 221.79396875,
+      "ideal": 211.0489375,
+      "ratio": 1.0509125105166663
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "peak at 3 z_b (kPa)",
+      "air": 17.5554004290457,
+      "ideal": 19.20991633494593,
+      "ratio": 0.9138717797073171
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "1 kPa range (km)",
+      "air": 308.46147519688355,
+      "ideal": 308.46147519688355,
+      "ratio": 1
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "10 kPa range (km)",
+      "air": 43.7936584002016,
+      "ideal": 46.60673352270046,
+      "ratio": 0.9396423025198986
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "20 kPa range (km)",
+      "air": 27.56451058313691,
+      "ideal": 29.21886251029901,
+      "ratio": 0.9433806868224601
+    },
+    {
+      "mt": 15,
+      "source": "M",
+      "quantity": "35 kPa range (km)",
+      "air": 19.07764694659437,
+      "ideal": 20.053342829440965,
+      "ratio": 0.9513449756908288
+    },
+    {
+      "mt": 50,
+      "source": "S",
+      "quantity": "peak at ground zero (kPa)",
+      "air": 111.4704375,
+      "ideal": 144.318234375,
+      "ratio": 0.7723933013922032
+    },
+    {
+      "mt": 50,
+      "source": "S",
+      "quantity": "peak at 3 z_b (kPa)",
+      "air": 23.3314756506529,
+      "ideal": 27.751418921066605,
+      "ratio": 0.8407309088236046
+    },
+    {
+      "mt": 50,
+      "source": "S",
+      "quantity": "10 kPa range (km)",
+      "air": 68.43088508724519,
+      "ideal": 68.43088508724519,
+      "ratio": 1
+    },
+    {
+      "mt": 50,
+      "source": "S",
+      "quantity": "20 kPa range (km)",
+      "air": 38.098505868771525,
+      "ideal": 43.785307385937195,
+      "ratio": 0.8701207812237003
+    },
+    {
+      "mt": 50,
+      "source": "S",
+      "quantity": "35 kPa range (km)",
+      "air": 22.074809554600257,
+      "ideal": 26.53621647167822,
+      "ratio": 0.8318747918777506
+    },
+    {
+      "mt": 50,
+      "source": "M",
+      "quantity": "peak at ground zero (kPa)",
+      "air": 589.6588125,
+      "ideal": 531.2289375,
+      "ratio": 1.1099900078391343
+    },
+    {
+      "mt": 50,
+      "source": "M",
+      "quantity": "peak at 3 z_b (kPa)",
+      "air": 23.207648734007126,
+      "ideal": 26.00169218284072,
+      "ratio": 0.8925437841050412
+    },
+    {
+      "mt": 50,
+      "source": "M",
+      "quantity": "10 kPa range (km)",
+      "air": 59.74382649283969,
+      "ideal": 64.58684185510373,
+      "ratio": 0.9250154486090367
+    },
+    {
+      "mt": 50,
+      "source": "M",
+      "quantity": "20 kPa range (km)",
+      "air": 36.41053956518178,
+      "ideal": 39.14603801504384,
+      "ratio": 0.9301206817197998
+    },
+    {
+      "mt": 50,
+      "source": "M",
+      "quantity": "35 kPa range (km)",
+      "air": 25.502026635397403,
+      "ideal": 27.438016483042755,
+      "ratio": 0.9294413337479467
+    }
+  ]
+}

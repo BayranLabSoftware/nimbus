@@ -4570,3 +4570,83 @@ export const RULE_1386_WRITTEN = '2026-11-30' as const;
  *     Nothing is changed.
  */
 export const RULE_1387_WRITTEN = '2026-11-30' as const;
+
+/**
+ * RULE 1388. T4 IN REAL AIR, NO VERDICT: THE EQUATION OF STATE TAKES 13 TO
+ * 23 % OFF A STATIC SOURCE's NUMBERS, 4 TO 11 % OFF A MOVING ONE's AWAY FROM
+ * GROUND ZERO, AND RAISES THE MOVING SOURCE's PEAK THERE AT 15 AND 50 Mt
+ * (2 December 2026, 08:21; rule 1384 (b)(3) and (c); `blast2dT4Air.json`,
+ * `docs/BLAST2D_T4_AIR.md`).
+ *
+ * (a) THE RUNS. The same 28 cases with `eos: 'air'`, on the GPU, up to 2.3
+ *     million cells: no fall-back, no face blended by the limiter, no cell
+ *     redone, no step halved, no reading beyond the domain; the same 6
+ *     lower bounds. Over the 28 runs' 485 904 steps, 8 084 744 cells had
+ *     their face states scaled (rule 1277) and 112 908 face Newtons left a
+ *     residual above 10⁻⁶ (rule 1354 (b), which asks for the count; rule
+ *     1386 (a) omitted T2's: 3 860 over its 78 runs' 491 760 steps, and
+ *     6 889 360 cells scaled). The batch started on 30 November at 14:52
+ *     and ended on 2 December at 08:18, because the machine was put to
+ *     sleep at 16:15 on the 30th with runs 19 to 28 still to do, and ran
+ *     them in the pieces of its wakes. Its times are therefore not
+ *     reported. Three of those ten (50 Mt on the finest grid — the static
+ *     source, the moving one and the literal radius; cache keys 3d8d5e0f,
+ *     8952c1a2 and 2ce3ea09) were run again awake, in a cache of their own
+ *     (`scripts/tmp/t4air-repeat.ts`): identical to the bit, every field
+ *     but the clock. The other seven were not run again.
+ * (b) THE EQUATION OF STATE's EFFECT, each number in real air over the same
+ *     number in the ideal gas (rule 1387's), the 33 that are not lower
+ *     bounds: median 0.89, from 0.77 to 1.11, with one reading at a knee
+ *     apart (the 20 kPa range of 5 Mt static, 0.55: the coarse grid does not
+ *     reach 20 kPa at all). It is the source's motion that splits them.
+ *     STATIC SOURCE, 16 numbers: 0.77 to 0.87, median 0.85 — the peak at
+ *     ground zero 0.86, 0.85, 0.82 and 0.77 from 0.5 to 50 Mt, at three
+ *     burst altitudes 0.84 to 0.86, the ranges 0.82 to 0.87.
+ *     MOVING SOURCE (a third of the energy kinetic, rule 1260), 17 numbers:
+ *     0.89 to 1.11, median 0.95 — at three burst altitudes 0.89 to 0.96, the
+ *     ranges 0.93 to 0.96, and the peak at ground zero 0.96, 0.99, 1.05 and
+ *     1.11: real air RAISES it at 15 and 50 Mt. Rule 1384 (e) expected real
+ *     air's reaches shorter; it did not expect a moving source to lose a
+ *     third of what a static one loses, nor a number to rise.
+ * (c) AGAINST THE TABLE, a count and no verdict (rule 1384 (c): iSALE's air
+ *     is a perfect gas, so this is not the reference's setup): 13 of 39
+ *     within 15 %, median 1.21 (the ideal gas: 0 and 1.33). Of the static
+ *     source's 16 free numbers 9, median 1.14 — its four peaks at ground
+ *     zero at 1.11, 1.01, 0.99 and 0.96; of the moving source's 17, 4,
+ *     median 1.29 — its peaks at ground zero at 1.28, 1.29, 1.55 and 1.81.
+ *     Nothing is concluded from the count: a perfect gas that ran 1.33 above
+ *     a perfect gas is not explained by an equation of state the reference
+ *     does not have. Rule 1284 (d)'s first candidate is answered for T4 by
+ *     rule 1285 and by this: the ideal gas's excess over iSALE is not the
+ *     equation of state's, and is open as rule 1387 (f) left it.
+ * (d) THE GRIDS, the 33: 27 grow at both halvings, 3 shrink at the last
+ *     and 3 do neither;
+ *     the last halving moves a reading by a median 3.3 %, at most 38 % (the
+ *     peak at ground zero of 50 Mt moving: 257, 427 and 590 kPa). Less
+ *     unsettled than the ideal gas (rule 1387 (d): 5.6 % and 36 %), not
+ *     settled; that peak, which is the number real air raises most, is also
+ *     the least converged, so its 1.11 is two unsettled numbers' ratio.
+ * (e) THE SOURCE's RADIUS weighs more in real air. With the literal
+ *     45 m·W^(1/3) (static, finest grid) the peak at ground zero is 3 to 4 %
+ *     lower at 0.5 and 5 Mt and 20 and 19 % lower at 15 and 50 Mt (the ideal
+ *     gas: +2 % and −12 and −16 %), the 35 kPa range 23 % and 10 % shorter
+ *     at 15 and 50 Mt, the 10 kPa range of 5 Mt 9 % shorter, the 20 kPa
+ *     range of 5 Mt 36 % shorter at its knee: in real air the same energy in
+ *     a different radius is air at a different temperature, and the blast
+ *     remembers it farther out than in the ideal gas.
+ * (f) THE WORDS OF THE OUTPUT, corrected after the runs and before this
+ *     rule: the script printed «FAILS» and wrote `passes: false` for real
+ *     air, against rule 1384 (c). It now prints «a count and no verdict» and
+ *     writes no `passes` there; the file was written again from the cache,
+ *     every number identical. Nothing else is changed.
+ * (g) WHAT STANDS, of rule 1384's four batches. T2 and T4 fail as fixed on
+ *     the present scheme (rules 1385 and 1387), a little farther than on
+ *     rule 1280's, and neither is settled on its grids: every reading still
+ *     grows at the last halving, away from the references. Real air brings
+ *     T2 onto Glasstone & Dolan's map below the knee (rule 1386) and takes a
+ *     tenth to a sixth off T4's numbers, by an amount that depends on the
+ *     source's motion. The knee of T2, the growth with the grid, and the
+ *     ideal gas's 1.33 over iSALE are open. Which is taken first is Andrea's
+ *     decision.
+ */
+export const RULE_1388_WRITTEN = '2026-12-02' as const;
